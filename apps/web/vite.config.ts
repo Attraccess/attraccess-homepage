@@ -11,6 +11,8 @@ export default defineConfig(({ isSsrBuild }) => ({
   build: {
     // The SSR bundle only exists to prerender HTML; it doesn't need its own copy of the assets.
     copyPublicDir: !isSsrBuild,
+    // scripts/prerender.mjs reads it to preload each page's chunks, then deletes it.
+    manifest: !isSsrBuild,
     target: 'es2022',
   },
   test: {

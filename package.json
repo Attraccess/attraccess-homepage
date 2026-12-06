@@ -17,6 +17,7 @@
     "screenshots": "pnpm --filter web screenshots",
     "og": "pnpm --filter web og",
     "film:studio": "pnpm --filter hero-film studio",
-    "film:export": "apps/hero-film/film/scripts/export.sh"
+    "film:export": "apps/hero-film/film/scripts/export.sh",
+    "images": "pnpm --filter web images"
   }
 }

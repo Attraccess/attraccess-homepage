@@ -10,10 +10,9 @@ import {
 } from '@heroui/react';
 import { ArrowRight, ArrowUpRight, Check, Info, ShieldAlert } from 'lucide-react';
 import { Fragment } from 'react';
-import { motion } from 'motion/react';
 import { DecisionTrace } from '../components/DecisionTrace';
 import { REFERENCE_KEYS, ReferenceLogo } from '../components/ReferenceLogo';
-import { EASE, Reveal, SectionHeading } from '../components/primitives';
+import { entrance, Reveal, SectionHeading, WALLPAPER } from '../components/primitives';
 import { USE_CASE_ICONS, USE_CASE_STEP_ICONS, SMALL_TEAM_ICONS } from '../components/useCaseIcons';
 import { USE_CASE_IDS, pathFor, type UseCaseId } from '../lib/routes';
 import { useSite } from '../lib/site';
@@ -75,47 +74,37 @@ function UseCaseHero({ id }: { id: UseCaseId }) {
   return (
     // Dark like the home hero, so the nav and the neon reader look carry over.
     <section id="top" className="dark relative overflow-hidden bg-ink pb-16 pt-28 text-foreground sm:pb-24 sm:pt-40">
-      <img src="/brand/neon-wallpaper.webp" alt="" aria-hidden className="absolute inset-0 size-full object-cover object-[50%_80%] opacity-25" />
+      <img {...WALLPAPER} sizes="100vw" alt="" aria-hidden className="absolute inset-0 size-full object-cover object-[50%_80%] opacity-25" />
       <div className="absolute inset-0 bg-gradient-to-b from-ink/40 via-ink/75 to-ink" aria-hidden />
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
         <div>
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: EASE }}
-            className="flex items-start gap-2 font-mono text-xs uppercase leading-relaxed tracking-[0.15em] text-neon sm:items-center sm:tracking-[0.25em]"
-          >
-            <Icon className="mt-0.5 size-4 shrink-0 sm:mt-0" aria-hidden />
-            {h.eyebrow}
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
-            className="mt-6 text-[clamp(2.6rem,6vw,5rem)] font-extrabold leading-[0.95] tracking-[-0.04em] text-white"
-          >
-            {/* One line per sentence: “No valid permit. / No engine start.” never breaks mid-claim. */}
-            {h.title.split(/(?<=\.)\s+/).map((sentence, i) => (
-              <Fragment key={sentence}>
-                {/* Keeps the sentences apart in the accessible name and in copied text. */}
-                {i > 0 && ' '}
-                <span className="block">{sentence}</span>
-              </Fragment>
-            ))}
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: EASE, delay: 0.25 }}
-            className="mt-7 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg"
+          {/* The eyebrow is part of the <h1>, so the heading names the sector and not only the slogan. */}
+          <h1 className="text-white">
+            <span
+              style={entrance(0, 10)}
+              className="hero-rise flex items-start gap-2 font-mono text-xs font-normal uppercase leading-relaxed tracking-[0.15em] text-neon sm:items-center sm:tracking-[0.25em]"
+            >
+              <Icon className="mt-0.5 size-4 shrink-0 sm:mt-0" aria-hidden />
+              {h.eyebrow}
+            </span>{' '}
+            <span className="mt-6 block text-[clamp(2.6rem,6vw,5rem)] font-extrabold leading-[0.95] tracking-[-0.04em]">
+              {/* One line per sentence: “No valid permit. / No engine start.” never breaks mid-claim. */}
+              {h.title.split(/(?<=\.)\s+/).map((sentence, i) => (
+                <Fragment key={sentence}>
+                  {/* Keeps the sentences apart in the accessible name and in copied text. */}
+                  {i > 0 && ' '}
+                  <span className="block">{sentence}</span>
+                </Fragment>
+              ))}
+            </span>
+          </h1>
+          <p className="mt-7 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg"
           >
             {h.lead}
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: EASE, delay: 0.4 }}
-            className="mt-9 flex flex-wrap gap-3"
+          </p>
+          <div
+            style={entrance(0.3)}
+            className="hero-rise mt-9 flex flex-wrap gap-3"
           >
             <a href={pathFor('contact', locale)} className={`${buttonVariants({ variant: 'primary', size: 'lg' })} group w-full justify-center sm:w-auto`}>
               {h.primary}
@@ -124,12 +113,10 @@ function UseCaseHero({ id }: { id: UseCaseId }) {
             <a href="#how" className={`${buttonVariants({ variant: 'secondary', size: 'lg' })} w-full justify-center sm:w-auto`}>
               {h.secondary}
             </a>
-          </motion.div>
-          <motion.ul
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.7 }}
-            className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/60"
+          </div>
+          <ul
+            style={entrance(0.45, 0)}
+            className="hero-rise mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/60"
           >
             {h.note.map((item) => (
               <li key={item} className="inline-flex items-start gap-1.5">
@@ -137,16 +124,14 @@ function UseCaseHero({ id }: { id: UseCaseId }) {
                 {item}
               </li>
             ))}
-          </motion.ul>
+          </ul>
         </div>
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: EASE, delay: 0.3 }}
-          className="w-full max-w-xl lg:max-w-none"
+        <div
+          style={entrance(0.25, 24)}
+          className="hero-rise w-full max-w-xl lg:max-w-none"
         >
           <DecisionTrace trace={h.trace} />
-        </motion.div>
+        </div>
       </div>
       {/* Proof first: the references are outside this sector, but they are in production. */}
       <div className="relative mx-auto mt-14 flex max-w-7xl flex-wrap items-center gap-x-12 gap-y-5 px-6 text-white/80 sm:mt-20">
@@ -310,7 +295,7 @@ function UseCaseCta({ id }: { id: UseCaseId }) {
   return (
     <section className="px-4 pb-10 pt-4 sm:pt-10">
       <div className="dark relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-ink px-6 py-14 text-white sm:rounded-[2.5rem] sm:px-16 sm:py-20">
-        <img src="/brand/neon-wallpaper.webp" alt="" aria-hidden className="absolute inset-0 size-full object-cover object-[100%_75%] opacity-40 sm:opacity-80" />
+        <img {...WALLPAPER} sizes="100vw" alt="" aria-hidden className="absolute inset-0 size-full object-cover object-[100%_75%] opacity-40 sm:opacity-80" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/90 to-ink/50 sm:bg-gradient-to-r sm:via-ink/85 sm:to-transparent" aria-hidden />
         <div className="relative max-w-xl">
           <Reveal>

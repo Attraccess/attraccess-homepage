@@ -1,8 +1,8 @@
-import { AnimatePresence, motion, useAnimate, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m, useAnimate, useReducedMotion } from 'motion/react';
 import { Wifi } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { beep } from '../lib/sound';
-import { EASE } from './primitives';
+import { EASE, entrance, LOGO_MARK } from './primitives';
 
 /** An employee badge in the brand colours. Sizes are in em, so the parent's font size scales it. */
 export function RfidBadge({ name, role }: { name: string; role: string }) {
@@ -10,12 +10,13 @@ export function RfidBadge({ name, role }: { name: string; role: string }) {
     <span className="relative block aspect-[1.586] overflow-hidden rounded-[0.6rem] bg-gradient-to-br from-[#256d7b] to-[#163f48] p-[8%] text-left font-sans font-normal leading-normal tracking-normal text-white shadow-[0_24px_40px_-14px_rgb(0_0_0/0.6)] ring-1 ring-white/15">
       <span className="absolute -right-[18%] -top-[30%] aspect-square w-[60%] rounded-full bg-white/10" aria-hidden />
       <span className="flex items-start justify-between">
-        <img src="/logo.png" alt="" className="h-[1.7em] w-auto opacity-90" draggable={false} />
+        <img {...LOGO_MARK} alt="" className="h-[1.7em] w-auto opacity-90" draggable={false} />
         <Wifi className="size-[1.3em] rotate-90 opacity-80" aria-hidden />
       </span>
       <span className="absolute inset-x-[8%] bottom-[9%]">
-        <span className="block font-display text-[1.25em] font-bold leading-none">{name}</span>
-        <span className="mt-[0.3em] block text-[0.7em] text-white/70">{role}</span>
+        {/* Generated content, not text: the card sits inside the hero <h1>, and its words must not become part of the heading. */}
+        <span data-text={name} className="block font-display text-[1.25em] font-bold leading-none before:content-[attr(data-text)]" />
+        <span data-text={role} className="mt-[0.3em] block text-[0.7em] text-white/70 before:content-[attr(data-text)]" />
       </span>
     </span>
   );
@@ -82,7 +83,7 @@ function TapWord({
         {tapped &&
           !reduce &&
           [0, 1, 2].map((i) => (
-            <motion.span
+            <m.span
               key={`${run}-${i}`}
               aria-hidden
               className="pointer-events-none absolute left-1/2 top-1/2 -ml-[0.5em] -mt-[0.5em] size-[1em] rounded-full border-[0.035em] border-accent"
@@ -94,7 +95,7 @@ function TapWord({
           ))}
       </AnimatePresence>
 
-      <motion.span
+      <m.span
         className="relative inline-block"
         initial={false}
         animate={
@@ -106,7 +107,7 @@ function TapWord({
       >
         {word}
         <svg viewBox="0 0 300 20" className="absolute -bottom-[0.16em] left-0 h-[0.2em] w-full text-rose" preserveAspectRatio="none" aria-hidden>
-          <motion.path
+          <m.path
             d="M2 14 C 60 4, 120 4, 160 10 S 260 18, 298 6"
             fill="none"
             stroke="currentColor"
@@ -117,7 +118,7 @@ function TapWord({
             transition={{ duration: 0.6, ease: 'easeInOut', delay: tapped ? 0.25 : 0 }}
           />
         </svg>
-      </motion.span>
+      </m.span>
 
       {!reduce && (
         <span className="pointer-events-none absolute left-1/2 top-1/2 z-10 w-[clamp(7rem,16vw,13rem)] -translate-x-1/2 -translate-y-1/2" aria-hidden>
@@ -132,6 +133,7 @@ function TapWord({
 
 /** "Every machine. / Every operator. / One tap." – the last word is literally tapped with a badge on page load. */
 export function TapHeadline({
+  eyebrow,
   lines,
   lead,
   word,
@@ -141,6 +143,8 @@ export function TapHeadline({
   delay = 1,
   onTap,
 }: {
+  /** Small kicker above the big lines. It is part of the <h1> so the heading names the topic, not only the slogan. */
+  eyebrow: string;
   lines: readonly string[];
   lead: string;
   word: string;
@@ -152,21 +156,19 @@ export function TapHeadline({
 }) {
   return (
     <h1 className={className}>
-      {lines.map((line, index) => (
-        <span key={line} className="block overflow-hidden pb-[0.06em]">
-          <motion.span className="inline-block" initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 0.9, ease: EASE, delay: 0.1 + index * 0.12 }}>
-            {line}
-          </motion.span>
-        </span>
+      <span style={entrance(0, 10)} className="hero-rise mb-8 block font-mono text-xs font-normal uppercase tracking-[0.25em] text-neon">
+        {eyebrow}
+      </span>{' '}
+      {lines.map((line) => (
+        // The spaces keep the lines apart in the heading text search engines and screen readers get.
+        <Fragment key={line}>
+          {/* No entrance animation: the headline is the page's largest text (its LCP), so it shows with the first paint. */}
+          <span className="block pb-[0.06em]">{line}</span>{' '}
+        </Fragment>
       ))}
-      <motion.span
-        className="block pb-[0.22em]"
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.9, ease: EASE, delay: 0.1 + lines.length * 0.12 }}
-      >
+      <span className="block pb-[0.22em]">
         <span className="text-accent">{lead}</span> <TapWord word={word} badge={badge} replayLabel={replayLabel} delay={delay} onTap={onTap} />
-      </motion.span>
+      </span>
     </h1>
   );
 }

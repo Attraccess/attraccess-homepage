@@ -9,7 +9,7 @@ import {
   buttonVariants,
 } from '@heroui/react';
 import { AttraccessLogo } from '../components/AttraccessLogo';
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import {
   Activity,
   ArrowRight,
@@ -23,7 +23,7 @@ import {
   ShieldCheck,
   type LucideIcon,
 } from 'lucide-react';
-import { Reveal, SectionHeading } from '../components/primitives';
+import { Reveal, SectionHeading, WALLPAPER, MASCOT } from '../components/primitives';
 import { useSite } from '../lib/site';
 import { USE_CASE_IDS, pathFor } from '../lib/routes';
 
@@ -52,7 +52,7 @@ export function Trust() {
             const branded = index === 0 || index === 7;
             return (
               <Reveal key={item.key} delay={(index % 4) * 0.06} className={wide ? 'lg:col-span-2' : ''}>
-                <motion.div
+                <m.div
                   whileHover={{ y: -4 }}
                   className={`group relative h-full overflow-hidden rounded-2xl border border-border p-6 ${branded ? 'bg-accent text-accent-foreground' : 'bg-surface'}`}
                 >
@@ -65,7 +65,7 @@ export function Trust() {
                       aria-hidden
                     />
                   )}
-                </motion.div>
+                </m.div>
               </Reveal>
             );
           })}
@@ -135,7 +135,7 @@ export function Faq() {
         <div className="lg:sticky lg:top-32 lg:self-start">
           <SectionHeading eyebrow={copy.faq.eyebrow} title={copy.faq.title} align="left" />
           <Reveal delay={0.1}>
-            <img src="/brand/mascot.webp" alt="" aria-hidden className="mt-8 hidden w-28 -rotate-6 lg:block" />
+            <img {...MASCOT} alt="" aria-hidden loading="lazy" className="mt-8 hidden w-28 -rotate-6 lg:block" />
           </Reveal>
         </div>
         <Reveal delay={0.1}>
@@ -165,7 +165,7 @@ export function FinalCta() {
   return (
     <section className="px-4 pb-10">
       <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-ink px-8 py-20 text-white sm:px-16">
-        <img src="/brand/neon-wallpaper.webp" alt="" aria-hidden className="absolute inset-0 size-full object-cover object-[100%_75%] opacity-80" />
+        <img {...WALLPAPER} sizes="100vw" alt="" aria-hidden className="absolute inset-0 size-full object-cover object-[100%_75%] opacity-80" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-transparent" aria-hidden />
         <div className="relative max-w-xl">
           <Reveal>

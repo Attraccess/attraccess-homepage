@@ -1,5 +1,5 @@
-import { AnimatePresence, motion, type HTMLMotionProps } from 'motion/react';
-import type { ReactNode } from 'react';
+import { AnimatePresence, m, type HTMLMotionProps } from 'motion/react';
+import type { CSSProperties, ReactNode } from 'react';
 import { shotSrc, useSite, type ShotName } from '../lib/site';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -7,7 +7,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 /** Fades and lifts its children in once they scroll into view. */
 export function Reveal({ delay = 0, y = 24, ...props }: HTMLMotionProps<'div'> & { delay?: number; y?: number }) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '0px 0px -12% 0px' }}
@@ -45,15 +45,33 @@ export function SectionHeading({
 }
 
 /** A theme- and locale-aware product screenshot that cross-fades when either changes. */
-export function Shot({ name, alt, className = '', priority = false }: { name: ShotName; alt: string; className?: string; priority?: boolean }) {
+export function Shot({
+  name,
+  alt,
+  className = '',
+  priority = false,
+  sizes = '(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 100vw',
+}: {
+  name: ShotName;
+  alt: string;
+  className?: string;
+  priority?: boolean;
+  /** Rendered width, so phones and half-width frames get the 1000 px file. */
+  sizes?: string;
+}) {
   const { locale, theme } = useSite();
   const src = shotSrc(name, locale, theme);
+  const mobile = name.startsWith('mobile-');
   return (
     <div className={`relative overflow-hidden ${className}`}>
       <AnimatePresence initial={false} mode="popLayout">
-        <motion.img
+        <m.img
           key={src}
           src={src}
+          srcSet={mobile ? undefined : `${src.replace(/\.webp$/, '-1000.webp')} 1000w, ${src} 2000w`}
+          sizes={mobile ? undefined : sizes}
+          width={mobile ? 780 : 2000}
+          height={mobile ? 1688 : 1250}
           alt={alt}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
@@ -93,3 +111,33 @@ export function BrowserFrame({ url, children, className = '' }: { url: string; c
 }
 
 export { EASE };
+
+/** The neon wallpaper behind dark sections, with a smaller file for phones. Spread onto an <img>. */
+export const WALLPAPER = {
+  src: '/brand/neon-wallpaper.webp',
+  srcSet: '/brand/neon-wallpaper-480.webp 480w, /brand/neon-wallpaper-760.webp 760w, /brand/neon-wallpaper.webp 951w',
+  width: 951,
+  height: 1080,
+} as const;
+
+/** The raccoon-in-keyhole mark (from /logo.png, see scripts/image-variants.mjs). Spread onto an <img>. */
+export const LOGO_MARK = { src: '/brand/logo-mark.webp', width: 48, height: 96 } as const;
+
+/** The mascot illustration, shown at most ~120 px wide. */
+export const MASCOT = { src: '/brand/mascot-240.webp', width: 240, height: 479 } as const;
+
+/** The Attractap photo; the 600 px file covers it at phone and laptop sizes. */
+export const ATTRACTAP = {
+  src: '/hardware/attractap.webp',
+  srcSet: '/hardware/attractap-600.webp 600w, /hardware/attractap.webp 900w',
+  width: 900,
+  height: 1622,
+} as const;
+
+/**
+ * Inline style for the CSS entrance class `hero-rise` in styles.css. Use it instead
+ * of Motion's `initial` for anything in the first viewport, so it paints before JavaScript runs.
+ */
+export function entrance(delay: number, rise?: number): CSSProperties {
+  return { '--delay': `${delay}s`, ...(rise !== undefined && { '--rise': `${rise}px` }) } as CSSProperties;
+}

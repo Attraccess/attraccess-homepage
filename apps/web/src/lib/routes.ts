@@ -23,7 +23,7 @@ export const ROUTES: PageRoute[] = [
   { id: 'industry', paths: { en: '/use-cases/manufacturing', de: '/de/einsatzbereiche/produktion' }, indexable: true },
   { id: 'research', paths: { en: '/use-cases/labs-and-universities', de: '/de/einsatzbereiche/labore-und-hochschulen' }, indexable: true },
   { id: 'contact', paths: { en: '/contact', de: '/de/contact' }, indexable: true },
-  { id: 'credits', paths: { en: '/credits', de: '/de/credits' }, indexable: true },
+  { id: 'credits', paths: { en: '/credits', de: '/de/credits' }, indexable: false },
   { id: 'privacy', paths: { en: '/datenschutz', de: '/datenschutz' }, contentLocale: 'de', indexable: false },
   { id: 'terms', paths: { en: '/agb', de: '/agb' }, contentLocale: 'de', indexable: false },
   { id: 'imprint', paths: { en: '/impressum', de: '/impressum' }, contentLocale: 'de', indexable: false },

@@ -1,9 +1,10 @@
 export const en = {
   meta: {
     lang: 'en',
-    title: 'Attraccess – Machine access control for industry, R&D and universities',
+    ogImageAlt: 'Attraccess: machine access control with the Attractap NFC badge reader',
+    title: 'Machine Access Control for Industry & Labs | Attraccess',
     description:
-      'Qualification checks at the badge reader, machine enablement through your PLC and a record of every session. On-premises, with single sign-on, for companies, research labs and universities.',
+      'Attraccess checks safety briefings and machine trainings at the NFC badge reader, enables machines via your PLC and logs every session. On-premises, with SSO.',
   },
   nav: {
     features: 'How it works',
@@ -57,16 +58,19 @@ export const en = {
       {
         key: 'qualify',
         title: 'Qualify',
+        alt: 'Attraccess resource page listing the people qualified to use a machine',
         body: 'Record safety briefings and machine introductions with an expiry date. Appoint trainers per machine or machine group, and require a yearly refresher.',
       },
       {
         key: 'tap',
         title: 'Tap',
+        alt: 'Attraccess flow that enables a machine through the PLC when a qualified badge is tapped',
         body: 'The operator taps their badge at the reader. Attraccess checks the qualification and enables the machine through your PLC – or keeps it locked.',
       },
       {
         key: 'record',
         title: 'Record',
+        alt: 'Attraccess usage history: every machine session with person and duration',
         body: 'Every session with person, duration, project and report. Usage hours feed preventive maintenance, exports feed your auditors.',
       },
     ],
@@ -76,10 +80,10 @@ export const en = {
     title: 'Desk, shop floor, pocket, machine.',
     lead: 'One web app on desktops, tablets and phones – and on the Attractap touchscreen at the machine. Nothing to install, nothing to keep in sync.',
     items: [
-      { key: 'desktop', title: 'Desktop', body: 'The full console for safety officers, shop-floor leads and admins: qualifications, maintenance, audit exports.' },
-      { key: 'tablet', title: 'Tablet', body: 'Walk the shop floor with live machine status, defect reports and introductions at hand.' },
-      { key: 'phone', title: 'Phone', body: 'Installable web app: start sessions via QR code, report defects with a photo, check your history.' },
-      { key: 'reader', title: 'Attractap reader', body: 'Touchscreen badge reader at the machine. Same app, same rules – right where the work happens.' },
+      { key: 'desktop', title: 'Desktop', alt: 'Attraccess machine overview in a desktop browser', body: 'The full console for safety officers, shop-floor leads and admins: qualifications, maintenance, audit exports.' },
+      { key: 'tablet', title: 'Tablet', alt: 'Attraccess machine page with live status on a tablet', body: 'Walk the shop floor with live machine status, defect reports and introductions at hand.' },
+      { key: 'phone', title: 'Phone', alt: 'Attraccess machine page on a phone', body: 'Installable web app: start sessions via QR code, report defects with a photo, check your history.' },
+      { key: 'reader', title: 'Attractap reader', alt: 'Attractap Touch NFC badge reader for mounting at a machine', body: 'Touchscreen badge reader at the machine. Same app, same rules – right where the work happens.' },
     ],
   },
   companion: {
@@ -240,6 +244,10 @@ export const en = {
     title: 'Good questions.',
     items: [
       {
+        q: 'What is machine access control?',
+        a: 'A door reader decides who enters a room. Machine access control decides who may start a particular machine: only people whose safety briefing and machine introduction are valid. Attraccess checks that at the badge reader, enables the machine through your PLC or a relay, and records every session.',
+      },
+      {
         q: 'How does Attraccess switch our machines?',
         a: 'Through the controllers you already have. The WAGO plugin drives PLC outputs directly; flows send MQTT, AMQP or HTTP messages to anything else. For smaller setups, Shelly relays work too. OPC UA support is planned.',
       },
@@ -266,6 +274,10 @@ export const en = {
       {
         q: 'Is it really free for non-profits?',
         a: 'Yes. Non-profit organisations get the full feature set at no cost. Commercial use needs a license after a 30-day evaluation.',
+      },
+      {
+        q: 'Is Attraccess open source?',
+        a: 'It is source-available: the code is public on GitHub under the Prosperity Public License 3.0 (modified), so your security team can read it. Non-profits use it for free; commercial use needs a license.',
       },
       {
         q: 'What do the screenshots show?',
@@ -328,9 +340,9 @@ export const en = {
     },
     pages: {
       kritis: {
-        metaTitle: 'Attraccess for airports, utilities and critical infrastructure',
+        metaTitle: 'Training & Permit Checks for Airports | Attraccess',
         metaDescription:
-          'Apron permits, vehicle-type trainings and departure checks, documented on your own servers. Engine-start release from a reader in the cab is planned.',
+          'Apron permits, vehicle-type trainings and departure checks, recorded on your own servers for airports and utilities. Engine-start release is planned.',
         card: {
           title: 'Airports & critical infrastructure',
           body: 'Apron permits and type trainings for ground support equipment, utility workshops and plant rooms – documented on your own servers. Engine start release is planned.',
@@ -456,9 +468,9 @@ export const en = {
         },
       },
       industry: {
-        metaTitle: 'Attraccess for manufacturing – qualified operators only, enabled through your PLC',
+        metaTitle: 'Machine Access Control for Manufacturing | Attraccess',
         metaDescription:
-          'Safety briefings and machine introductions checked at the badge reader, machines enabled through your PLC, control PCs locked by the Companion app, and every session recorded for audits and cost centres.',
+          'Only briefed operators start the CNC, laser or press: training checked at the badge reader, machine enabled via PLC, every session logged for audits.',
         card: {
           title: 'Manufacturing & production',
           body: 'Only briefed operators start the CNC, laser or press. Enabled through your PLC, control PCs locked until a session runs, every session on record for audits and cost centres.',
@@ -571,9 +583,9 @@ export const en = {
         },
       },
       research: {
-        metaTitle: 'Attraccess for labs, workshops and universities',
+        metaTitle: 'Equipment Access for University Labs | Attraccess',
         metaDescription:
-          'Introductions that scale to a whole campus: campus badges, single sign-on, supervised first sessions and billing for external users. In use at Hamburg University of Technology.',
+          'Machine inductions at campus scale: campus badges, university SSO, supervised first sessions and billing for external users. In use at TU Hamburg.',
         card: {
           title: 'Labs & universities',
           body: 'Students and staff only use what they’ve been introduced to. Campus badges, sign-in with the university account, supervised first sessions and billing for external users.',
@@ -683,7 +695,7 @@ export const en = {
     },
   },
   contact: {
-    metaTitle: 'Contact – Attraccess',
+    metaTitle: 'Contact & Free Intro Call | Attraccess',
     metaDescription: 'A pilot on a few machines, a commercial license or questions about integration? Write to the Attraccess team.',
     eyebrow: 'Contact',
     title: 'Let’s talk about your machines.',

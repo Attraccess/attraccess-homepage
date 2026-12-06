@@ -1,7 +1,7 @@
 import { Button, Input, Label, TextArea, TextField } from '@heroui/react';
 import { ArrowRight, Check, Mail } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
-import { Reveal } from '../components/primitives';
+import { Reveal, MASCOT } from '../components/primitives';
 import { trackEvent } from '../lib/analytics';
 import { pathFor } from '../lib/routes';
 import { useSite } from '../lib/site';
@@ -81,7 +81,7 @@ export function ContactPage() {
           </Reveal>
           <Reveal delay={0.2}>
             <aside className="h-full rounded-3xl bg-ink p-8 text-white">
-              <img src="/brand/mascot.webp" alt="" aria-hidden className="w-16" />
+              <img {...MASCOT} alt="" aria-hidden loading="lazy" className="w-16" />
               <h2 className="mt-6 text-2xl font-bold">{c.nextTitle}</h2>
               <ol className="mt-5 space-y-4">
                 {c.next.map((step, index) => (

@@ -1,8 +1,7 @@
 import { Pause, Play } from 'lucide-react';
-import { motion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { useSite } from '../lib/site';
-import { EASE } from './primitives';
+import { entrance } from './primitives';
 
 // Product film (motion/ in the hero workspace). Both cuts share one 52 s timeline, so switching between
 // the 16:9 and the 4:5 phone cut keeps the current time.
@@ -108,21 +107,41 @@ export function HeroFilm() {
   }, [userPaused]);
 
   return (
-    <motion.figure
+    <figure
       ref={frame}
-      initial={{ opacity: 0, y: 28 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 1, ease: EASE, delay: 0.75 }}
+      style={entrance(0.55, 28)}
       aria-label={f.label}
-      className="relative mx-auto mt-16 aspect-[4/5] max-w-6xl overflow-hidden rounded-2xl border border-white/10 bg-[#162124] shadow-[0_40px_120px_-20px_rgb(0_0_0/0.6),0_0_140px_-40px_rgb(37_109_123/0.55)] sm:mt-20 sm:aspect-video"
+      className="hero-rise relative mx-auto mt-16 aspect-[4/5] max-w-6xl overflow-hidden rounded-2xl border border-white/10 bg-[#162124] shadow-[0_40px_120px_-20px_rgb(0_0_0/0.6),0_0_140px_-40px_rgb(37_109_123/0.55)] sm:mt-20 sm:aspect-video"
     >
       <picture>
-        <source media={NARROW} type="image/avif" srcSet={`${BASE}/poster-portrait${suffix}.avif`} />
-        <source media={NARROW} type="image/webp" srcSet={`${BASE}/poster-portrait${suffix}.webp`} />
-        <source media={NARROW} type="image/jpeg" srcSet={`${BASE}/poster-portrait${suffix}.jpg`} />
-        <source type="image/avif" srcSet={`${BASE}/poster-landscape${suffix}.avif`} />
-        <source type="image/webp" srcSet={`${BASE}/poster-landscape${suffix}.webp`} />
-        <img src={`${BASE}/poster-landscape${suffix}.jpg`} alt="" width={1920} height={1080} decoding="async" className="absolute inset-0 size-full object-cover" />
+        {/* Smaller -720/-1280 files from scripts/image-variants.mjs; the frame is at most max-w-6xl (1152 px). */}
+        {(['avif', 'webp', 'jpg'] as const).map((format) => (
+          <source
+            key={`portrait-${format}`}
+            media={NARROW}
+            type={`image/${format === 'jpg' ? 'jpeg' : format}`}
+            sizes="calc(100vw - 2rem)"
+            srcSet={`${BASE}/poster-portrait${suffix}-720.${format} 720w, ${BASE}/poster-portrait${suffix}.${format} 1080w`}
+          />
+        ))}
+        {(['avif', 'webp'] as const).map((format) => (
+          <source
+            key={`landscape-${format}`}
+            type={`image/${format}`}
+            sizes="(min-width: 1200px) 1152px, 100vw"
+            srcSet={`${BASE}/poster-landscape${suffix}-1280.${format} 1280w, ${BASE}/poster-landscape${suffix}.${format} 1920w`}
+          />
+        ))}
+        <img
+          src={`${BASE}/poster-landscape${suffix}.jpg`}
+          srcSet={`${BASE}/poster-landscape${suffix}-1280.jpg 1280w, ${BASE}/poster-landscape${suffix}.jpg 1920w`}
+          sizes="(min-width: 1200px) 1152px, 100vw"
+          alt=""
+          width={1920}
+          height={1080}
+          decoding="async"
+          className="absolute inset-0 size-full object-cover"
+        />
       </picture>
       <video
         ref={video}
@@ -144,6 +163,6 @@ export function HeroFilm() {
       >
         {userPaused ? <Play className="size-4" aria-hidden /> : <Pause className="size-4" aria-hidden />}
       </button>
-    </motion.figure>
+    </figure>
   );
 }

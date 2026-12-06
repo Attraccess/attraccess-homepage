@@ -1,5 +1,25 @@
 @import 'tailwindcss';
-@import '@heroui/styles';
+/*
+ * HeroUI styles for only the components this site renders (Button, Accordion, Checkbox, Input,
+ * TextField, TextArea, Label). The full `@heroui/styles` bundle is ~420 KB of render-blocking CSS for
+ * date pickers, tables and the like. Mirrors node_modules/@heroui/styles/dist/index.css; using a new
+ * HeroUI component means adding its CSS file here.
+ */
+@layer theme, base, components, utilities;
+@import '@heroui/styles/base' layer(base);
+@import '@heroui/styles/base/scrollbar.css' layer(base);
+@import '@heroui/styles/components/label.css' layer(components);
+@import '@heroui/styles/components/description.css' layer(components);
+@import '@heroui/styles/components/field-error.css' layer(components);
+@import '@heroui/styles/components/accordion.css' layer(components);
+@import '@heroui/styles/components/button.css' layer(components);
+@import '@heroui/styles/components/checkbox.css' layer(components);
+@import '@heroui/styles/components/input.css' layer(components);
+@import '@heroui/styles/components/textfield.css' layer(components);
+@import '@heroui/styles/components/textarea.css' layer(components);
+@import '@heroui/styles/themes/default' layer(theme);
+@import '@heroui/styles/utilities';
+@import '@heroui/styles/variants';
 @import './tokens.css';
 @import '@fontsource-variable/bricolage-grotesque';
 @import '@fontsource-variable/inter';
@@ -40,8 +60,10 @@
 }
 
 @layer base {
+  /* Native smooth scrolling for in-page links. Lenis did this in JavaScript, but it re-measured the
+     whole page on every content resize and cost over a second of main-thread time while loading. */
   html {
-    scroll-behavior: auto;
+    scroll-padding-top: 5rem;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -124,8 +146,40 @@
   display: none;
 }
 
+/*
+ * First-viewport entrances run in CSS, not Motion: Motion writes `opacity:0` into the prerendered
+ * HTML and only reveals it after the whole bundle has run, which held back the hero text (and LCP)
+ * for seconds. These start with the first paint. Set the delay with `--delay`, the offset with `--rise`.
+ */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise, 16px));
+  }
+}
+.hero-rise {
+  animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
+}
+/*
+ * Sections below the first screen are only laid out and painted once they come near the viewport.
+ * Saves over a second of style and layout work while the page loads on phones, and defers the fonts
+ * those sections use. `auto` remembers each section's real height once it has been rendered.
+ */
+main > section:not(:first-child),
+body > #root > footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-marquee,
+  .hero-rise {
     animation: none;
   }
 }

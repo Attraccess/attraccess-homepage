@@ -2,7 +2,7 @@ import { Button, buttonVariants } from '@heroui/react';
 import { AttraccessLogo } from '../components/AttraccessLogo';
 import { ChevronDown, Languages, Menu, Moon, Sun, X } from 'lucide-react';
 import { USE_CASE_ICONS } from '../components/useCaseIcons';
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
+import { AnimatePresence, m, useMotionValueEvent, useScroll } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { rememberLanguage, useSite } from '../lib/site';
 import { USE_CASE_IDS, languageSwitchHref, pathFor, type UseCaseId } from '../lib/routes';
@@ -34,7 +34,7 @@ export function Nav() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded focus:bg-surface focus:px-3 focus:py-2">
         {copy.nav.skip}
       </a>
-      <motion.nav
+      <m.nav
         animate={{
           maxWidth: scrolled ? 1100 : 1280,
           paddingTop: scrolled ? 8 : 14,
@@ -76,7 +76,8 @@ export function Nav() {
             lang={otherLocale}
           >
             <Languages className="size-4" aria-hidden />
-            <span className="hidden sm:inline">{copy.nav.language}</span>
+            {/* Visually hidden on phones, but still the link's name. */}
+            <span className="sr-only sm:not-sr-only">{copy.nav.language}</span>
           </a>
           <Button
             variant="ghost"
@@ -86,7 +87,7 @@ export function Nav() {
             onPress={toggleTheme}
           >
             <AnimatePresence mode="wait" initial={false}>
-              <motion.span
+              <m.span
                 key={theme}
                 initial={{ rotate: -90, scale: 0.5, opacity: 0 }}
                 animate={{ rotate: 0, scale: 1, opacity: 1 }}
@@ -95,7 +96,7 @@ export function Nav() {
                 className="inline-flex"
               >
                 {theme === 'dark' ? <Sun className="size-4" /> : <Moon className="size-4" />}
-              </motion.span>
+              </m.span>
             </AnimatePresence>
           </Button>
           <a href={pathFor('contact', locale)} className={`${buttonVariants({ variant: 'primary', size: 'sm' })} hidden whitespace-nowrap sm:inline-flex`}>
@@ -105,12 +106,10 @@ export function Nav() {
             {open ? <X className="size-4" /> : <Menu className="size-4" />}
           </Button>
         </div>
-      </motion.nav>
+      </m.nav>
       <AnimatePresence>
         {open && (
-          <motion.div
-            // The menu scrolls by itself; without this the smooth scroll takes the wheel and moves the page behind it.
-            data-lenis-prevent
+          <m.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
@@ -134,7 +133,7 @@ export function Nav() {
                 {link.label}
               </a>
             ))}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>
@@ -184,7 +183,7 @@ function UseCaseMenu() {
       </button>
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             id="use-case-menu"
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
@@ -212,7 +211,7 @@ function UseCaseMenu() {
                 </a>
               );
             })}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

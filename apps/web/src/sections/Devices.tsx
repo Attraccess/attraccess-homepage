@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { Monitor, Nfc, Smartphone, Tablet, type LucideIcon } from 'lucide-react';
 import { AttractapMock, LaptopFrame, PhoneFrame, TabletFrame } from '../components/DeviceFrames';
 import { EASE, SectionHeading, Shot } from '../components/primitives';
@@ -34,7 +34,7 @@ function Device({ device, alt }: { device: string; alt: string }) {
         <img src={shotSrc('mobile-resource', locale, theme)} alt={alt} loading="lazy" className="block w-full" />
       </PhoneFrame>
     );
-  return <AttractapMock className="drop-shadow-[0_24px_30px_rgb(0_0_0/0.3)]" />;
+  return <AttractapMock alt={alt} className="drop-shadow-[0_24px_30px_rgb(0_0_0/0.3)]" />;
 }
 
 export function Devices() {
@@ -46,7 +46,7 @@ export function Devices() {
         <SectionHeading eyebrow={d.eyebrow} title={d.title} lead={d.lead} />
         <div className="mt-16 flex flex-wrap items-end justify-center gap-x-[2.5%] gap-y-10">
           {d.items.map((item, index) => (
-            <motion.div
+            <m.div
               key={item.key}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -54,8 +54,8 @@ export function Devices() {
               transition={{ duration: 0.8, ease: EASE, delay: index * 0.12 }}
               className={WIDTHS[item.key]}
             >
-              <Device device={item.key} alt={item.title} />
-            </motion.div>
+              <Device device={item.key} alt={item.alt} />
+            </m.div>
           ))}
         </div>
         <div className="mx-auto h-px max-w-6xl bg-gradient-to-r from-transparent via-border to-transparent" aria-hidden />

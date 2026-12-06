@@ -14,12 +14,12 @@ describe('KRITIS use-case copy', () => {
   it.each([
     ['en', en, 'Engine start release on the vehicle'],
     ['de', de, 'Startfreigabe am Fahrzeug'],
-  ] as const)('shows engine-start release as planned (%s)', (locale, copy, title) => {
+  ] as const)('shows engine-start release as planned (%s)', async (locale, copy, title) => {
     const page = copy.useCases.pages.kritis;
     expect(page.capabilities.items.find((item) => item.title === title)?.status).toBe('planned');
     // The hint has to reach the page, not only the dictionary.
     expect(page.hero.trace.plannedNote).toBeTruthy();
-    expect(render('kritis', locale)).toContain(page.hero.trace.plannedNote);
+    expect(await render('kritis', locale)).toContain(page.hero.trace.plannedNote);
   });
 });
 
