@@ -34,7 +34,7 @@ function Device({ device, alt }: { device: string; alt: string }) {
         <img src={shotSrc('mobile-resource', locale, theme)} alt={alt} loading="lazy" className="block w-full" />
       </PhoneFrame>
     );
-  return <AttractapMock className="drop-shadow-[0_24px_30px_rgb(0_0_0/0.3)]" />;
+  return <AttractapMock alt={alt} className="drop-shadow-[0_24px_30px_rgb(0_0_0/0.3)]" />;
 }
 
 export function Devices() {
@@ -54,7 +54,7 @@ export function Devices() {
               transition={{ duration: 0.8, ease: EASE, delay: index * 0.12 }}
               className={WIDTHS[item.key]}
             >
-              <Device device={item.key} alt={item.title} />
+              <Device device={item.key} alt={item.alt} />
             </motion.div>
           ))}
         </div>

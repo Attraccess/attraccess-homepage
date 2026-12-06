@@ -31,7 +31,7 @@ export function Story() {
                     <p className="mt-4 max-w-md text-lg leading-relaxed text-muted">{step.body}</p>
                   </div>
                   <BrowserFrame url={url}>
-                    <Shot name={shot} alt={step.title} />
+                    <Shot name={shot} alt={step.alt} />
                   </BrowserFrame>
                 </div>
               </Reveal>

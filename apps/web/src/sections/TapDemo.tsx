@@ -3,7 +3,8 @@ import { AnimatePresence, motion, useAnimationControls } from 'motion/react';
 import { Fan, Nfc, RotateCcw, Volume2, VolumeX, Wifi } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
 import { AttractapScreen } from '../components/AttractapScreen';
-import { SectionHeading } from '../components/primitives';
+import { readerAlt } from '../components/DeviceFrames';
+import { SectionHeading, WALLPAPER, LOGO_MARK, ATTRACTAP } from '../components/primitives';
 import { formatMoney, initialReaderState, readerReducer, sessionMinutes, type CardKey, type LogTone } from '../lib/reader';
 import { fill, useSite } from '../lib/site';
 import { beep } from '../lib/sound';
@@ -56,12 +57,11 @@ function MemberCard({
         if (overPad(info.point.x - window.scrollX, info.point.y - window.scrollY)) onPresent(card);
       }}
       onTap={() => onPresent(card)}
-      aria-label={`${person.name} – ${person.role}`}
       className={`relative aspect-[1.586] w-full max-w-[15rem] cursor-grab touch-none select-none overflow-hidden rounded-2xl bg-gradient-to-br p-4 text-left text-white shadow-[0_20px_40px_-16px_rgb(0_0_0/0.6)] ${CARD_STYLE[card]}`}
     >
       <span className="absolute -right-6 -top-6 size-28 rounded-full bg-white/10" aria-hidden />
       <span className="flex items-start justify-between">
-        <img src="/logo.png" alt="" className="h-8 w-auto opacity-90" draggable={false} />
+        <img {...LOGO_MARK} alt="" className="h-8 w-auto opacity-90" draggable={false} />
         <Wifi className="size-5 rotate-90 opacity-80" aria-hidden />
       </span>
       <span className="absolute inset-x-4 bottom-3.5">
@@ -132,7 +132,7 @@ export function TapDemo() {
 
   return (
     <section id="reader" className="relative overflow-hidden bg-ink py-28 text-white">
-      <img src="/brand/neon-wallpaper.webp" alt="" aria-hidden className="pointer-events-none absolute inset-0 size-full object-cover opacity-25 mix-blend-screen" />
+      <img {...WALLPAPER} sizes="100vw" alt="" aria-hidden className="pointer-events-none absolute inset-0 size-full object-cover opacity-25 mix-blend-screen" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,var(--color-ink)_80%)]" aria-hidden />
 
       <div className="relative mx-auto max-w-7xl px-6">
@@ -153,7 +153,7 @@ export function TapDemo() {
           {/* The reader */}
           <motion.div animate={shake} className="order-1 mx-auto w-full max-w-[380px] lg:order-2">
             <div ref={deviceRef} className="relative drop-shadow-[0_40px_60px_rgb(0_0_0/0.6)]">
-              <img src="/hardware/attractap.webp" alt="Attractap Touch" className="block w-full select-none" draggable={false} />
+              <img {...ATTRACTAP} sizes="(min-width: 1024px) 380px, 90vw" loading="lazy" alt={readerAlt(copy)} className="block h-auto w-full select-none" draggable={false} />
               <div
                 className="absolute overflow-clip rounded-[2.5%]"
                 style={rectStyle(SCREEN)}
@@ -210,7 +210,7 @@ export function TapDemo() {
               </div>
 
               <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl bg-white/[0.05] p-3">
-                <img src="/demo/laser-cutter.webp" alt="" className="size-12 rounded-lg object-cover" />
+                <img src="/demo/laser-cutter.webp" alt="" loading="lazy" className="size-12 rounded-lg object-cover" />
                 <div className="flex-1">
                   <div className="font-semibold">{t.device.resources.laser}</div>
                   <div className="font-mono text-xs tabular-nums text-white/60">

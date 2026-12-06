@@ -76,7 +76,8 @@ export function Nav() {
             lang={otherLocale}
           >
             <Languages className="size-4" aria-hidden />
-            <span className="hidden sm:inline">{copy.nav.language}</span>
+            {/* Visually hidden on phones, but still the link's name. */}
+            <span className="sr-only sm:not-sr-only">{copy.nav.language}</span>
           </a>
           <Button
             variant="ghost"
@@ -109,8 +110,6 @@ export function Nav() {
       <AnimatePresence>
         {open && (
           <motion.div
-            // The menu scrolls by itself; without this the smooth scroll takes the wheel and moves the page behind it.
-            data-lenis-prevent
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}

@@ -1,5 +1,3 @@
-import Lenis from 'lenis';
-import { useEffect } from 'react';
 import { SiteProvider, type Locale } from './lib/site';
 import type { PageId } from './lib/routes';
 import { Nav } from './sections/Nav';
@@ -16,14 +14,6 @@ import { CreditsPage } from './pages/Credits';
 import { ImprintPage, PrivacyPage, TermsPage } from './pages/Legal';
 import { NotFoundPage } from './pages/NotFound';
 import { SmallTeam, UseCasePage, UseCases } from './pages/UseCase';
-
-function useSmoothScroll() {
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const lenis = new Lenis({ autoRaf: true, anchors: { offset: -80 }, lerp: 0.12 });
-    return () => lenis.destroy();
-  }, []);
-}
 
 function HomePage() {
   return (
@@ -59,7 +49,6 @@ const PAGES: Record<PageId, () => React.JSX.Element> = {
 };
 
 export function App({ page, locale }: { page: PageId; locale: Locale }) {
-  useSmoothScroll();
   const Page = PAGES[page];
   return (
     <SiteProvider page={page} locale={locale}>

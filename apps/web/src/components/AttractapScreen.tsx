@@ -3,6 +3,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { CheckCircle2, ChevronLeft, DoorOpen, Pencil, X } from 'lucide-react';
 import { MEMBERS, formatMoney, sessionMinutes, type ReaderAction, type ReaderState } from '../lib/reader';
 import { fill, useSite } from '../lib/site';
+import { WALLPAPER, LOGO_MARK } from './primitives';
 
 // Everything inside is laid out on the reader's native 480 × 480 px canvas and scaled by the parent.
 const SIGN_OUT_AFTER = 30;
@@ -148,12 +149,12 @@ export function AttractapScreen({ state, dispatch }: { state: ReaderState; dispa
       <AnimatePresence mode="popLayout" initial={false}>
         {state.screen === 'lock' && (
           <Panel key="lock">
-            <img src="/brand/neon-wallpaper.webp" alt="" className="absolute inset-0 size-full object-cover object-[0%_70%]" />
+            <img {...WALLPAPER} sizes="20rem" alt="" loading="lazy" className="absolute inset-0 size-full object-cover object-[0%_70%]" />
             <div className="relative flex items-center gap-3 px-5 pt-4">
               <span className="flex size-10 items-center justify-center rounded-md border border-fw-surface-2 bg-fw-bg/60">
                 <ChevronLeft className="size-6" />
               </span>
-              <img src="/logo.png" alt="" className="h-9 w-auto" />
+              <img {...LOGO_MARK} alt="" className="h-9 w-auto" />
               <span className="text-[17px] font-medium">Attraccess</span>
               <span className="ml-4 leading-tight">
                 <span className="block text-[17px]">{t.resources.laser}</span>
@@ -171,7 +172,7 @@ export function AttractapScreen({ state, dispatch }: { state: ReaderState; dispa
 
         {state.screen === 'list' && user && (
           <Panel key="list">
-            <img src="/brand/neon-wallpaper.webp" alt="" className="absolute inset-0 size-full object-cover object-[0%_70%] opacity-60" />
+            <img {...WALLPAPER} sizes="20rem" alt="" loading="lazy" className="absolute inset-0 size-full object-cover object-[0%_70%] opacity-60" />
             <div className="relative">
               <TopBar name={userName} signOutLabel={t.signOut} onSignOut={() => dispatch({ type: 'signOut', now: Date.now() })} countdown={countdown} />
               <div className="mt-5 space-y-2.5 px-5">

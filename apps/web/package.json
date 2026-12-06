@@ -25,7 +25,6 @@
     "@heroui/react": "^3.2.2",
     "@heroui/styles": "^3.2.2",
     "@icons-pack/react-simple-icons": "^13.13.0",
-    "lenis": "^1.3.26",
     "lucide-react": "^1.25.0",
     "motion": "^14.0.0",
     "react": "19.2.8",

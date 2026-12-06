@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Turns the client build into static, crawlable HTML for every route in src/lib/routes.ts, plus
 // sitemap.xml and robots.txt. Runs after `vite build` and `vite build --ssr src/entry-server.tsx`.
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -11,7 +12,15 @@ const ssrDir = path.join(root, 'dist-ssr');
 const SITE = (process.env.SITE_URL ?? 'https://attraccess.org').replace(/\/+$/, '');
 
 const { render, COPY, ROUTES } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
-const template = readFileSync(path.join(dist, 'index.html'), 'utf8');
+// The stylesheet (~25 KB compressed) is inlined into every page: a separate render-blocking request
+// costs phones a full round trip before the first paint. Its url()s are absolute, so they still resolve.
+const stylesheet = /<link rel="stylesheet" crossorigin href="(\/assets\/[^"]+\.css)">/;
+const template = readFileSync(path.join(dist, 'index.html'), 'utf8').replace(stylesheet, (_, href) => {
+  const css = readFileSync(path.join(dist, href), 'utf8');
+  if (/url\((?!\/|data:|['"]?(?:\/|data:))/.test(css)) throw new Error(`${href} has relative url()s; inlining would break them`);
+  return `<style>${css.replace(/<\/style/gi, '<\\/style')}</style>`;
+});
+if (!template.includes('<style>')) throw new Error('index.html has no stylesheet link to inline');
 const escape = (value) => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 function titleFor(id, copy) {
@@ -38,21 +47,83 @@ function titleFor(id, copy) {
   }
 }
 
-const structuredData = (locale) =>
-  JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: 'Attraccess',
-    applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Self-hosted (Linux, Docker)',
-    url: SITE,
-    inLanguage: locale,
-    description: COPY[locale].meta.description,
-    image: `${SITE}/og-${locale}.png`,
-    license: 'https://github.com/Attraccess/Attraccess/blob/main/LICENSE.md',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', description: 'Free for non-profit organisations' },
-    author: { '@type': 'Organization', name: 'Attraccess', url: SITE, email: 'contact@attraccess.org', sameAs: ['https://github.com/Attraccess/Attraccess'] },
-  });
+// One JSON-LD graph per page. Organization and WebSite give Google the site name and logo; the
+// SoftwareApplication carries no rating, so it describes the product but earns no rich result (and
+// must never get an invented one). Only state what the page itself says.
+const ORG_ID = `${SITE}/#organization`;
+const WEBSITE_ID = `${SITE}/#website`;
+const SOFTWARE_ID = `${SITE}/#software`;
+
+function structuredData(route, locale, url, title, description) {
+  const copy = COPY[locale];
+  const home = `${SITE}${ROUTES.find((r) => r.id === 'home').paths[locale]}`;
+  const graph = [
+    {
+      '@type': 'Organization',
+      '@id': ORG_ID,
+      name: 'Attraccess',
+      url: `${SITE}/`,
+      logo: { '@type': 'ImageObject', url: `${SITE}/logo-512.png`, width: 512, height: 512 },
+      email: 'contact@attraccess.org',
+      sameAs: ['https://github.com/Attraccess'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': WEBSITE_ID,
+      name: 'Attraccess',
+      url: `${SITE}/`,
+      inLanguage: ['en', 'de'],
+      publisher: { '@id': ORG_ID },
+    },
+    {
+      '@type': route.id === 'contact' ? 'ContactPage' : 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: title,
+      description,
+      inLanguage: locale,
+      isPartOf: { '@id': WEBSITE_ID },
+      about: { '@id': SOFTWARE_ID },
+      primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/og-${locale}.png`, width: 1200, height: 630 },
+      ...(copy.useCases.pages[route.id] && { breadcrumb: { '@id': `${url}#breadcrumb` } }),
+    },
+  ];
+  if (route.id === 'home') {
+    const plans = Object.fromEntries(copy.pricing.plans.map((plan) => [plan.key, plan]));
+    graph.push({
+      '@type': 'SoftwareApplication',
+      '@id': SOFTWARE_ID,
+      name: 'Attraccess',
+      applicationCategory: 'BusinessApplication',
+      applicationSubCategory: copy.hero.eyebrow,
+      operatingSystem: 'Linux, Docker',
+      url: `${SITE}/`,
+      description: copy.meta.description,
+      image: `${SITE}/og-${locale}.png`,
+      softwareHelp: { '@type': 'CreativeWork', url: 'https://docs.attraccess.org/' },
+      license: 'https://github.com/Attraccess/Attraccess/blob/main/LICENSE.md',
+      publisher: { '@id': ORG_ID },
+      // Free only for non-profits; commercial use is licensed on request. A bare "price: 0" read as free for everyone.
+      offers: [
+        { '@type': 'Offer', name: plans.nonprofit.name, price: '0', priceCurrency: 'EUR', description: plans.nonprofit.body },
+        { '@type': 'Offer', name: plans.commercial.name, description: plans.commercial.body, url: `${SITE}${ROUTES.find((r) => r.id === 'contact').paths[locale]}` },
+      ],
+    });
+  }
+  const useCase = copy.useCases.pages[route.id];
+  if (useCase) {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Attraccess', item: home },
+        { '@type': 'ListItem', position: 2, name: useCase.card.title },
+      ],
+    });
+  }
+  // `<` is escaped so copy can never close the script element.
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+}
 
 // The browser-language redirect in index.html needs the en ↔ de path pairs; keep them in sync with ROUTES.
 const languagePairs = Object.fromEntries(ROUTES.filter((r) => r.paths.en !== r.paths.de).map((r) => [r.paths.en, r.paths.de]));
@@ -61,6 +132,14 @@ const outputFile = (urlPath) => {
   if (urlPath === '/404') return path.join(dist, '404.html');
   return path.join(dist, urlPath, 'index.html');
 };
+
+const OG_LOCALE = { en: 'en_US', de: 'de_DE' };
+// Preload the two latin fonts the first screen renders with (Inter for body text, Bricolage for
+// headings), so they download alongside the stylesheet instead of after it.
+const fontPreloads = readdirSync(path.join(dist, 'assets'))
+  .filter((file) => /^(inter|bricolage-grotesque)-latin-wght-normal-.*\.woff2$/.test(file))
+  .map((file) => `<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin />`);
+if (fontPreloads.length !== 2) throw new Error(`Expected 2 font preloads, found ${fontPreloads.length}`);
 
 const written = new Set();
 for (const route of ROUTES) {
@@ -73,6 +152,7 @@ for (const route of ROUTES) {
     const { title, description } = titleFor(route.id, copy);
     const url = `${SITE}${urlPath}`;
     const head = [
+      ...fontPreloads,
       route.indexable ? `<link rel="canonical" href="${url}" />` : '<meta name="robots" content="noindex, follow" />',
       ...(translated && route.indexable
         ? [
@@ -87,11 +167,14 @@ for (const route of ROUTES) {
       `<meta property="og:title" content="${escape(title)}" />`,
       `<meta property="og:description" content="${escape(description)}" />`,
       `<meta property="og:image" content="${SITE}/og-${locale}.png" />`,
+      '<meta property="og:image:type" content="image/png" />',
       '<meta property="og:image:width" content="1200" />',
       '<meta property="og:image:height" content="630" />',
-      `<meta property="og:locale" content="${locale === 'en' ? 'en_US' : 'de_DE'}" />`,
+      `<meta property="og:image:alt" content="${escape(copy.meta.ogImageAlt)}" />`,
+      `<meta property="og:locale" content="${OG_LOCALE[locale]}" />`,
+      ...(translated ? [`<meta property="og:locale:alternate" content="${OG_LOCALE[locale === 'en' ? 'de' : 'en']}" />`] : []),
       '<meta name="twitter:card" content="summary_large_image" />',
-      ...(route.id === 'home' ? [`<script type="application/ld+json">${structuredData(locale)}</script>`] : []),
+      ...(route.indexable ? [`<script type="application/ld+json">${structuredData(route, locale, url, title, description)}</script>`] : []),
     ].join('\n    ');
 
     // Replacement functions, not strings: copy containing "$&" or "$'" must be inserted literally.
@@ -111,12 +194,22 @@ for (const route of ROUTES) {
   }
 }
 
-const today = new Date().toISOString().slice(0, 10);
+// Google only uses <lastmod> when it is reliably accurate, and the build date changes on every
+// deploy. Use the last commit that touched the site's content instead, and leave it out when the
+// build has no git history (e.g. a container build without .git).
+function lastModified() {
+  try {
+    const date = execFileSync('git', ['log', '-1', '--format=%cs', '--', 'src', 'public', 'index.html'], { cwd: root, encoding: 'utf8' }).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null;
+  } catch {
+    return null;
+  }
+}
+const lastmod = lastModified();
 const urls = ROUTES.filter((r) => r.indexable).flatMap((route) =>
   ['en', 'de'].map(
     (locale) => `  <url>
-    <loc>${SITE}${route.paths[locale]}</loc>
-    <lastmod>${today}</lastmod>
+    <loc>${SITE}${route.paths[locale]}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''}
     <xhtml:link rel="alternate" hreflang="en" href="${SITE}${route.paths.en}"/>
     <xhtml:link rel="alternate" hreflang="de" href="${SITE}${route.paths.de}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${route.paths.en}"/>

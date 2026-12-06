@@ -3,9 +3,10 @@ import type { Copy } from './en';
 export const de: Copy = {
   meta: {
     lang: 'de',
-    title: 'Attraccess – Maschinenzugang für Industrie, Forschung und Hochschulen',
+    ogImageAlt: 'Attraccess: Zugangskontrolle für Maschinen mit dem NFC-Kartenleser Attractap',
+    title: 'Zugangskontrolle für Maschinen & Labore | Attraccess',
     description:
-      'Qualifikationsprüfung am Kartenleser, Maschinenfreigabe über deine SPS und jede Sitzung dokumentiert. On-Premises, mit Single Sign-on, für Unternehmen, Forschungslabore und Hochschulen.',
+      'Attraccess prüft Unterweisung und Einweisung am NFC-Kartenleser, gibt die Maschine über die SPS frei und dokumentiert jede Nutzung. On-Premises, mit SSO.',
   },
   nav: {
     features: 'So funktioniert’s',
@@ -23,7 +24,7 @@ export const de: Copy = {
     skip: 'Zum Inhalt springen',
   },
   hero: {
-    eyebrow: 'Maschinenzugang für Industrie, Forschung und Hochschulen',
+    eyebrow: 'Zugangskontrolle für Maschinen in Industrie, Forschung und Hochschulen',
     title: ['Jede Maschine.', 'Jede Fachkraft.'],
     tapLead: 'Ein',
     tapWord: 'Tap.',
@@ -59,16 +60,19 @@ export const de: Copy = {
       {
         key: 'qualify',
         title: 'Qualifizieren',
+        alt: 'Attraccess-Ressourcenseite mit den Personen, die eine Maschine nutzen dürfen',
         body: 'Sicherheitsunterweisungen und Maschineneinweisungen mit Ablaufdatum erfassen. Einweiser:innen pro Maschine oder Maschinengruppe ernennen und eine jährliche Auffrischung verlangen.',
       },
       {
         key: 'tap',
         title: 'Tappen',
+        alt: 'Attraccess-Flow, der die Maschine nach dem Tappen eines berechtigten Ausweises über die SPS freigibt',
         body: 'Die Bedienperson hält ihren Ausweis an den Leser. Attraccess prüft die Qualifikation und gibt die Maschine über deine SPS frei – oder lässt sie gesperrt.',
       },
       {
         key: 'record',
         title: 'Dokumentieren',
+        alt: 'Attraccess-Nutzungsverlauf: jede Maschinensitzung mit Person und Dauer',
         body: 'Jede Sitzung mit Person, Dauer, Projekt und Bericht. Betriebsstunden steuern die vorbeugende Wartung, Exporte gehen an deine Auditor:innen.',
       },
     ],
@@ -78,10 +82,10 @@ export const de: Copy = {
     title: 'Schreibtisch, Hallenboden, Hosentasche, Maschine.',
     lead: 'Eine Web-App für Desktop, Tablet und Handy – und für den Attractap-Touchscreen an der Maschine. Nichts zu installieren, nichts zu synchronisieren.',
     items: [
-      { key: 'desktop', title: 'Desktop', body: 'Die volle Konsole für Sicherheitsfachkräfte, Werkstattleitung und Admins: Qualifikationen, Wartung, Audit-Exporte.' },
-      { key: 'tablet', title: 'Tablet', body: 'Mit Live-Maschinenstatus, Störungsmeldungen und Einweisungen durch die Halle gehen.' },
-      { key: 'phone', title: 'Handy', body: 'Installierbare Web-App: Sitzungen per QR-Code starten, Defekte mit Foto melden, Verlauf ansehen.' },
-      { key: 'reader', title: 'Attractap-Leser', body: 'Touchscreen-Kartenleser an der Maschine. Dieselbe App, dieselben Regeln – genau dort, wo gearbeitet wird.' },
+      { key: 'desktop', title: 'Desktop', alt: 'Attraccess-Maschinenübersicht im Desktop-Browser', body: 'Die volle Konsole für Sicherheitsfachkräfte, Werkstattleitung und Admins: Qualifikationen, Wartung, Audit-Exporte.' },
+      { key: 'tablet', title: 'Tablet', alt: 'Attraccess-Maschinenseite mit Live-Status auf dem Tablet', body: 'Mit Live-Maschinenstatus, Störungsmeldungen und Einweisungen durch die Halle gehen.' },
+      { key: 'phone', title: 'Handy', alt: 'Attraccess-Maschinenseite auf dem Handy', body: 'Installierbare Web-App: Sitzungen per QR-Code starten, Defekte mit Foto melden, Verlauf ansehen.' },
+      { key: 'reader', title: 'Attractap-Leser', alt: 'Attractap Touch, NFC-Kartenleser zur Montage an der Maschine', body: 'Touchscreen-Kartenleser an der Maschine. Dieselbe App, dieselben Regeln – genau dort, wo gearbeitet wird.' },
     ],
   },
   companion: {
@@ -332,9 +336,9 @@ export const de: Copy = {
     },
     pages: {
       kritis: {
-        metaTitle: 'Attraccess für Flughäfen, Versorger und KRITIS-Betreiber',
+        metaTitle: 'Unterweisungsnachweis für Flughäfen & KRITIS | Attraccess',
         metaDescription:
-          'Vorfeldführerschein, Typschulungen und Abfahrtskontrolle, dokumentiert auf Ihren eigenen Servern. Die Startfreigabe über einen Leser in der Kabine ist geplant.',
+          'Vorfeldführerschein, Typschulungen und Abfahrtskontrolle, dokumentiert auf eigenen Servern – für Flughäfen und Versorger. Die Startfreigabe ist geplant.',
         card: {
           title: 'Flughäfen & KRITIS',
           body: 'Vorfeldführerschein und Typschulungen für Bodengeräte, Werkstätten von Versorgern und Technikräume – dokumentiert auf eigenen Servern. Die Startfreigabe ist geplant.',
@@ -460,9 +464,9 @@ export const de: Copy = {
         },
       },
       industry: {
-        metaTitle: 'Attraccess für die Produktion – nur qualifizierte Bediener:innen, Freigabe über deine SPS',
+        metaTitle: 'Maschinenfreigabe in der Produktion per SPS | Attraccess',
         metaDescription:
-          'Sicherheitsunterweisungen und Maschineneinweisungen am Kartenleser geprüft, Maschinen über deine SPS freigegeben, Steuer-PCs per Companion-App gesperrt und jede Sitzung für Audits und Kostenstellen dokumentiert.',
+          'Nur unterwiesene Personen starten CNC, Laser oder Presse: Einweisung am Kartenleser geprüft, Freigabe über die SPS, jede Nutzung dokumentiert.',
         card: {
           title: 'Produktion & Fertigung',
           body: 'Nur unterwiesene Bediener:innen starten CNC, Laser oder Presse. Freigabe über die vorhandene SPS, Steuer-PCs gesperrt, bis eine Sitzung läuft, jede Sitzung dokumentiert für Audits und Kostenstellen.',
@@ -575,9 +579,9 @@ export const de: Copy = {
         },
       },
       research: {
-        metaTitle: 'Attraccess für Labore, Werkstätten und Hochschulen',
+        metaTitle: 'Maschinenzugang für Labore & Hochschulen | Attraccess',
         metaDescription:
-          'Einweisungen für einen ganzen Campus: Campusausweise, Single Sign-on, begleitete erste Sitzungen und Abrechnung für Externe. Im Einsatz an der Technischen Universität Hamburg.',
+          'Einweisungen für den ganzen Campus: Campusausweis, Hochschul-SSO, begleitete erste Sitzungen und Abrechnung für Externe. Im Einsatz an der TU Hamburg.',
         card: {
           title: 'Labore & Hochschulen',
           body: 'Studierende und Mitarbeitende nutzen nur, worin sie eingewiesen sind. Campusausweise, Anmeldung mit dem Hochschulkonto, begleitete erste Sitzungen und Abrechnung für Externe.',
@@ -687,7 +691,7 @@ export const de: Copy = {
     },
   },
   contact: {
-    metaTitle: 'Kontakt – Attraccess',
+    metaTitle: 'Kontakt & kostenloses Erstgespräch | Attraccess',
     metaDescription: 'Ein Pilot mit ein paar Maschinen, eine gewerbliche Lizenz oder Fragen zur Integration? Schreib dem Attraccess-Team.',
     eyebrow: 'Kontakt',
     title: 'Lass uns über deine Maschinen reden.',

@@ -3,7 +3,7 @@ import { ArrowRight, BadgeCheck, Check, Nfc } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useState } from 'react';
 import { HeroFilm } from '../components/HeroFilm';
-import { EASE } from '../components/primitives';
+import { entrance, WALLPAPER } from '../components/primitives';
 import { REFERENCE_KEYS, ReferenceLogo } from '../components/ReferenceLogo';
 import { TapHeadline } from '../components/TapHeadline';
 import { pathFor } from '../lib/routes';
@@ -17,26 +17,19 @@ export function Hero() {
   return (
     // Always dark: the night-shift look carries the neon of the reader.
     <section id="top" className="dark relative overflow-hidden bg-ink pb-20 pt-36 text-foreground sm:pt-44">
-      <img src="/brand/neon-wallpaper.webp" alt="" aria-hidden className="absolute inset-0 size-full object-cover object-[50%_80%] opacity-35" />
+      <img {...WALLPAPER} sizes="100vw" alt="" aria-hidden className="absolute inset-0 size-full object-cover object-[50%_80%] opacity-35" />
       <div className="absolute inset-0 bg-gradient-to-b from-ink/40 via-ink/70 to-ink" aria-hidden />
 
       <div className="relative mx-auto max-w-6xl px-6 text-center">
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: EASE }}
-          className="font-mono text-xs uppercase tracking-[0.25em] text-neon"
-        >
-          {h.eyebrow}
-        </motion.p>
         <TapHeadline
+          eyebrow={h.eyebrow}
           lines={h.title}
           lead={h.tapLead}
           word={h.tapWord}
           badge={h.badge}
           replayLabel={h.replay}
           onTap={() => setGranted(true)}
-          className="mx-auto mt-8 max-w-5xl text-[clamp(3.2rem,9vw,8rem)] font-extrabold leading-[0.9] tracking-[-0.045em] text-white"
+          className="mx-auto max-w-5xl text-[clamp(3.2rem,9vw,8rem)] font-extrabold leading-[0.9] tracking-[-0.045em] text-white"
         />
         <motion.div
           initial={{ opacity: 0, y: 10, scale: 0.9 }}
@@ -53,20 +46,10 @@ export function Hero() {
           </span>
         </motion.div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: EASE, delay: 0.5 }}
-          className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-white/70 sm:text-xl"
-        >
+        <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-white/70 sm:text-xl">
           {h.lead}
-        </motion.p>
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: EASE, delay: 0.65 }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-3"
-        >
+        </p>
+        <div style={entrance(0.45)} className="hero-rise mt-10 flex flex-wrap items-center justify-center gap-3">
           <a href={pathFor('contact', locale)} className={`${buttonVariants({ variant: 'primary', size: 'lg' })} group`}>
             {h.primary}
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
@@ -75,20 +58,15 @@ export function Hero() {
             <Nfc className="size-4" aria-hidden />
             {h.secondary}
           </a>
-        </motion.div>
-        <motion.ul
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.9 }}
-          className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-white/60"
-        >
+        </div>
+        <ul style={entrance(0.6, 0)} className="hero-rise mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-white/60">
           {h.note.map((item) => (
             <li key={item} className="inline-flex items-center gap-1.5">
               <Check className="size-4 text-success" aria-hidden />
               {item}
             </li>
           ))}
-        </motion.ul>
+        </ul>
       </div>
 
       <div className="relative px-4 sm:px-6">
