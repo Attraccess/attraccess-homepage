@@ -11,7 +11,7 @@ const dist = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
 const SITE = (process.env.SITE_URL ?? 'https://attraccess.org').replace(/\/+$/, '');
 
-const { render, COPY, ROUTES } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
+const { render, COPY, ROUTES, PAGE_MODULES, COPY_MODULES } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
 // The stylesheet (~25 KB compressed) is inlined into every page: a separate render-blocking request
 // costs phones a full round trip before the first paint. Its url()s are absolute, so they still resolve.
 const stylesheet = /<link rel="stylesheet" crossorigin href="(\/assets\/[^"]+\.css)">/;
@@ -134,6 +134,26 @@ const outputFile = (urlPath) => {
 };
 
 const OG_LOCALE = { en: 'en_US', de: 'de_DE' };
+
+// Pages and languages are separate chunks (src/pages/registry.tsx, src/i18n/load.ts). Preload the ones
+// a page needs, so they download alongside the main bundle instead of after it has run.
+const manifestFile = path.join(dist, '.vite', 'manifest.json');
+const manifest = JSON.parse(readFileSync(manifestFile, 'utf8'));
+function chunkFiles(key, seen = new Set()) {
+  const chunk = manifest[key];
+  if (!chunk) throw new Error(`${key} is not in the Vite manifest`);
+  if (chunk.isEntry || seen.has(key)) return seen;
+  seen.add(key);
+  for (const imported of chunk.imports ?? []) chunkFiles(imported, seen);
+  return seen;
+}
+const modulePreloads = (pageId, locale) =>
+  [...new Set([...chunkFiles(PAGE_MODULES[pageId]), ...chunkFiles(COPY_MODULES[locale])])]
+    // Vite already preloads the entry's own imports.
+    .filter((key) => !template.includes(`/${manifest[key].file}"`))
+    .map(
+    (key) => `<link rel="modulepreload" crossorigin href="/${manifest[key].file}" />`,
+  );
 // Preload the two latin fonts the first screen renders with (Inter for body text, Bricolage for
 // headings), so they download alongside the stylesheet instead of after it.
 const fontPreloads = readdirSync(path.join(dist, 'assets'))
@@ -153,6 +173,7 @@ for (const route of ROUTES) {
     const url = `${SITE}${urlPath}`;
     const head = [
       ...fontPreloads,
+      ...modulePreloads(route.id, locale),
       route.indexable ? `<link rel="canonical" href="${url}" />` : '<meta name="robots" content="noindex, follow" />',
       ...(translated && route.indexable
         ? [
@@ -178,13 +199,14 @@ for (const route of ROUTES) {
     ].join('\n    ');
 
     // Replacement functions, not strings: copy containing "$&" or "$'" must be inserted literally.
+    const appHtml = await render(route.id, locale);
     const html = template
       .replace('<html lang="en">', () => `<html lang="${route.contentLocale ?? locale}">`)
       .replace(/<title>[^<]*<\/title>/, () => `<title>${escape(title)}</title>`)
       .replace(/<meta name="description" content="[^"]*" \/>/, () => `<meta name="description" content="${escape(description)}" />`)
       .replace('<!--head-meta-->', () => head)
       .replace(/\/\*language-pairs\*\/ \{[^}]*\}/, () => JSON.stringify(languagePairs))
-      .replace('<div id="root"><!--app-html--></div>', () => `<div id="root" data-page="${route.id}" data-locale="${locale}">${render(route.id, locale)}</div>`);
+      .replace('<div id="root"><!--app-html--></div>', () => `<div id="root" data-page="${route.id}" data-locale="${locale}">${appHtml}</div>`);
     if (html.includes('<!--app-html-->') || html.includes('/*language-pairs*/')) throw new Error(`Template placeholders left in ${urlPath}`);
 
     const file = outputFile(urlPath);
@@ -228,3 +250,4 @@ writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap
 console.info('wrote sitemap.xml and robots.txt');
 
 rmSync(ssrDir, { recursive: true, force: true });
+rmSync(path.dirname(manifestFile), { recursive: true, force: true });

@@ -1,14 +1,10 @@
 import { createContext, useCallback, useContext, useMemo, useSyncExternalStore, type ReactNode } from 'react';
-import { en, type Copy } from '../i18n/en';
+import type { Copy } from '../i18n/en';
 import type { PageId } from './routes';
-import { de } from '../i18n/de';
-import { keepDashes } from './text';
 
 export type Locale = 'en' | 'de';
 export type Theme = 'light' | 'dark';
 
-// On-screen copy only: page titles and descriptions are prerendered from the untouched dictionaries.
-const COPY: Record<Locale, Copy> = { en: keepDashes(en), de: keepDashes(de) };
 // Storage keys are documented in the privacy policy (Datenschutz, section 3) – keep them in sync.
 export const THEME_KEY = 'theme';
 export const LANGUAGE_KEY = 'language';
@@ -84,11 +80,12 @@ export function rememberLanguage(locale: Locale) {
   }
 }
 
-export function SiteProvider({ page, locale, children }: { page: PageId; locale: Locale; children: ReactNode }) {
+/** `copy` is the on-screen copy from i18n/load.ts; page titles and descriptions are prerendered from the untouched dictionaries. */
+export function SiteProvider({ page, locale, copy, children }: { page: PageId; locale: Locale; copy: Copy; children: ReactNode }) {
   const theme = useSyncExternalStore<Theme>(subscribeTheme, readTheme, () => 'light');
   const toggleTheme = useCallback(() => writeTheme(readTheme() === 'dark' ? 'light' : 'dark'), []);
 
-  const value = useMemo(() => ({ page, locale, copy: COPY[locale], theme, toggleTheme }), [page, locale, theme, toggleTheme]);
+  const value = useMemo(() => ({ page, locale, copy, theme, toggleTheme }), [page, locale, copy, theme, toggleTheme]);
   return <SiteContext.Provider value={value}>{children}</SiteContext.Provider>;
 }
 

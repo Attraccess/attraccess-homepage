@@ -1,5 +1,5 @@
 import { Button } from '@heroui/react';
-import { AnimatePresence, motion, useAnimationControls } from 'motion/react';
+import { AnimatePresence, m, useAnimationControls } from 'motion/react';
 import { Fan, Nfc, RotateCcw, Volume2, VolumeX, Wifi } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
 import { AttractapScreen } from '../components/AttractapScreen';
@@ -44,7 +44,7 @@ function MemberCard({
     return !!rect && x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
   };
   return (
-    <motion.button
+    <m.button
       type="button"
       drag
       dragSnapToOrigin
@@ -68,7 +68,7 @@ function MemberCard({
         <span className="block font-display text-xl font-bold leading-none">{person.name}</span>
         <span className="mt-1 block text-xs text-white/75">{person.role}</span>
       </span>
-    </motion.button>
+    </m.button>
   );
 }
 
@@ -151,7 +151,7 @@ export function TapDemo() {
           </div>
 
           {/* The reader */}
-          <motion.div animate={shake} className="order-1 mx-auto w-full max-w-[380px] lg:order-2">
+          <m.div animate={shake} className="order-1 mx-auto w-full max-w-[380px] lg:order-2">
             <div ref={deviceRef} className="relative drop-shadow-[0_40px_60px_rgb(0_0_0/0.6)]">
               <img {...ATTRACTAP} sizes="(min-width: 1024px) 380px, 90vw" loading="lazy" alt={readerAlt(copy)} className="block h-auto w-full select-none" draggable={false} />
               <div
@@ -167,13 +167,13 @@ export function TapDemo() {
                 className="pointer-events-none absolute rounded-[12%]"
                 style={rectStyle(PAD)}
               >
-                <motion.div
+                <m.div
                   className="absolute inset-0 rounded-[12%] border-2 border-neon"
                   animate={{ opacity: hoveringPad ? 1 : 0, boxShadow: hoveringPad ? '0 0 40px 6px rgb(94 230 242 / 0.6)' : '0 0 0 0 rgb(94 230 242 / 0)' }}
                 />
                 <AnimatePresence>
                   {ripple > 0 && (
-                    <motion.span
+                    <m.span
                       key={ripple}
                       className="absolute inset-0 rounded-full border-2 border-neon"
                       initial={{ scale: 0.4, opacity: 0.9 }}
@@ -185,7 +185,7 @@ export function TapDemo() {
                 </AnimatePresence>
               </div>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Backstage */}
           <div className="order-3 w-full max-w-md justify-self-center lg:justify-self-start">
@@ -217,23 +217,23 @@ export function TapDemo() {
                     {inUse && state.startedAt ? `${copy.demo.cards[state.sessionUser as CardKey].name} · ${sessionMinutes(state.startedAt, now)} min` : '—'}
                   </div>
                 </div>
-                <motion.span
+                <m.span
                   layout
                   className={`ml-auto rounded-full px-2.5 py-1 text-xs font-semibold ${inUse ? 'bg-fw-warning/20 text-fw-warning' : 'bg-fw-success/20 text-fw-success'}`}
                 >
                   {inUse ? t.device.inUse : t.device.available}
-                </motion.span>
+                </m.span>
               </div>
 
               <div className="mt-2 grid grid-cols-2 gap-2">
                 <div className="flex items-center gap-2.5 rounded-xl bg-white/[0.05] p-3">
-                  <motion.span
+                  <m.span
                     animate={state.fanOn ? { rotate: 360 } : { rotate: 0 }}
                     transition={state.fanOn ? { repeat: Infinity, ease: 'linear', duration: 0.8 } : { duration: 0.6 }}
                     className={state.fanOn ? 'text-neon' : 'text-white/40'}
                   >
                     <Fan className="size-6" aria-hidden />
-                  </motion.span>
+                  </m.span>
                   <div className="text-xs leading-tight">
                     <div className="text-white/60">{t.panel.fan}</div>
                     <div className={`font-semibold ${state.fanOn ? 'text-neon' : ''}`}>{state.fanOn ? t.panel.on : t.panel.off}</div>
@@ -256,7 +256,7 @@ export function TapDemo() {
                 {state.log.length === 0 && <li className="text-sm text-white/40">{t.log.empty}</li>}
                 <AnimatePresence initial={false}>
                   {state.log.slice(0, 8).map((entry) => (
-                    <motion.li
+                    <m.li
                       key={entry.id}
                       layout
                       initial={{ opacity: 0, x: 20, height: 0 }}
@@ -267,7 +267,7 @@ export function TapDemo() {
                     >
                       <span className={`mt-1.5 size-2 shrink-0 rounded-full ${TONE_DOT[entry.tone]}`} aria-hidden />
                       <span className={entry.tone === 'flow' ? 'text-neon' : 'text-white/85'}>{logText(entry.key, entry.values)}</span>
-                    </motion.li>
+                    </m.li>
                   ))}
                 </AnimatePresence>
               </ol>

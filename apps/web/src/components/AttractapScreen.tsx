@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { CheckCircle2, ChevronLeft, DoorOpen, Pencil, X } from 'lucide-react';
 import { MEMBERS, formatMoney, sessionMinutes, type ReaderAction, type ReaderState } from '../lib/reader';
@@ -46,7 +46,7 @@ function TopBar({ name, onSignOut, signOutLabel, countdown }: { name: string; on
         </div>
         {countdown !== undefined && (
           <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-fw-surface-2">
-            <motion.div
+            <m.div
               className="h-full rounded-full bg-fw-primary"
               initial={false}
               animate={{ width: `${(countdown / SIGN_OUT_AFTER) * 100}%` }}
@@ -104,7 +104,7 @@ function Row({
 
 function Panel({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, x: 24 }}
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -24 }}
@@ -112,7 +112,7 @@ function Panel({ children, className = '' }: { children: ReactNode; className?: 
       className={`absolute inset-0 ${className}`}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -238,7 +238,7 @@ export function AttractapScreen({ state, dispatch }: { state: ReaderState; dispa
         {state.screen === 'supervision' && user && (
           <Panel key="supervision" className="flex flex-col items-center px-8 pt-14 text-center">
             <div className="h-2.5 w-full overflow-hidden rounded-full bg-fw-surface-2">
-              <motion.div className="h-full bg-fw-primary" initial={{ width: '100%' }} animate={{ width: '0%' }} transition={{ duration: 30, ease: 'linear' }} />
+              <m.div className="h-full bg-fw-primary" initial={{ width: '100%' }} animate={{ width: '0%' }} transition={{ duration: 30, ease: 'linear' }} />
             </div>
             <div className="mt-6 text-[28px] text-fw-muted">{t.supervisionTitle}</div>
             <div className="mt-3 text-[40px]">{userName}</div>
@@ -300,9 +300,9 @@ export function AttractapScreen({ state, dispatch }: { state: ReaderState; dispa
 
         {state.screen === 'summary' && state.lastCharge && (
           <Panel key="summary" className="flex flex-col items-center justify-center text-center">
-            <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 14 }}>
+            <m.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 14 }}>
               <CheckCircle2 className="size-24 text-fw-success" strokeWidth={1.5} />
-            </motion.div>
+            </m.div>
             <div className="mt-4 text-[32px]">{fill(t.thanks, { name: userName })}</div>
             <div className="mt-5 flex gap-10 text-[17px]">
               <div>
@@ -321,9 +321,9 @@ export function AttractapScreen({ state, dispatch }: { state: ReaderState; dispa
 
         {state.screen === 'door' && (
           <Panel key="door" className="flex flex-col items-center justify-center text-center">
-            <motion.div initial={{ rotate: -20, scale: 0.6 }} animate={{ rotate: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 220, damping: 12 }}>
+            <m.div initial={{ rotate: -20, scale: 0.6 }} animate={{ rotate: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 220, damping: 12 }}>
               <DoorOpen className="size-28 text-fw-primary" strokeWidth={1.3} />
-            </motion.div>
+            </m.div>
             <div className="mt-5 text-[32px]">{t.doorOpen}</div>
             <div className="mt-1 text-[18px] text-fw-muted">{t.resources.door}</div>
             <Footer />

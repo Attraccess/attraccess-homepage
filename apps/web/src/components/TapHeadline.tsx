@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useAnimate, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m, useAnimate, useReducedMotion } from 'motion/react';
 import { Wifi } from 'lucide-react';
 import { Fragment, useEffect, useState } from 'react';
 import { beep } from '../lib/sound';
@@ -83,7 +83,7 @@ function TapWord({
         {tapped &&
           !reduce &&
           [0, 1, 2].map((i) => (
-            <motion.span
+            <m.span
               key={`${run}-${i}`}
               aria-hidden
               className="pointer-events-none absolute left-1/2 top-1/2 -ml-[0.5em] -mt-[0.5em] size-[1em] rounded-full border-[0.035em] border-accent"
@@ -95,7 +95,7 @@ function TapWord({
           ))}
       </AnimatePresence>
 
-      <motion.span
+      <m.span
         className="relative inline-block"
         initial={false}
         animate={
@@ -107,7 +107,7 @@ function TapWord({
       >
         {word}
         <svg viewBox="0 0 300 20" className="absolute -bottom-[0.16em] left-0 h-[0.2em] w-full text-rose" preserveAspectRatio="none" aria-hidden>
-          <motion.path
+          <m.path
             d="M2 14 C 60 4, 120 4, 160 10 S 260 18, 298 6"
             fill="none"
             stroke="currentColor"
@@ -118,7 +118,7 @@ function TapWord({
             transition={{ duration: 0.6, ease: 'easeInOut', delay: tapped ? 0.25 : 0 }}
           />
         </svg>
-      </motion.span>
+      </m.span>
 
       {!reduce && (
         <span className="pointer-events-none absolute left-1/2 top-1/2 z-10 w-[clamp(7rem,16vw,13rem)] -translate-x-1/2 -translate-y-1/2" aria-hidden>

@@ -1,4 +1,4 @@
-import { motion, useInView, useReducedMotion } from 'motion/react';
+import { m, useInView, useReducedMotion } from 'motion/react';
 import { Check, Lock, LockOpen } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { MonitorFrame } from '../components/DeviceFrames';
@@ -66,21 +66,21 @@ export function Companion() {
         <div ref={ref}>
           <MonitorFrame>
             <div className="relative aspect-[16/10]">
-              <motion.div animate={{ opacity: unlocked ? 0 : 1 }} transition={{ duration: 0.5 }} className="absolute inset-0">
+              <m.div animate={{ opacity: unlocked ? 0 : 1 }} transition={{ duration: 0.5 }} className="absolute inset-0">
                 <Shot name="kiosk" alt={c.lockedAlt} />
                 <div className="absolute inset-x-0 top-0 flex items-center justify-center gap-[1cqw] bg-ink/90 px-[2cqw] py-[1cqw] text-[1.3cqw] font-semibold text-white">
                   <Lock className="size-[1.6cqw] shrink-0" aria-hidden />
                   {c.lockBanner}
                 </div>
-              </motion.div>
-              <motion.div animate={{ opacity: unlocked ? 1 : 0 }} transition={{ duration: 0.5 }} className="absolute inset-0">
+              </m.div>
+              <m.div animate={{ opacity: unlocked ? 1 : 0 }} transition={{ duration: 0.5 }} className="absolute inset-0">
                 <CamScreen />
                 <div className="absolute bottom-[2cqw] right-[2cqw] flex items-center gap-[1cqw] rounded-[1cqw] bg-white px-[1.4cqw] py-[0.9cqw] text-[1.2cqw] text-ink shadow-lg">
                   <span className="size-[0.9cqw] rounded-full bg-success" aria-hidden />
                   <span className="font-semibold">{c.session}</span>
                   <span className="text-[#5d6b6e]">{c.machine}</span>
                 </div>
-              </motion.div>
+              </m.div>
             </div>
           </MonitorFrame>
           <div className="mt-6 flex justify-center gap-2 text-sm" role="group">

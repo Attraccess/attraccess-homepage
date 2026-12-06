@@ -9,7 +9,7 @@ import {
   buttonVariants,
 } from '@heroui/react';
 import { AttraccessLogo } from '../components/AttraccessLogo';
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import {
   Activity,
   ArrowRight,
@@ -52,7 +52,7 @@ export function Trust() {
             const branded = index === 0 || index === 7;
             return (
               <Reveal key={item.key} delay={(index % 4) * 0.06} className={wide ? 'lg:col-span-2' : ''}>
-                <motion.div
+                <m.div
                   whileHover={{ y: -4 }}
                   className={`group relative h-full overflow-hidden rounded-2xl border border-border p-6 ${branded ? 'bg-accent text-accent-foreground' : 'bg-surface'}`}
                 >
@@ -65,7 +65,7 @@ export function Trust() {
                       aria-hidden
                     />
                   )}
-                </motion.div>
+                </m.div>
               </Reveal>
             );
           })}

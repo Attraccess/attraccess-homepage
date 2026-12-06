@@ -14,10 +14,10 @@ describe('spaced dashes', () => {
   // Covers copy and hand-written page text alike: a breakable space before a dash lets a line start with it.
   it.each(ROUTES.flatMap((route) => (['en', 'de'] as const).map((locale) => [route.id, locale] as const)))(
     'never renders a breakable space before a dash (%s, %s)',
-    (page, locale) => {
+    async (page, locale) => {
       // Text between tags; React's empty comments only separate adjacent strings of one text run.
-      const chunks = render(page, locale).split('<!-- -->').join('').split(/<[^>]+>/);
-      expect(chunks.filter((chunk) => /[ \n\t][–—] /.test(chunk))).toEqual([]);
+      const chunks = (await render(page, locale)).split('<!-- -->').join('').split(/<[^>]+>/);
+      expect(chunks.filter((chunk: string) => /[ \n\t][–—] /.test(chunk))).toEqual([]);
     },
   );
 });

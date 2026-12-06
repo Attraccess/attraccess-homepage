@@ -120,7 +120,7 @@ export function HeroFilm() {
             key={`portrait-${format}`}
             media={NARROW}
             type={`image/${format === 'jpg' ? 'jpeg' : format}`}
-            sizes="100vw"
+            sizes="calc(100vw - 2rem)"
             srcSet={`${BASE}/poster-portrait${suffix}-720.${format} 720w, ${BASE}/poster-portrait${suffix}.${format} 1080w`}
           />
         ))}

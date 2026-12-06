@@ -1,6 +1,6 @@
 import { buttonVariants } from '@heroui/react';
 import { ArrowRight, BadgeCheck, Check, Nfc } from 'lucide-react';
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { useState } from 'react';
 import { HeroFilm } from '../components/HeroFilm';
 import { entrance, WALLPAPER } from '../components/primitives';
@@ -31,7 +31,7 @@ export function Hero() {
           onTap={() => setGranted(true)}
           className="mx-auto max-w-5xl text-[clamp(3.2rem,9vw,8rem)] font-extrabold leading-[0.9] tracking-[-0.045em] text-white"
         />
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 10, scale: 0.9 }}
           animate={granted ? { opacity: 1, y: 0, scale: 1 } : undefined}
           transition={{ type: 'spring', stiffness: 260, damping: 18 }}
@@ -44,7 +44,7 @@ export function Hero() {
             <span className="block text-sm font-semibold text-white">{h.granted}</span>
             <span className="block text-xs text-white/60">{h.grantedDetail}</span>
           </span>
-        </motion.div>
+        </m.div>
 
         <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-white/70 sm:text-xl">
           {h.lead}

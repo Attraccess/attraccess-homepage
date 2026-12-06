@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { BadgeCheck, CircleCheck, CircleX, Lock, Nfc } from 'lucide-react';
 import { useState } from 'react';
 import type { Copy } from '../i18n/en';
@@ -71,13 +71,13 @@ export function DecisionTrace({ trace }: { trace: Trace }) {
       </p>
 
       <AnimatePresence mode="wait" initial={false}>
-        <motion.div key={person.name} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
+        <m.div key={person.name} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
           <ol className="mt-4 space-y-2">
             {person.checks.map((check, i) => {
               const skipped = firstFail !== -1 && i > firstFail;
               const state = check.ok ? states.passed : states.failed;
               return (
-                <motion.li
+                <m.li
                   key={check.label}
                   initial={reduce ? false : { opacity: 0, x: -8 }}
                   whileInView={{ opacity: skipped ? 0.8 : 1, x: 0 }}
@@ -100,11 +100,11 @@ export function DecisionTrace({ trace }: { trace: Trace }) {
                     </span>
                     <span className="block text-xs text-white/60">{skipped ? states.skipped : check.detail}</span>
                   </span>
-                </motion.li>
+                </m.li>
               );
             })}
           </ol>
-          <motion.div
+          <m.div
             initial={reduce ? false : { opacity: 0, y: 8, scale: 0.97 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true }}
@@ -118,8 +118,8 @@ export function DecisionTrace({ trace }: { trace: Trace }) {
               <span className="block text-sm font-semibold">{person.result}</span>
               <span className="block text-xs text-white/60">{person.resultDetail}</span>
             </span>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       </AnimatePresence>
     </div>
   );

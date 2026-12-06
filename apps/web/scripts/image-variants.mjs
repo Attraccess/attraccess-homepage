@@ -24,6 +24,7 @@ await sharp(p('logo.png')).resize({ height: 96 }).webp({ quality: 90, effort: 6 
 console.info('brand/logo-mark.webp');
 await write(p('brand/mascot.webp'), p('brand/mascot-240.webp'), 240, 'webp');
 await write(p('brand/neon-wallpaper.webp'), p('brand/neon-wallpaper-480.webp'), 480, 'webp');
+await write(p('brand/neon-wallpaper.webp'), p('brand/neon-wallpaper-760.webp'), 760, 'webp');
 await write(p('hardware/attractap.webp'), p('hardware/attractap-600.webp'), 600, 'webp');
 
 // Hero film posters: phones get a smaller portrait poster, laptops a smaller landscape one.

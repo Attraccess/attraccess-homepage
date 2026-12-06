@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { Monitor, Nfc, Smartphone, Tablet, type LucideIcon } from 'lucide-react';
 import { AttractapMock, LaptopFrame, PhoneFrame, TabletFrame } from '../components/DeviceFrames';
 import { EASE, SectionHeading, Shot } from '../components/primitives';
@@ -46,7 +46,7 @@ export function Devices() {
         <SectionHeading eyebrow={d.eyebrow} title={d.title} lead={d.lead} />
         <div className="mt-16 flex flex-wrap items-end justify-center gap-x-[2.5%] gap-y-10">
           {d.items.map((item, index) => (
-            <motion.div
+            <m.div
               key={item.key}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -55,7 +55,7 @@ export function Devices() {
               className={WIDTHS[item.key]}
             >
               <Device device={item.key} alt={item.alt} />
-            </motion.div>
+            </m.div>
           ))}
         </div>
         <div className="mx-auto h-px max-w-6xl bg-gradient-to-r from-transparent via-border to-transparent" aria-hidden />

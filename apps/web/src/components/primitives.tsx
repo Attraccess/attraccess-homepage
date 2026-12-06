@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, type HTMLMotionProps } from 'motion/react';
+import { AnimatePresence, m, type HTMLMotionProps } from 'motion/react';
 import type { CSSProperties, ReactNode } from 'react';
 import { shotSrc, useSite, type ShotName } from '../lib/site';
 
@@ -7,7 +7,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 /** Fades and lifts its children in once they scroll into view. */
 export function Reveal({ delay = 0, y = 24, ...props }: HTMLMotionProps<'div'> & { delay?: number; y?: number }) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '0px 0px -12% 0px' }}
@@ -65,7 +65,7 @@ export function Shot({
   return (
     <div className={`relative overflow-hidden ${className}`}>
       <AnimatePresence initial={false} mode="popLayout">
-        <motion.img
+        <m.img
           key={src}
           src={src}
           srcSet={mobile ? undefined : `${src.replace(/\.webp$/, '-1000.webp')} 1000w, ${src} 2000w`}
@@ -115,7 +115,7 @@ export { EASE };
 /** The neon wallpaper behind dark sections, with a smaller file for phones. Spread onto an <img>. */
 export const WALLPAPER = {
   src: '/brand/neon-wallpaper.webp',
-  srcSet: '/brand/neon-wallpaper-480.webp 480w, /brand/neon-wallpaper.webp 951w',
+  srcSet: '/brand/neon-wallpaper-480.webp 480w, /brand/neon-wallpaper-760.webp 760w, /brand/neon-wallpaper.webp 951w',
   width: 951,
   height: 1080,
 } as const;
