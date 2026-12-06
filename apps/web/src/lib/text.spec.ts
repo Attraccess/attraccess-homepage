@@ -19,5 +19,7 @@ describe('spaced dashes', () => {
       const chunks = (await render(page, locale)).split('<!-- -->').join('').split(/<[^>]+>/);
       expect(chunks.filter((chunk: string) => /[ \n\t][–—] /.test(chunk))).toEqual([]);
     },
+    // The first render imports every page chunk; that can take a while on a busy machine.
+    30_000,
   );
 });

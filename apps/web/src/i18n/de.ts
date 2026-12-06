@@ -246,6 +246,10 @@ export const de: Copy = {
     title: 'Gute Fragen.',
     items: [
       {
+        q: 'Was ist Zugangskontrolle für Maschinen?',
+        a: 'Ein Türleser entscheidet, wer einen Raum betritt. Zugangskontrolle für Maschinen entscheidet, wer eine bestimmte Maschine starten darf: nur Personen mit gültiger Sicherheitsunterweisung und Maschineneinweisung. Attraccess prüft das am Kartenleser, gibt die Maschine über die SPS oder ein Relais frei und dokumentiert jede Nutzung.',
+      },
+      {
         q: 'Wie schaltet Attraccess unsere Maschinen?',
         a: 'Über die Steuerungen, die du schon hast. Das WAGO-Plugin steuert SPS-Ausgänge direkt, Flows senden MQTT-, AMQP- oder HTTP-Nachrichten an alles andere. Für kleinere Setups gehen auch Shelly-Relais. OPC UA ist geplant.',
       },
@@ -272,6 +276,10 @@ export const de: Copy = {
       {
         q: 'Ist es für Gemeinnützige wirklich kostenlos?',
         a: 'Ja. Gemeinnützige Organisationen nutzen den vollen Funktionsumfang kostenlos. Gewerbliche Nutzung braucht nach 30 Tagen Testphase eine Lizenz.',
+      },
+      {
+        q: 'Ist Attraccess Open Source?',
+        a: 'Der Quellcode ist offen einsehbar (source-available): Er liegt auf GitHub unter der Prosperity Public License 3.0 (angepasst), sodass dein Sicherheitsteam ihn prüfen kann. Gemeinnützige nutzen Attraccess kostenlos, für die gewerbliche Nutzung braucht es eine Lizenz.',
       },
       {
         q: 'Was zeigen die Screenshots?',

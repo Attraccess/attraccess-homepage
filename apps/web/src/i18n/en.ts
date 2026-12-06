@@ -244,6 +244,10 @@ export const en = {
     title: 'Good questions.',
     items: [
       {
+        q: 'What is machine access control?',
+        a: 'A door reader decides who enters a room. Machine access control decides who may start a particular machine: only people whose safety briefing and machine introduction are valid. Attraccess checks that at the badge reader, enables the machine through your PLC or a relay, and records every session.',
+      },
+      {
         q: 'How does Attraccess switch our machines?',
         a: 'Through the controllers you already have. The WAGO plugin drives PLC outputs directly; flows send MQTT, AMQP or HTTP messages to anything else. For smaller setups, Shelly relays work too. OPC UA support is planned.',
       },
@@ -270,6 +274,10 @@ export const en = {
       {
         q: 'Is it really free for non-profits?',
         a: 'Yes. Non-profit organisations get the full feature set at no cost. Commercial use needs a license after a 30-day evaluation.',
+      },
+      {
+        q: 'Is Attraccess open source?',
+        a: 'It is source-available: the code is public on GitHub under the Prosperity Public License 3.0 (modified), so your security team can read it. Non-profits use it for free; commercial use needs a license.',
       },
       {
         q: 'What do the screenshots show?',
