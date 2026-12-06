@@ -159,8 +159,10 @@ const entryPreloads = [...template.matchAll(vitePreload)].map((match) => match[1
 const pageTemplate = template.replace(entryScript, '').replace(/\s*<link rel="modulepreload" crossorigin href="\/assets\/[^"]+\.js">/g, '');
 function scriptLoader(pageId, locale) {
   const chunks = [...new Set([...chunkFiles(PAGE_MODULES[pageId]), ...chunkFiles(COPY_MODULES[locale])])].map((key) => `/${manifest[key].file}`);
-  const preloads = JSON.stringify([...new Set([...entryPreloads, ...chunks])]);
-  return `<script type="module">const s=()=>{for(const h of ${preloads}){const l=document.createElement('link');l.rel='modulepreload';l.crossOrigin='';l.href=h;document.head.append(l)}import('${entryFile}')};requestAnimationFrame(()=>setTimeout(s,0))</script>`;
+  // Serialised as JSON with `<` escaped, so no file name can end the script or break out of a string.
+  const js = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
+  const preloads = js([...new Set([...entryPreloads, ...chunks])]);
+  return `<script type="module">const s=()=>{for(const h of ${preloads}){const l=document.createElement('link');l.rel='modulepreload';l.crossOrigin='';l.href=h;document.head.append(l)}import(${js(entryFile)})};requestAnimationFrame(()=>setTimeout(s,0))</script>`;
 }
 // Preload the two latin fonts the first screen renders with (Inter for body text, Bricolage for
 // headings), so they download alongside the stylesheet instead of after it.
