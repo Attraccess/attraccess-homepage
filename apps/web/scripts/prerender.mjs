@@ -147,13 +147,21 @@ function chunkFiles(key, seen = new Set()) {
   for (const imported of chunk.imports ?? []) chunkFiles(imported, seen);
   return seen;
 }
-const modulePreloads = (pageId, locale) =>
-  [...new Set([...chunkFiles(PAGE_MODULES[pageId]), ...chunkFiles(COPY_MODULES[locale])])]
-    // Vite already preloads the entry's own imports.
-    .filter((key) => !template.includes(`/${manifest[key].file}"`))
-    .map(
-    (key) => `<link rel="modulepreload" crossorigin href="/${manifest[key].file}" />`,
-  );
+// The page is fully prerendered and styled inline, so JavaScript only adds interactivity. It starts
+// after the first frame: when it was ready earlier (fast machines, warm cache) it ran before the first
+// paint and delayed it, and Lighthouse's mobile simulation then counted ~190 KB of scripts against FCP and LCP.
+// The entry's own imports (Vite's modulepreload links) and the page's chunks load in parallel.
+const entryScript = /<script type="module" crossorigin src="(\/assets\/[^"]+\.js)"><\/script>\n?/;
+const vitePreload = /<link rel="modulepreload" crossorigin href="(\/assets\/[^"]+\.js)">\n?/g;
+const entryFile = template.match(entryScript)?.[1];
+if (!entryFile) throw new Error('index.html has no module entry script');
+const entryPreloads = [...template.matchAll(vitePreload)].map((match) => match[1]);
+const pageTemplate = template.replace(entryScript, '').replace(/\s*<link rel="modulepreload" crossorigin href="\/assets\/[^"]+\.js">/g, '');
+function scriptLoader(pageId, locale) {
+  const chunks = [...new Set([...chunkFiles(PAGE_MODULES[pageId]), ...chunkFiles(COPY_MODULES[locale])])].map((key) => `/${manifest[key].file}`);
+  const preloads = JSON.stringify([...new Set([...entryPreloads, ...chunks])]);
+  return `<script type="module">const s=()=>{for(const h of ${preloads}){const l=document.createElement('link');l.rel='modulepreload';l.crossOrigin='';l.href=h;document.head.append(l)}import('${entryFile}')};requestAnimationFrame(()=>setTimeout(s,0))</script>`;
+}
 // Preload the two latin fonts the first screen renders with (Inter for body text, Bricolage for
 // headings), so they download alongside the stylesheet instead of after it.
 const fontPreloads = readdirSync(path.join(dist, 'assets'))
@@ -173,7 +181,6 @@ for (const route of ROUTES) {
     const url = `${SITE}${urlPath}`;
     const head = [
       ...fontPreloads,
-      ...modulePreloads(route.id, locale),
       route.indexable ? `<link rel="canonical" href="${url}" />` : '<meta name="robots" content="noindex, follow" />',
       ...(translated && route.indexable
         ? [
@@ -200,13 +207,14 @@ for (const route of ROUTES) {
 
     // Replacement functions, not strings: copy containing "$&" or "$'" must be inserted literally.
     const appHtml = await render(route.id, locale);
-    const html = template
+    const html = pageTemplate
       .replace('<html lang="en">', () => `<html lang="${route.contentLocale ?? locale}">`)
       .replace(/<title>[^<]*<\/title>/, () => `<title>${escape(title)}</title>`)
       .replace(/<meta name="description" content="[^"]*" \/>/, () => `<meta name="description" content="${escape(description)}" />`)
       .replace('<!--head-meta-->', () => head)
       .replace(/\/\*language-pairs\*\/ \{[^}]*\}/, () => JSON.stringify(languagePairs))
-      .replace('<div id="root"><!--app-html--></div>', () => `<div id="root" data-page="${route.id}" data-locale="${locale}">${appHtml}</div>`);
+      .replace('<div id="root"><!--app-html--></div>', () => `<div id="root" data-page="${route.id}" data-locale="${locale}">${appHtml}</div>`)
+      .replace('</body>', () => `  ${scriptLoader(route.id, locale)}\n  </body>`);
     if (html.includes('<!--app-html-->') || html.includes('/*language-pairs*/')) throw new Error(`Template placeholders left in ${urlPath}`);
 
     const file = outputFile(urlPath);
