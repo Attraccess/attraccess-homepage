@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // Checks the built site (run `pnpm build` first) for what search engines need:
 //   - every indexable page: self-canonical, reciprocal hreflang, unique title and description, one <h1>,
-//     sitemap entry with the route's own date, valid JSON-LD, linked from another page
-//   - FAQ answers are in the HTML, and no internal link carries ?lang=
+//     language, sitemap entry with the route's own date, parseable JSON-LD that names the page, linked from another page
+//   - robots.txt lets everybody in and names the sitemap; nginx.conf redirects old addresses to sections that exist
+//   - FAQ answers are in the HTML, no internal link carries ?lang=, and the hooks the inline script and the
+//     no-JavaScript styles in index.html rely on exist
 //   - every tracked query in seo/queries.json has exactly one page that covers it
 //
 //   pnpm check:seo
@@ -13,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { de } from '../src/i18n/de.ts';
 import { en } from '../src/i18n/en.ts';
 import { ROUTES } from '../src/lib/routes.ts';
+import { isDay, normaliseQuery } from './lib/rank.mjs';
 import { missingTerms, pageText, readHead } from './lib/seo.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -46,10 +49,24 @@ const sitemap = new Map(
 const linked = new Map();
 for (const page of pages.values()) {
   for (const [, href] of page.html.matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {
-    if (/[?&]lang=/.test(href)) problems.push(`${page.url}: internal link with ?lang= (${href})`);
+    if (/[?&;]lang=/.test(href)) problems.push(`${page.url}: internal link with ?lang= (${href})`);
     const target = href.split('#')[0];
     if (target.startsWith('/') && target !== page.url) linked.set(target, (linked.get(target) ?? new Set()).add(page.url));
   }
+}
+
+const expectedUrls = ROUTES.filter((route) => route.indexable).flatMap((route) => [SITE + route.paths.en, SITE + route.paths.de]);
+for (const url of sitemap.keys()) if (!expectedUrls.includes(url)) problems.push(`sitemap: ${url} is not an indexable page`);
+const robots = readFileSync(path.join(dist, 'robots.txt'), 'utf8');
+if (/^Disallow:\s*\S/m.test(robots)) problems.push('robots.txt blocks crawlers');
+if (!robots.includes(`Sitemap: ${SITE}/sitemap.xml`)) problems.push('robots.txt does not name the sitemap');
+
+const nginx = readFileSync(path.join(root, 'deployment', 'nginx.conf'), 'utf8');
+const homeHtml = pages.get('home:en')?.html ?? '';
+for (const old of ['/how-it-works', '/how-it-works/']) {
+  const anchor = nginx.match(new RegExp(`location = ${old} \\{\\s*return 301 /\\$is_args\\$args#([\\w-]+);`))?.[1];
+  if (!anchor) problems.push(`nginx.conf: ${old} doesn't redirect to a section of the home page`);
+  else if (!homeHtml.includes(`id="${anchor}"`)) problems.push(`nginx.conf: ${old} redirects to #${anchor}, which the home page doesn't have`);
 }
 
 const seen = { title: new Map(), description: new Map(), h1: new Map() };
@@ -59,12 +76,15 @@ for (const page of pages.values()) {
   page.head = readHead(html);
   page.text = pageText(html);
   if (/style="[^"]*opacity:0;/.test(html) && !/<noscript>\s*<style>[^<]*opacity:0;/.test(html)) fail('hides text until JavaScript runs');
+  if (!/<a\s[^>]*data-language-switch="(?:en|de)"/.test(html)) fail('has no language switch the script in index.html can recognise');
   if (!route.indexable) {
     if (!/noindex/.test(page.head.robots)) fail('is not indexable but has no noindex');
     if (sitemap.has(SITE + url)) fail('is not indexable but in the sitemap');
     continue;
   }
   if (/noindex/.test(page.head.robots)) fail('is indexable but has noindex');
+  if (!html.includes(`<html lang="${locale}"`)) fail(`<html lang> is not ${locale}`);
+  if (!isDay(route.updated ?? '') || Date.parse(route.updated) > Date.now() + 86_400_000) fail(`"updated" is in the future or no day: ${route.updated}`);
   if (page.head.canonical !== SITE + url) fail(`canonical is ${page.head.canonical}`);
   if (page.head.h1.length !== 1) fail(`has ${page.head.h1.length} <h1>`);
   if (!linked.has(url)) fail('no other page links to it');
@@ -79,26 +99,27 @@ for (const page of pages.values()) {
   const actual = JSON.stringify(Object.entries(page.head.alternates).sort());
   if (actual !== JSON.stringify(Object.entries(expected).map(([lang, p]) => [lang, SITE + p]).sort())) fail(`hreflang is ${actual}`);
 
-  for (const block of page.head.jsonLd) {
-    try {
-      const graph = JSON.parse(block)['@graph'] ?? [];
-      for (const question of graph.filter((node) => node['@type'] === 'FAQPage').flatMap((node) => node.mainEntity)) {
-        if (!page.text.includes(pageText(`<p>${question.acceptedAnswer.text}</p>`))) fail(`FAQ answer is not in the HTML: ${question.name}`);
-      }
-    } catch (error) {
-      fail(`JSON-LD: ${error.message}`);
-    }
+  try {
+    const graph = page.head.jsonLd.flatMap((block) => JSON.parse(block)['@graph'] ?? []);
+    if (!graph.some((node) => /Page$/.test(node['@type']) && node.url === SITE + url)) fail('JSON-LD does not describe the page');
+  } catch (error) {
+    fail(`JSON-LD: ${error.message}`);
   }
   const faq = route.id === 'home' ? COPY[locale].faq.items : (COPY[locale].useCases.pages[route.id]?.faq.items ?? []);
+  if (faq.length > 0 && !/class="[^"]*\baccordion__panel\b/.test(html)) fail('the FAQ has no .accordion__panel, which index.html opens without JavaScript');
   for (const { a } of faq) {
     if (!page.text.includes(a.replace(/\s+/g, ' '))) fail(`FAQ answer is not in the HTML: ${a.slice(0, 60)}…`);
   }
 }
 
 const tracked = new Set();
+// The private measurements refer to these numbers: a removed or renumbered query would go unnoticed there.
+queries.forEach(({ id }, i) => id !== i + 1 && problems.push(`seo/queries.json: expected id ${i + 1}, found ${id}`));
+if (queries.length === 0) problems.push('seo/queries.json is empty');
 for (const { query, locales, page: id, terms } of queries) {
-  if (tracked.has(query)) problems.push(`query "${query}" is listed twice`);
-  tracked.add(query);
+  if (tracked.has(normaliseQuery(query))) problems.push(`query "${query}" is listed twice`);
+  tracked.add(normaliseQuery(query));
+  if (locales.length === 0 || terms.length === 0) problems.push(`query "${query}" needs a language and terms`);
   for (const locale of locales) {
     const page = pages.get(`${id}:${locale}`);
     if (!page?.route.indexable) problems.push(`query "${query}": page ${id} (${locale}) is missing or not indexable`);
