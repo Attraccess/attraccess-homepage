@@ -40,7 +40,7 @@ export function ContactPage() {
         </Reveal>
         <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-[1.4fr_1fr]">
           <Reveal delay={0.1}>
-            <form onSubmit={submit} className="flex flex-col gap-4 rounded-3xl border border-border bg-surface p-6 shadow-float sm:p-8" aria-describedby="contact-privacy">
+            <form onSubmit={submit} data-analytics-form="contact" className="flex flex-col gap-4 rounded-3xl border border-border bg-surface p-6 shadow-float sm:p-8" aria-describedby="contact-privacy">
               <h2 className="text-2xl font-bold">{c.formTitle}</h2>
               <div className="grid gap-4 sm:grid-cols-2">
                 <TextField name="name" isRequired autoComplete="name">

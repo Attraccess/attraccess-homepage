@@ -743,7 +743,16 @@ export const en = {
     lead: 'The page you’re looking for doesn’t exist (anymore). The raccoon checked every drawer.',
     back: 'Back to the homepage',
   },
+  consent: {
+    label: 'Session recording',
+    title: 'Help us improve this site?',
+    body: 'With your permission we record how you use this site – clicks, scrolling and page changes – as pseudonymous replays and heatmaps. Form entries are masked, and the data stays on our own server. Cookie-free basic statistics run either way.',
+    accept: 'Allow',
+    decline: 'No thanks',
+    more: 'Details in the privacy policy',
+  },
   footer: {
+    privacySettings: 'Privacy settings',
     tagline: 'Machine access control for companies, labs and workshops.',
     product: 'Product',
     resources: 'Resources',

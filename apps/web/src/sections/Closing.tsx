@@ -9,6 +9,7 @@ import {
   buttonVariants,
 } from '@heroui/react';
 import { AttraccessLogo } from '../components/AttraccessLogo';
+import { ConsentSettingsLink } from '../components/ConsentBanner';
 import { m } from 'motion/react';
 import {
   Activity,
@@ -248,6 +249,11 @@ export function Footer() {
                   </a>
                 </li>
               ))}
+              {column.title === f.legal && (
+                <li>
+                  <ConsentSettingsLink className="cursor-pointer text-left text-foreground/80 transition-colors hover:text-accent" />
+                </li>
+              )}
             </ul>
           </div>
         ))}
