@@ -15,4 +15,7 @@ dist-ssr
 screenshots-raw/
 
 # Search Console / Bing exports and rank lookups. This repository is public; they must not be committed.
-apps/web/seo/private/
+**/seo/private/
+Queries.csv
+Keywords.csv
+lookups.csv

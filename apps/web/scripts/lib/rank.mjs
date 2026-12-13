@@ -34,7 +34,7 @@ const number = (value) => Number(String(value).replace(/[%\s]/g, '').replace(','
 const count = (value) => Number(String(value).replace(/\D/g, ''));
 
 /** YYYY-MM-DD, and a day that exists. */
-const isDay = (value) => {
+export const isDay = (value) => {
   const time = /^\d{4}-\d{2}-\d{2}$/.test(value) ? Date.parse(value) : NaN;
   return !Number.isNaN(time) && new Date(time).toISOString().startsWith(value);
 };
@@ -75,19 +75,22 @@ const REQUIRED = ['date', 'engine', 'query', 'country', 'language', 'tool', 'pos
 /** Reads lookups made by hand. Columns: date,engine,query,country,language,tool,position,url */
 export function readLookups(text) {
   return parseCsv(text).map((row, i) => {
-    const where = `lookup in line ${i + 2}`;
+    const where = `lookup ${i + 1} (${row.query || 'no query'})`;
     for (const name of REQUIRED) if (!row[name]) throw new Error(`${where}: "${name}" is missing`);
     if (!isDay(row.date)) throw new Error(`${where}: date must be a real day as YYYY-MM-DD, got "${row.date}"`);
     const engine = row.engine.toLowerCase();
     if (engine !== 'google' && engine !== 'bing') throw new Error(`${where}: engine must be google or bing, got "${row.engine}"`);
     const position = readPosition(row.position, where);
     if (position.rank !== null && !row.url) throw new Error(`${where}: a position needs the url that ranks`);
-    return { ...row, ...position, engine, language: row.language.toLowerCase(), query: normaliseQuery(row.query) };
+    return { ...row, ...position, engine, country: row.country.toUpperCase(), language: row.language.toLowerCase(), query: normaliseQuery(row.query) };
   });
 }
 
+/** The market a language is measured in. Positions in different countries can't be compared with each other. */
+const MARKETS = { de: 'DE', en: 'US' };
+
 /**
- * One row per query, language and engine. The oldest lookup is the baseline and the newest the current value. Only
+ * One row per query, language and engine, from lookups in that language's market. The oldest lookup is the baseline and the newest the current value. Only
  * a lookup can put a query into the top 10: a console average covers all countries and devices, and is
  * shown next to it as context.
  */
@@ -98,7 +101,7 @@ export function compare(queries, lookups, consoles = {}) {
       for (const language of locales) {
         const key = normaliseQuery(query);
         const own = lookups
-          .filter((l) => l.engine === engine && l.query === key && l.language === language)
+          .filter((l) => l.engine === engine && l.query === key && l.language === language && l.country === MARKETS[language])
           .sort((a, b) => a.date.localeCompare(b.date));
         const current = own.at(-1) ?? null;
         rows.push({
@@ -118,6 +121,9 @@ export function compare(queries, lookups, consoles = {}) {
   }
   return rows;
 }
+
+/** Lookups from other countries, for example the UK. They are extra information and no part of the comparison. */
+export const otherCountries = (lookups) => lookups.filter((l) => l.country !== MARKETS[l.language]);
 
 /** Lookups whose wording isn't tracked: usually a typo that would otherwise go unnoticed. */
 export function untracked(queries, lookups) {

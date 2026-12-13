@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compare, parseCsv, readConsoleExport, readLookups, untracked } from './rank.mjs';
+import { compare, otherCountries, parseCsv, readConsoleExport, readLookups, untracked } from './rank.mjs';
 
 const HEADER = 'date,engine,query,country,language,tool,position,url\n';
 const QUERIES = [{ id: 1, query: 'zugang für maschinen', locales: ['de'], page: 'home', tier: 'A' }];
@@ -26,6 +26,13 @@ describe('rank check', () => {
     const [google, bing] = compare(QUERIES, lookups);
     expect([google.baseline.label, google.current.label, google.top10]).toEqual(['>10', '9', true]);
     expect([bing.current, bing.top10]).toEqual([null, false]);
+  });
+
+  it('keeps lookups from another country out of the comparison', () => {
+    const lookups = readLookups(`${HEADER}2027-01-01,google,zugang für maschinen,DE,de,manual,>20,\n2027-01-20,google,zugang für maschinen,AT,de,manual,8,https://example.org/\n`);
+    expect(compare(QUERIES, lookups)[0].current.label).toBe('>20');
+    expect(compare(QUERIES, lookups)[0].top10).toBe(false);
+    expect(otherCountries(lookups).map((l) => l.country)).toEqual(['AT']);
   });
 
   it('never counts a query as top 10 without a lookup that found it there', () => {
