@@ -53,9 +53,14 @@ function TapWord({
     const el = card.current;
     if (!el) return;
     let cancelled = false;
+    // Off-screen and invisible, the badge is also taken out of the layout: otherwise it widens the
+    // measured page (Umami's heatmaps saw a 589 px page on a 393 px phone).
     const sequence = async () => {
-      await animate(el, { opacity: 0, x: '170%', y: '-190%', rotate: 26, scale: 1.1 }, { duration: 0 });
-      await animate(el, { opacity: 1, x: '18%', y: '-14%', rotate: -8, scale: 1 }, { duration: 0.75, ease: EASE, delay: run === 0 ? delay : 0.05 });
+      await animate(el, { display: 'none' }, { duration: 0 });
+      await animate(el, { opacity: 0, x: '170%', y: '-190%', rotate: 26, scale: 1.1 }, { duration: 0, delay: run === 0 ? delay : 0.05 });
+      if (cancelled) return;
+      await animate(el, { display: 'block' }, { duration: 0 });
+      await animate(el, { opacity: 1, x: '18%', y: '-14%', rotate: -8, scale: 1 }, { duration: 0.75, ease: EASE });
       if (cancelled) return;
       await animate(el, { y: '-2%', scale: 0.93 }, { duration: 0.12, ease: 'easeOut' });
       if (cancelled) return;
@@ -66,7 +71,7 @@ function TapWord({
       await animate(el, { y: '-16%' }, { duration: 0.45 });
       if (cancelled) return;
       await animate(el, { x: '230%', y: '-230%', rotate: 30 }, { duration: 0.6, ease: [0.55, 0, 0.9, 0.4] });
-      await animate(el, { opacity: 0 }, { duration: 0 });
+      await animate(el, { opacity: 0, display: 'none' }, { duration: 0 });
     };
     void sequence();
     return () => {
