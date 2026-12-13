@@ -13,6 +13,18 @@
     <link rel="icon" type="image/png" href="/favicon-192x192.png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!--head-meta-->
+    <noscript>
+      <style>
+        /* Motion reveals these with JavaScript, and the FAQ opens with it. A layer ahead of Tailwind's own, so that
+           these rules win over its `[hidden] { display: none !important }`. */
+        @layer no-script {
+          [style*='opacity:0;'] { opacity: 1 !important; transform: none !important; }
+          main > section, #root > footer { content-visibility: visible !important; }
+          header { position: absolute !important; } /* its background while scrolling needs JavaScript too */
+          .accordion__panel[hidden] { display: block !important; height: auto !important; opacity: 1 !important; }
+        }
+      </style>
+    </noscript>
     <script>
       // Runs before first paint. Storage keys `theme` and `language` are documented in the privacy policy.
       (() => {
@@ -33,6 +45,17 @@
               : 'light';
         root.classList.add(theme);
         root.dataset.theme = theme;
+
+        // Sections far below are laid out late (styles.css). Before jumping to one, lay out all of them.
+        const layOutSections = () => (root.dataset.allSections = '');
+        if (window.location.hash) layOutSections();
+        document.addEventListener(
+          'click',
+          (event) => {
+            if (event.target instanceof Element && event.target.closest('a[href*="#"]')) layOutSections();
+          },
+          true,
+        );
 
         // Language: an explicit choice wins, then the browser's preferred languages. The switch links to
         // clean URLs, so the choice is stored here when it is clicked, even before React has hydrated.
@@ -75,6 +98,9 @@
           // No referrer.
         }
         if (sameSite && !chosen) return;
+        // Back and Forward return to the page that was open, whatever was chosen since.
+        const [visit] = performance.getEntriesByType('navigation');
+        if (visit && visit.type === 'back_forward' && !chosen) return;
 
         let language = chosen || (stored.language === 'en' || stored.language === 'de' ? stored.language : null);
         if (!language) {

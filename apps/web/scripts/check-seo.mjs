@@ -58,6 +58,7 @@ for (const page of pages.values()) {
   const fail = (message) => problems.push(`${url}: ${message}`);
   page.head = readHead(html);
   page.text = pageText(html);
+  if (/style="[^"]*opacity:0;/.test(html) && !/<noscript>\s*<style>[^<]*opacity:0;/.test(html)) fail('hides text until JavaScript runs');
   if (!route.indexable) {
     if (!/noindex/.test(page.head.robots)) fail('is not indexable but has no noindex');
     if (sitemap.has(SITE + url)) fail('is not indexable but in the sitemap');

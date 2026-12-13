@@ -227,7 +227,7 @@ export function PrivacyContent() {
 
             <section>
               <h2>
-                4a. Sitzungsaufzeichnungen und Heatmaps (nur mit Einwilligung)
+                4a. Sitzungs&shy;aufzeichnungen und Heatmaps (nur mit Einwilligung)
               </h2>
               <p>
                 Nur wenn Sie im Hinweis am unteren Bildschirmrand auf „Erlauben“ klicken, lädt

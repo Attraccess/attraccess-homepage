@@ -333,7 +333,7 @@ function UseCaseCta({ id }: { id: UseCaseId }) {
               {'docs' in c && (
                 <a
                   href={c.docs.href}
-                  className={`${buttonVariants({ variant: 'outline', size: 'lg' })} w-full justify-center border-white/30 text-white hover:bg-white/10 sm:w-auto`}
+                  className={`${buttonVariants({ variant: 'outline', size: 'lg' })} h-auto min-h-12 w-full justify-center whitespace-normal border-white/30 py-3 text-center text-white hover:bg-white/10 sm:w-auto`}
                 >
                   {c.docs.label}
                 </a>

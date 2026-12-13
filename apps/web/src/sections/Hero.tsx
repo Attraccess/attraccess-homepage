@@ -16,7 +16,7 @@ export function Hero() {
 
   return (
     // Always dark: the night-shift look carries the neon of the reader.
-    <section id="top" className="dark relative overflow-hidden bg-ink pb-20 pt-36 text-foreground sm:pt-44">
+    <section id="top" className="dark relative overflow-hidden bg-ink pb-20 pt-28 text-foreground sm:pt-44">
       <img {...WALLPAPER} sizes="100vw" alt="" aria-hidden className="absolute inset-0 size-full object-cover object-[50%_80%] opacity-35" />
       <div className="absolute inset-0 bg-gradient-to-b from-ink/40 via-ink/70 to-ink" aria-hidden />
 

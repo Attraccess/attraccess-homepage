@@ -171,6 +171,11 @@ body > #root > footer {
   contain-intrinsic-size: auto 900px;
 }
 
+/* A jump to a section needs the real heights above it, or it stops far from its target (set in index.html). */
+[data-all-sections] :is(main > section, #root > footer) {
+  content-visibility: visible;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
