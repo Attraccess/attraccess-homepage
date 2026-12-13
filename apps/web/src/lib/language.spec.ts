@@ -3,7 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 // The script that runs before first paint. It is inline in index.html, so it is run here with a stubbed browser.
-const script = readFileSync(path.resolve(__dirname, '../../index.html'), 'utf8').match(/<script>([\s\S]*?)<\/script>/)?.[1] as string;
+const script = readFileSync(path.resolve(__dirname, '../../index.html'), 'utf8').split('<script>')[1].split('</script>')[0];
 const ORIGIN = 'https://attraccess.org';
 
 interface Visit {
