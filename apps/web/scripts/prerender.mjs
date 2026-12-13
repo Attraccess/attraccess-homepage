@@ -103,7 +103,7 @@ function structuredData(route, locale, url, title, description) {
       url: `${SITE}/`,
       description: copy.meta.description,
       image: `${SITE}/og-${locale}.png`,
-      softwareHelp: { '@type': 'CreativeWork', url: 'https://docs.attraccess.org/' },
+      softwareHelp: { '@type': 'CreativeWork', url: `https://docs.attraccess.org/${locale}/` },
       license: 'https://github.com/Attraccess/Attraccess/blob/main/LICENSE.md',
       publisher: { '@id': ORG_ID },
       // Free only for non-profits; commercial use is licensed on request. A bare "price: 0" read as free for everyone.

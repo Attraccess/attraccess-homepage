@@ -234,7 +234,7 @@ export const en = {
         body: 'For associations, community makerspaces, schools and private use. The core is free; the WAGO (PLC) and Reservations (booking) plugins are paid add-ons.',
         features: ['The full core: introductions, RFID readers, flows, billing', 'Unlimited users & machines', 'Self-hosted on your own server', 'Community support on GitHub'],
         cta: 'Read the quick start',
-        href: 'https://docs.attraccess.org/#/en/getting-started/quick-start',
+        href: 'https://docs.attraccess.org/en/getting-started/quick-start',
       },
     ],
     badge: 'For companies',
@@ -828,7 +828,7 @@ export const en = {
           lead: 'Install it yourselves with the quick start, or write to us if you’re not sure how to connect your machines.',
           steps: ['Set up Attraccess on your server', 'Add one machine and its trainers', 'Enter the people who’ve had the induction', 'Connect a relay and a reader'],
           primary: 'Ask us a question',
-          docs: { label: 'Read the quick start', href: 'https://docs.attraccess.org/#/en/getting-started/quick-start' },
+          docs: { label: 'Read the quick start', href: 'https://docs.attraccess.org/en/getting-started/quick-start' },
         },
       },
       workshop: {
