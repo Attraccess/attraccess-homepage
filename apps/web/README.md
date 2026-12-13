@@ -61,8 +61,8 @@ Coolify keeps its own copy of the nginx configuration. After changing `deploymen
 | `/404` | Not found (`apps/web/dist/404.html`) |
 
 Routes live in `src/lib/routes.ts`; prerendering, the sitemap, the language switch and the language
-redirect all read from there. Adding a page also takes an entry in `src/pages/registry.tsx`, the language
-pair in `index.html` (a test compares it with `routes.ts`) and, for a use case, an icon in
+redirect all read from there. Adding a page also takes an entry in `src/pages/registry.tsx`, its title in
+`titleFor` (`scripts/prerender.mjs`; use-case pages have it in their copy), the language pair in `index.html` (a test compares it with `routes.ts`) and, for a use case, an icon in
 `src/components/useCaseIcons.ts`.
 
 Set `updated` in `routes.ts` to the current date when a page's content changes noticeably. It becomes the
@@ -77,8 +77,9 @@ checked against. Check them again before changing one.
 - **Language** – on first visit, the pre-paint script in `index.html` sends visitors to the English or
   German version based on their browser's preferred languages. The language switch links
   to the clean URL of the other version; that script stores the choice (`localStorage.language`) on click,
-  so it also works before React has loaded. Links within the site are never redirected, which keeps the
-  choice even when storage is blocked. Old `?lang=` links still work and end on the clean URL. Crawlers are never redirected, and every page
+  so it also works before React has loaded. Links between translated pages are never redirected, which keeps the
+  choice even when storage is blocked. The legal pages and the 404 page exist in one language only, so after
+  them the stored choice or the browser language decides again. Old `?lang=` links still work and end on the clean URL. Crawlers are never redirected, and every page
   carries `hreflang` alternates.
 - **Theme** – follows the operating system (live) until someone uses the toggle
   (`localStorage.theme`).
@@ -97,7 +98,7 @@ Positions are measured by hand. Don't scrape result pages, and stop when Google 
 1. Open a signed-out browser window and search on the first two result pages:
    German queries with `https://www.google.com/search?hl=de&gl=de&pws=0&q=…`, English ones with
    `hl=en&gl=us`; on Bing use `cc=de&setlang=de` and `cc=us&setlang=en`. Count organic results only.
-2. Add one line per search to `seo/private/lookups.csv`. Write `>20` if the site is not in the first 20 results.
+2. Add one line per search to `apps/web/seo/private/lookups.csv`. Write `>20` if the site is not in the first 20 results.
 
    ```csv
    date,engine,query,country,language,tool,position,url
@@ -106,6 +107,7 @@ Positions are measured by hand. Don't scrape result pages, and stop when Google 
    ```
 3. Optionally export the queries from the Search Console (Performance → Export → CSV, `Queries.csv`) and Bing
    Webmaster Tools (Search Performance → Keywords). Set the date range first.
+   German queries are compared in `DE` and English ones in `US`. Lookups from other countries are listed separately.
 4. Print the comparison with the oldest lookup of each query, and everything that is not in the top 10:
 
    ```sh

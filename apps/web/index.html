@@ -62,8 +62,9 @@
         const remember = (language) => {
           try {
             localStorage.setItem('language', language);
+            return true;
           } catch {
-            // Storage blocked: the same-site check below still keeps the chosen page open.
+            return false;
           }
         };
         for (const type of ['click', 'auxclick']) {
@@ -71,7 +72,9 @@
             type,
             (event) => {
               const link = event.target instanceof Element && event.target.closest('a[data-language-switch]');
-              if (link) remember(link.dataset.languageSwitch);
+              if (!link || event.button > 1) return; // A right-click only opens the menu.
+              // Storage blocked: the link carries the choice, and the page it opens shows its clean URL again.
+              if (!remember(link.dataset.languageSwitch)) link.search = `?lang=${link.dataset.languageSwitch}`;
             },
             true,
           );
@@ -89,18 +92,26 @@
         // Crawlers are never redirected, so both language versions stay indexable.
         if (/bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent) || navigator.webdriver) return;
 
-        // Links inside the site already point at the right language, the switch included. Not redirecting
-        // them also makes loops impossible and keeps the choice when storage is blocked.
-        let sameSite = false;
+        const pairs = /*language-pairs*/ { '/': '/de/', '/use-cases/critical-infrastructure': '/de/einsatzbereiche/kritis', '/use-cases/manufacturing': '/de/einsatzbereiche/produktion', '/use-cases/labs-and-universities': '/de/einsatzbereiche/labore-und-hochschulen', '/use-cases/makerspaces': '/de/einsatzbereiche/makerspaces', '/use-cases/small-workshops': '/de/einsatzbereiche/werkstaetten', '/guides/machine-training-records': '/de/ratgeber/maschinenunterweisung-dokumentieren', '/contact': '/de/contact', '/credits': '/de/credits' };
+        const clean = (pathname) => {
+          const path = pathname.replace(/index\.html$/, '');
+          if (path === '/de') return '/de/';
+          return path.length > 1 && path.endsWith('/') && path !== '/de/' ? path.slice(0, -1) : path;
+        };
+        // Links on a page that exists in both languages already point at the right one, the switch included.
+        // Not redirecting them also makes loops impossible and keeps the choice when storage is blocked.
+        // Legal pages and the 404 page exist once, so their links may point at the wrong language.
+        let fromTranslated = false;
         try {
-          sameSite = new URL(document.referrer).origin === url.origin;
+          const from = new URL(document.referrer);
+          fromTranslated = from.origin === url.origin && Object.entries(pairs).flat().includes(clean(from.pathname));
         } catch {
           // No referrer.
         }
-        if (sameSite && !chosen) return;
-        // Back and Forward return to the page that was open, whatever was chosen since.
+        if (fromTranslated && !chosen) return;
+        // Back, Forward and a reload show the page that was open, whatever was chosen since.
         const [visit] = performance.getEntriesByType('navigation');
-        if (visit && visit.type === 'back_forward' && !chosen) return;
+        if (visit && (visit.type === 'back_forward' || visit.type === 'reload') && !chosen) return;
 
         let language = chosen || (stored.language === 'en' || stored.language === 'de' ? stored.language : null);
         if (!language) {
@@ -108,10 +119,7 @@
           const match = preferred.map((tag) => String(tag).toLowerCase().slice(0, 2)).find((tag) => tag === 'de' || tag === 'en');
           language = match || 'en';
         }
-        const pairs = /*language-pairs*/ { '/': '/de/', '/use-cases/critical-infrastructure': '/de/einsatzbereiche/kritis', '/use-cases/manufacturing': '/de/einsatzbereiche/produktion', '/use-cases/labs-and-universities': '/de/einsatzbereiche/labore-und-hochschulen', '/use-cases/makerspaces': '/de/einsatzbereiche/makerspaces', '/use-cases/small-workshops': '/de/einsatzbereiche/werkstaetten', '/guides/machine-training-records': '/de/ratgeber/maschinenunterweisung-dokumentieren', '/contact': '/de/contact', '/credits': '/de/credits' };
-        let path = url.pathname.replace(/index\.html$/, '');
-        if (path === '/de') path = '/de/';
-        else if (path.length > 1 && path.endsWith('/') && path !== '/de/') path = path.slice(0, -1);
+        const path = clean(url.pathname);
         const target = language === 'de' ? pairs[path] : Object.keys(pairs).find((en) => pairs[en] === path);
         if (target && target !== path) window.location.replace(target + url.search + url.hash);
       })();

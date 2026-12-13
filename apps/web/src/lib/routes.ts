@@ -1,5 +1,5 @@
 // Every page of the site. Prerendering, the sitemap, the language switch and the browser-language
-// redirect in index.html are all driven by this list, so a new page only has to be added here.
+// redirect in index.html are all driven by this list. README.md ("Pages") has the other steps for a new page.
 import type { Locale } from './site';
 
 export type UseCaseId = 'kritis' | 'industry' | 'research' | 'makerspace' | 'workshop';
