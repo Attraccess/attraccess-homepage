@@ -14,6 +14,8 @@
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm --filter web test",
     "check:links": "pnpm --filter web check:links",
+    "check:seo": "pnpm --filter web check:seo",
+    "rank": "pnpm --filter web rank",
     "screenshots": "pnpm --filter web screenshots",
     "og": "pnpm --filter web og",
     "film:studio": "pnpm --filter hero-film studio",

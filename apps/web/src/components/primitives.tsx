@@ -36,7 +36,8 @@ export function SectionHeading({
       <p className={`font-mono text-xs font-medium uppercase tracking-[0.2em] ${tone === 'night' ? 'text-neon' : 'text-accent'}`}>
         {eyebrow}
       </p>
-      <h2 className="mt-4 text-4xl font-bold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">{title}</h2>
+      {/* Soft hyphens in long German words are for phones; a centred heading has room for whole words from sm. */}
+      <h2 className={`mt-4 text-4xl font-bold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl ${centered ? 'sm:hyphens-none' : ''}`}>{title}</h2>
       {lead && (
         <p className={`mt-5 text-lg leading-relaxed ${tone === 'night' ? 'text-white/70' : 'text-muted'}`}>{lead}</p>
       )}

@@ -102,7 +102,7 @@ export function Pricing() {
                     {plan.period && <span className="text-muted">{plan.period}</span>}
                   </p>
                   <p className="mt-3 text-muted">{plan.body}</p>
-                  <ul className="mt-6 space-y-3">
+                  <ul className="mt-6 flex-1 space-y-3">
                     {plan.features.map((feature) => (
                       <li key={feature} className="flex items-start gap-2.5">
                         <Check className="mt-0.5 size-5 shrink-0 text-success" aria-hidden />
@@ -215,6 +215,7 @@ export function Footer() {
       title: f.resources,
       links: [
         { label: f.docs, href: `https://docs.attraccess.org/#/${locale}/home` },
+        { label: copy.guide.label, href: pathFor('guide', locale) },
         { label: f.github, href: 'https://github.com/Attraccess/Attraccess' },
         { label: f.license, href: 'https://github.com/Attraccess/Attraccess/blob/main/LICENSE.md' },
         { label: f.contact, href: pathFor('contact', locale) },

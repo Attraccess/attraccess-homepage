@@ -4,9 +4,9 @@ export const de: Copy = {
   meta: {
     lang: 'de',
     ogImageAlt: 'Attraccess: Zugangskontrolle für Maschinen mit dem NFC-Kartenleser Attractap',
-    title: 'Zugangskontrolle für Maschinen & Labore | Attraccess',
+    title: 'Maschinenzugang & Zugangskontrolle für Maschinen | Attraccess',
     description:
-      'Attraccess prüft Unterweisung und Einweisung am NFC-Kartenleser, gibt die Maschine über die SPS frei und dokumentiert jede Nutzung. On-Premises, mit SSO.',
+      'Zugangssystem für Maschinen: Der RFID-Leser prüft Unterweisung und Einweisung, gibt die Maschine frei und dokumentiert jede Nutzung. Selbst gehostet, mit SSO.',
   },
   nav: {
     features: 'So funktioniert’s',
@@ -24,7 +24,8 @@ export const de: Copy = {
     skip: 'Zum Inhalt springen',
   },
   hero: {
-    eyebrow: 'Zugangskontrolle für Maschinen in Industrie, Forschung und Hochschulen',
+    // Der Thementeil der <h1>, groß über dem Slogan.
+    eyebrow: 'Zugangskontrolle für Maschinen per RFID',
     title: ['Jede Maschine.', 'Jede Fachkraft.'],
     tapLead: 'Ein',
     tapWord: 'Tap.',
@@ -32,7 +33,7 @@ export const de: Copy = {
     badge: { name: 'J. Weber', role: 'Bediener · CNC' },
     granted: 'Zugang erteilt · CNC-Fräse',
     grantedDetail: 'Unterweisung gültig bis 03/2027 · SPS-Ausgang freigegeben',
-    lead: 'Attraccess prüft Qualifikationen und Sicherheitsunterweisungen direkt am Kartenleser, gibt die Maschine über deine SPS frei und dokumentiert jede Sitzung – für Audits, Kostenstellen und Wartung.',
+    lead: 'Attraccess ist ein Zugangssystem für Maschinen in Werkstatt, Produktion, Labor und Makerspace. Es prüft die Unterweisung am RFID-Leser, gibt die Maschine über SPS oder Relais frei und dokumentiert jede Sitzung.',
     primary: 'Kostenloses Erstgespräch',
     secondary: 'Leser ausprobieren',
     note: ['30 Tage testen', 'On-Premises, deine Daten', 'Single Sign-on per OIDC & SAML'],
@@ -54,7 +55,7 @@ export const de: Copy = {
   },
   story: {
     eyebrow: 'So funktioniert’s',
-    title: 'Qualifizieren. Tappen. Dokumentieren.',
+    title: 'So läuft der Maschinen\u00adzugang: qualifizieren, tappen, dokumentieren.',
     lead: 'Drei Schritte statt Unterschriftenlisten, geteilter Schlüssel und Bauchgefühl.',
     steps: [
       {
@@ -206,16 +207,16 @@ export const de: Copy = {
       { key: 'security', title: 'Passkeys & 2FA', body: 'Passwortlose Anmeldung, Authenticator-Codes und Passwortrichtlinien.' },
       { key: 'roles', title: 'Rollen & Rechte', body: 'Feingranulare Rechte für Ressourcen-, Abrechnungs- und Benutzerverwaltung.' },
       { key: 'audit', title: 'Audit-Log', body: 'Jede sensible Änderung wird protokolliert – wer, was, wann.' },
-      { key: 'selfhosted', title: 'Selbst gehostet', body: 'Ein Docker-Container, dein Server, deine Daten. Backup ist ein einziger Ordner.' },
+      { key: 'selfhosted', title: 'Selbst gehostet', body: 'Läuft mit Docker Compose auf deinem Server, mit einer PostgreSQL-Datenbank. Deine Hardware, deine Daten.' },
       { key: 'monitoring', title: 'Monitoring', body: 'Prometheus-Metriken und fertige Grafana-Dashboards.' },
-      { key: 'plugins', title: 'Plugins', body: 'Backend und Frontend erweitern – WAGO und Shelly kommen als Plugins.' },
+      { key: 'plugins', title: 'Plugins', body: 'Backend und Frontend erweitern. Shelly gibt es als Plugin; WAGO und Reservierungen sind kostenpflichtige Add-ons.' },
       { key: 'languages', title: 'Deutsch & Englisch', body: 'Inklusive E-Mail-Vorlagen, damit sich alle zu Hause fühlen.' },
     ],
   },
   pricing: {
     eyebrow: 'Preise',
-    title: 'Lizenziert für Unternehmen. Kostenlos für Gemeinnützige.',
-    lead: 'Gewerbliche Lizenzen kommen mit bevorzugtem Support und Hilfe bei Einrichtung und Integration. Gemeinnützige Werkstätten und Schulen nutzen Attraccess weiterhin kostenlos.',
+    title: 'Lizenziert für Unternehmen. Kostenloser Kern für Gemeinnützige.',
+    lead: 'Gewerbliche Lizenzen kommen mit bevorzugtem Support und Hilfe bei Einrichtung und Integration. Gemeinnützige Werkstätten und Schulen nutzen den Kern kostenlos.',
     plans: [
       {
         key: 'commercial',
@@ -223,7 +224,7 @@ export const de: Copy = {
         price: 'Auf Anfrage',
         period: '',
         body: 'Für Unternehmen, Forschungseinrichtungen und alle, die Attraccess im Rahmen eines Geschäfts betreiben.',
-        features: ['30 Tage kostenlos testen', 'Gewerbliche Lizenz', 'Bevorzugter Support', 'Hilfe bei Einrichtung, Hardware und SPS-Anbindung'],
+        features: ['Den Kern 30 Tage kostenlos testen', 'Gewerbliche Lizenz', 'Bevorzugter Support', 'Hilfe bei Einrichtung, Hardware und SPS-Anbindung'],
         cta: 'Kostenloses Erstgespräch',
         href: '/de/contact',
       },
@@ -232,14 +233,14 @@ export const de: Copy = {
         name: 'Gemeinnützig',
         price: 'Kostenlos',
         period: 'für immer',
-        body: 'Für Vereine, gemeinnützige Makerspaces, Schulen und private Nutzung.',
-        features: ['Alle Funktionen, keine Limits', 'Unbegrenzt Nutzer:innen & Maschinen', 'Selbst gehostet auf deinem Server', 'Community-Support auf GitHub'],
+        body: 'Für Vereine, gemeinnützige Makerspaces, Schulen und private Nutzung. Der Kern ist kostenlos; die Plugins WAGO (SPS) und Reservierungen (Buchung) sind kostenpflichtige Add-ons.',
+        features: ['Der ganze Kern: Einweisungen, RFID-Leser, Flows, Abrechnung', 'Unbegrenzt Nutzer:innen & Maschinen', 'Selbst gehostet auf deinem Server', 'Community-Support auf GitHub'],
         cta: 'Zum Schnellstart',
         href: 'https://docs.attraccess.org/#/de/getting-started/quick-start',
       },
     ],
     badge: 'Für Unternehmen',
-    note: 'Quelloffen einsehbar unter der Prosperity Public License 3.0 (modifiziert).',
+    note: 'Quellcode einsehbar unter der Prosperity Public License 3.0 (modifiziert).',
   },
   faq: {
     eyebrow: 'FAQ',
@@ -251,11 +252,11 @@ export const de: Copy = {
       },
       {
         q: 'Wie schaltet Attraccess unsere Maschinen?',
-        a: 'Über die Steuerungen, die du schon hast. Das WAGO-Plugin steuert SPS-Ausgänge direkt, Flows senden MQTT-, AMQP- oder HTTP-Nachrichten an alles andere. Für kleinere Setups gehen auch Shelly-Relais. OPC UA ist geplant.',
+        a: 'Über die Steuerungen, die du schon hast. Das WAGO-Plugin steuert SPS-Ausgänge direkt. Es ist ein kostenpflichtiges Add-on, das wir im Pilotprojekt mit dir einrichten. Flows senden MQTT-, AMQP- oder HTTP-Nachrichten an alles andere. Für kleinere Setups gehen auch Shelly-Relais. OPC UA ist geplant.',
       },
       {
-        q: 'Können Mitarbeitende ihre vorhandenen Ausweise nutzen?',
-        a: 'Ja. Der Attractap liest MIFARE-DESFire-EV2/EV3-Karten sicher – auch bestehende Firmen- oder Campusausweise mit einer Applikation deines Ausweisausstellers. Attraccess kann außerdem eigene DESFire- oder NTAG-424-DNA-Karten ausgeben.',
+        q: 'Welche RFID-Karten gehen? Können Mitarbeitende ihre vorhandenen Ausweise nutzen?',
+        a: 'Der Attractap liest MIFARE-DESFire-EV2/EV3-Karten sicher – auch bestehende Firmen- oder Campusausweise mit einer Applikation deines Ausweisausstellers. Attraccess kann außerdem eigene DESFire- oder NTAG-424-DNA-Karten ausgeben. Einfache Karten wie MIFARE Classic funktionieren nur, wenn die Administration unsichere, kopierbare UID-Karten erlaubt.',
       },
       {
         q: 'Unsere Maschine wird über einen PC gesteuert. Müssen wir an die Maschine ran?',
@@ -267,7 +268,7 @@ export const de: Copy = {
       },
       {
         q: 'Wo liegen unsere Daten?',
-        a: 'Auf deinen eigenen Servern. Attraccess läuft als einzelner Docker-Container – ohne Cloud-Konto und ohne Lock-in.',
+        a: 'Auf deinen eigenen Servern. Attraccess läuft mit Docker Compose und speichert seine Daten in einer PostgreSQL-Datenbank – ohne Cloud-Konto und ohne Lock-in.',
       },
       {
         q: 'Unsere Konten verwalten wir schon in Entra ID oder Keycloak.',
@@ -275,11 +276,11 @@ export const de: Copy = {
       },
       {
         q: 'Ist es für Gemeinnützige wirklich kostenlos?',
-        a: 'Ja. Gemeinnützige Organisationen nutzen den vollen Funktionsumfang kostenlos. Gewerbliche Nutzung braucht nach 30 Tagen Testphase eine Lizenz.',
+        a: 'Der Kern ja: Einweisungen, RFID-Leser, Flows, Wartung, Abrechnung und Single Sign-on kosten gemeinnützige Organisationen nichts, ohne Grenze bei Nutzer:innen oder Maschinen. Die Plugins WAGO (SPS) und Reservierungen (Buchung) sind für alle kostenpflichtige Add-ons. Gewerbliche Nutzung braucht nach 30 Tagen Testphase eine Lizenz. Die kostenlose Testphase gilt für den Kern, nicht für die beiden Plugins.',
       },
       {
         q: 'Ist Attraccess Open Source?',
-        a: 'Der Quellcode ist offen einsehbar (source-available): Er liegt auf GitHub unter der Prosperity Public License 3.0 (angepasst), sodass dein Sicherheitsteam ihn prüfen kann. Gemeinnützige nutzen Attraccess kostenlos, für die gewerbliche Nutzung braucht es eine Lizenz.',
+        a: 'Der Quellcode ist offen einsehbar (source-available): Er liegt auf GitHub unter der Prosperity Public License 3.0 (angepasst), sodass dein Sicherheitsteam ihn prüfen kann. Gemeinnützige nutzen den Kern kostenlos, für die gewerbliche Nutzung braucht es eine Lizenz.',
       },
       {
         q: 'Was zeigen die Screenshots?',
@@ -289,7 +290,7 @@ export const de: Copy = {
   },
   cta: {
     title: 'Teste es an drei Maschinen.',
-    lead: 'Zum Start ein kostenloses, unverbindliches Gespräch über deine Maschinen. Wir helfen dir bei der Auswahl der Maschinen, der SPS-Anbindung und dem Identity Provider – und du entscheidest nach 30 Tagen.',
+    lead: 'Zum Start ein kostenloses, unverbindliches Gespräch über deine Maschinen. Wir helfen dir bei der Auswahl der Maschinen, der SPS-Anbindung und dem Identity Provider – und du entscheidest nach 30 Tagen. Die kostenlose Testphase gilt für den Kern, nicht für die Plugins WAGO und Reservierungen.',
     primary: 'Kostenloses Erstgespräch',
     secondary: 'Zur Doku',
   },
@@ -305,16 +306,17 @@ export const de: Copy = {
     note: 'Du bekommst eine Bestätigungs-E-Mail. Abmeldung jederzeit möglich.',
     list: 'd21f9904-1a25-4ad7-8e7b-24379133163f',
   },
-  // Die KRITIS-Seite siezt: Einkauf, IT-Sicherheit und Betriebsrat erwarten das von einem Lieferanten.
+  // Nur die KRITIS-Seite siezt: Einkauf, IT-Sicherheit und Betriebsrat erwarten das von einem Lieferanten.
   // Gemeinsame Texte (Übersicht, Status, kleines Team) vermeiden deshalb die direkte Anrede.
   useCases: {
     nav: 'Einsatzbereiche',
     other: 'Weitere Einsatzbereiche',
+    guide: 'Ratgeber',
     checkStates: { passed: 'bestanden', failed: 'nicht bestanden', skipped: 'Nicht geprüft' },
     overview: {
       eyebrow: 'Einsatzbereiche',
-      title: 'Andere Regeln. Dieselbe Prüfung.',
-      lead: 'Produktionshalle, Campuswerkstatt und kritische Infrastruktur folgen unterschiedlichen Regeln. Das Prinzip bleibt: nur qualifizierte Personen – und jede Nutzung dokumentiert.',
+      title: 'Maschinen\u00adzugang für Werkstatt, Labor und Produktion.',
+      lead: 'Produktionshalle, Makerspace, Tischlerei, Hochschulwerkstatt und Flughafen folgen unterschiedlichen Regeln. Das Prinzip bleibt: nur qualifizierte Personen – und jede Nutzung dokumentiert.',
     },
     status: {
       available: 'Verfügbar',
@@ -338,15 +340,15 @@ export const de: Copy = {
         items: [
           { q: 'Kein ISO-27001-Zertifikat.', a: 'Sicherheitsfragebögen beantworten wir vollständig – auch dort, wo die Antwort „nein“ lautet – und zeigen, wie wir unsere Abhängigkeiten scannen.' },
           { q: 'Kein 24/7-Callcenter.', a: 'Supportzeiten, Reaktionszeiten und Eskalation stehen im Vertrag – erreichbar ist direkt jemand aus der Entwicklung.' },
-          { q: 'Und wenn es uns nicht mehr gibt?', a: 'Attraccess läuft auf den eigenen Servern, die Daten liegen vollständig in einem Verzeichnis. Datenexport, Weiternutzung der Lizenz und Quellcode-Hinterlegung (Escrow) können Vertragsbestandteil sein.' },
+          { q: 'Und wenn es uns nicht mehr gibt?', a: 'Attraccess läuft auf den eigenen Servern, die Daten liegen in der eigenen PostgreSQL-Datenbank. Datenexport, Weiternutzung der Lizenz und Quellcode-Hinterlegung (Escrow) können Vertragsbestandteil sein.' },
         ],
       },
     },
     pages: {
       kritis: {
-        metaTitle: 'Unterweisungsnachweis für Flughäfen & KRITIS | Attraccess',
+        metaTitle: 'Schulungsnachweis Bodengeräte am Flughafen | Attraccess',
         metaDescription:
-          'Vorfeldführerschein, Typschulungen und Abfahrtskontrolle, dokumentiert auf eigenen Servern – für Flughäfen und Versorger. Die Startfreigabe ist geplant.',
+          'Software für Unterweisungsnachweise auf dem Vorfeld: Schulungen, Vorfeldführerschein und Abfahrtskontrolle auf eigenen Servern. Startfreigabe geplant.',
         card: {
           title: 'Flughäfen & KRITIS',
           body: 'Vorfeldführerschein und Typschulungen für Bodengeräte, Werkstätten von Versorgern und Technikräume – dokumentiert auf eigenen Servern. Die Startfreigabe ist geplant.',
@@ -354,7 +356,8 @@ export const de: Copy = {
         },
         hero: {
           eyebrow: 'Flughäfen, Versorger & kritische Infrastruktur',
-          title: 'Keine gültige Berechtigung. Kein Motorstart.',
+          title: 'Schulungs- und Unterweisungsnachweis für Bodengeräte am Flughafen.',
+          slogan: 'Keine gültige Berechtigung. Kein Motorstart.',
           lead: 'Das Ziel: Ein Leser in der Kabine prüft Vorfeldführerschein, Typschulung und Abfahrtskontrolle, bevor der Motor eines Bodenfahrzeugs starten kann. Diese Startfreigabe ist geplant. Qualifikationen, Checklisten und Nutzungsdokumentation bietet Attraccess schon heute. Für Flughäfen, Bodenverkehrsdienste und Versorger, auf Ihren eigenen Servern.',
           primary: 'Kostenloses Erstgespräch',
           secondary: 'Ablauf ansehen',
@@ -397,7 +400,7 @@ export const de: Copy = {
         },
         problems: {
           eyebrow: 'Heute',
-          title: 'Drei Listen, ein Schlüsselbrett, keine Prüfung.',
+          title: 'Unterweisungs\u00adnachweise in drei Listen, aber keine Prüfung.',
           lead: 'In den meisten Depots und Betriebswerkstätten stimmen die Regeln. Nur werden sie nicht in dem Moment durchgesetzt, in dem jemand den Schlüssel umdreht.',
           items: [
             { title: 'Berechtigungen und Schulungen liegen getrennt', body: 'Der Vorfeldführerschein liegt beim Ausweisbüro des Flughafens, Typschulungen und Schweißnachweise in einer Tabelle, die Schlüssel am Brett. Um 5 Uhr vor dem ersten Turnaround gleicht niemand alle drei ab.' },
@@ -407,7 +410,7 @@ export const de: Copy = {
         },
         scenario: {
           eyebrow: 'So funktioniert’s',
-          title: 'Das Ziel: in Sekunden vom Ausweis zum Motorstart.',
+          title: 'Das Ziel auf dem Vorfeld: in Sekunden vom Ausweis zum Motorstart.',
           lead: 'Das Beispiel ist ein Flugzeugschlepper. Der Teil am Fahrzeug – ein Leser in der Kabine, der den Motorstart freigibt – ist geplant. Derselbe Ablauf ist für Enteisungsfahrzeuge, Hubwagen und Gepäckschlepper vorgesehen. Für Hebebühnen, Reifenmontiergeräte und Schweißgeräte in der GSE-Werkstatt richten wir ihn im Pilotprojekt mit Ihnen ein.',
           steps: [
             { key: 'qualify', label: 'Vorab', title: 'Berechtigungen und Schulungen mit Ablaufdatum', body: 'Vorfeldführerscheine, Typschulungen und Sicherheitsunterweisungen pro Person erfassen – mit Ablaufdatum oder Auffrischungsintervall. Ausbilder:innen zeichnen in der App ab; auf Wunsch werden begleitete erste Fahrten auf die Einweisung angerechnet.' },
@@ -419,7 +422,7 @@ export const de: Copy = {
         },
         capabilities: {
           eyebrow: 'Ehrlicher Stand',
-          title: 'Was heute funktioniert – und was wir mit Ihnen bauen.',
+          title: 'Was die Software heute kann – und was wir mit Ihnen bauen.',
           lead: 'Kritische Infrastruktur verdient präzise Antworten. Das kann Attraccess heute, das richten wir im Pilotprojekt gemeinsam ein, das ist geplant, und das gibt es noch nicht.',
           note: 'Attraccess entscheidet, wer eine Ressource nutzen darf. Es ist keine Sicherheitsfunktion und hat keine PL- oder SIL-Einstufung.',
           items: [
@@ -428,7 +431,7 @@ export const de: Copy = {
             { status: 'available', title: 'Vorhandene Ausweise, mit AES gesichert', body: 'MIFARE DESFire EV2/EV3 mit einer Applikation Ihres Ausweisausstellers, oder DESFire- und NTAG-424-DNA-Karten von Attraccess.' },
             { status: 'available', title: 'Wartung, die die Nutzung sperrt', body: 'Prüfungen nach Betriebsstunden, Nutzungszahl oder Intervall. Was in Wartung ist, bleibt für alle außer der Werkstatt gesperrt.' },
             { status: 'available', title: 'Audit-Log und Exporte', body: 'Jede sensible Änderung mit Person, Inhalt und Zeitpunkt – mit einstellbarer Aufbewahrung. Sitzungsexporte pro Ressource als CSV.' },
-            { status: 'available', title: 'On-Premises mit Single Sign-on', body: 'Ein Docker-Container in Ihrem Rechenzentrum, kein Cloud-Konto. OIDC und SAML mit Entra ID, Keycloak & Co., Passkeys und 2FA.' },
+            { status: 'available', title: 'On-Premises mit Single Sign-on', body: 'Docker-Container in Ihrem Rechenzentrum, kein Cloud-Konto. OIDC und SAML mit Entra ID, Keycloak & Co., Passkeys und 2FA.' },
             { status: 'pilot', title: 'Werkstattgeräte, Schlüsselschränke und Tore', body: 'Relais und SPS-Ausgänge werden über Flows geschaltet. Wir verdrahten, nehmen in Betrieb und testen gemeinsam vor Ort.' },
             { status: 'pilot', title: 'Ihre Telematik- und Schulungssysteme', body: 'Eine REST-API und MQTT/HTTP-Flows geben Freigaben an Systeme weiter, die Sie schon betreiben. Die Anbindung entwickeln wir mit Ihnen – Umfang und Kosten werden vorab vereinbart; die Entwicklung kann kostenpflichtig sein.' },
             { status: 'planned', title: 'Startfreigabe am Fahrzeug', body: 'Die Freigabe des Motorstarts über einen Leser in der Kabine ist geplant. Wir erarbeiten sie mit Pilotpartnern.' },
@@ -472,9 +475,9 @@ export const de: Copy = {
         },
       },
       industry: {
-        metaTitle: 'Maschinenfreigabe in der Produktion per SPS | Attraccess',
+        metaTitle: 'Maschinenfreigabe per RFID und SPS | Attraccess',
         metaDescription:
-          'Nur unterwiesene Personen starten CNC, Laser oder Presse: Einweisung am Kartenleser geprüft, Freigabe über die SPS, jede Nutzung dokumentiert.',
+          'Maschinen nur für unterwiesene Mitarbeiter:innen freigeben: RFID-Leser prüft die Unterweisung, die SPS gibt CNC, Laser oder Presse frei, alles dokumentiert.',
         card: {
           title: 'Produktion & Fertigung',
           body: 'Nur unterwiesene Bediener:innen starten CNC, Laser oder Presse. Freigabe über die vorhandene SPS, Steuer-PCs gesperrt, bis eine Sitzung läuft, jede Sitzung dokumentiert für Audits und Kostenstellen.',
@@ -482,8 +485,9 @@ export const de: Copy = {
         },
         hero: {
           eyebrow: 'Produktion & Fertigung',
-          title: 'Keine Einweisung. Keine Spindel.',
-          lead: 'Attraccess prüft Sicherheitsunterweisungen und Maschineneinweisungen am Kartenleser, gibt die Maschine über deine SPS frei und dokumentiert jede Sitzung – als Nachweis für deine Fachkraft für Arbeitssicherheit, ohne Ordner.',
+          title: 'Maschinenfreigabe per RFID – nur für unterwiesene Mitarbeiter:innen.',
+          slogan: 'Keine Einweisung. Keine Spindel.',
+          lead: 'Attraccess prüft Sicherheitsunterweisungen und Maschineneinweisungen am RFID-Leser, gibt die Maschine über deine SPS frei und dokumentiert jede Sitzung – als Nachweis für deine Fachkraft für Arbeitssicherheit, ohne Ordner.',
           primary: 'Kostenloses Erstgespräch',
           secondary: 'Ablauf ansehen',
           note: ['30 Tage testen', 'On-Premises, deine Daten', 'Vorhandene DESFire-Ausweise'],
@@ -534,7 +538,7 @@ export const de: Copy = {
         },
         scenario: {
           eyebrow: 'So funktioniert’s',
-          title: 'Qualifizieren. Tappen. Freigeben. Dokumentieren.',
+          title: 'Von der Unterweisung zur Maschinen\u00adfreigabe über die SPS.',
           lead: 'Von der Sicherheitsunterweisung bis zum Kostenstellenbericht – ein System statt Ordnern, Schlüsselschaltern und Tabellen.',
           steps: [
             { key: 'qualify', label: 'Vorab', title: 'Unterweisungen mit Ablaufdatum', body: 'Jährliche Sicherheitsunterweisung und Maschineneinweisungen mit Ablauf- und Auffrischungsintervall erfassen. Einweiser:innen pro Maschine oder Maschinengruppe benennen.' },
@@ -552,8 +556,8 @@ export const de: Copy = {
             { status: 'available', title: 'Unterweisungen und Einweisungen mit Ablauf', body: 'Ablauf nach Datum oder nach einer Zeit ohne Nutzung, Einweiser:innen pro Maschine oder Gruppe, begleitete Sitzungen, die zur Einweisung werden.' },
             { status: 'available', title: 'Companion-App für Steuer-PCs', body: 'Sperrt den Steuer-PC der CNC oder einen geteilten CAD-Arbeitsplatz, bis eine qualifizierte Person eine Sitzung startet. Windows, macOS und Linux.' },
             { status: 'available', title: 'Wartung nach Betriebsstunden', body: 'Nach Betriebsstunden, Nutzungszahl oder Intervall. Eine Maschine in Wartung bleibt für alle außer der Instandhaltung gesperrt.' },
-            { status: 'available', title: 'Exporte für Audits und Kostenstellen', body: 'Sitzungen pro Maschine, Person oder Projekt als CSV, dazu ein Audit-Log jeder Regeländerung.' },
-            { status: 'pilot', title: 'SPS, Relais und MQTT', body: 'WAGO-SPS-Ausgänge, Modbus, Relais und MQTT/HTTP-Flows. Die ersten Maschinen verdrahten und nehmen wir gemeinsam in Betrieb.' },
+            { status: 'available', title: 'Exporte für Audits und Kostenstellen', body: 'Sitzungen pro Maschine und Person als CSV, Nutzung pro Projekt in der App, dazu ein Audit-Log jeder Regeländerung.' },
+            { status: 'pilot', title: 'SPS, Relais und MQTT', body: 'WAGO-SPS-Ausgänge und Modbus (kostenpflichtiges WAGO-Add-on), Relais und MQTT/HTTP-Flows. Die ersten Maschinen verdrahten und nehmen wir gemeinsam in Betrieb.' },
             { status: 'planned', title: 'OPC UA', body: 'Direkt mit Maschinensteuerungen über OPC UA sprechen.' },
             { status: 'planned', title: 'ERP-/SAP-Export', body: 'Maschinenzeit pro Kostenstelle direkt in dein ERP.' },
           ],
@@ -581,27 +585,28 @@ export const de: Copy = {
         },
         cta: {
           title: 'Teste es an drei Maschinen.',
-          lead: 'Zum Start ein kostenloses, unverbindliches Gespräch. Wir helfen bei der Auswahl der Maschinen, der SPS-Anbindung und dem Identity Provider – und du entscheidest nach 30 Tagen.',
+          lead: 'Zum Start ein kostenloses, unverbindliches Gespräch. Wir helfen bei der Auswahl der Maschinen, der SPS-Anbindung und dem Identity Provider – und du entscheidest nach 30 Tagen. Die kostenlose Testphase gilt für den Kern; das WAGO-Plugin braucht von Anfang an eine bezahlte Lizenz.',
           steps: ['Kostenloses Erstgespräch zu deinen Maschinen', 'Drei Maschinen wählen, Kriterien festlegen', 'Verdrahten, SSO anbinden, Bediener:innen einweisen', 'Nach 30 Tagen entscheiden'],
           primary: 'Kostenloses Erstgespräch',
         },
       },
       research: {
-        metaTitle: 'Maschinenzugang für Labore & Hochschulen | Attraccess',
+        metaTitle: 'Maschinenzugang Hochschulwerkstatt, Labor & F&E | Attraccess',
         metaDescription:
-          'Einweisungen für den ganzen Campus: Campusausweis, Hochschul-SSO, begleitete erste Sitzungen und Abrechnung für Externe. Im Einsatz an der TU Hamburg.',
+          'Maschinenzugang und Geräteeinweisung für Hochschule, Labor, Forschung und Entwicklung: Campusausweis, SSO und Nutzungsnachweise. Im Einsatz an der TU Hamburg.',
         card: {
-          title: 'Labore & Hochschulen',
-          body: 'Studierende und Mitarbeitende nutzen nur, worin sie eingewiesen sind. Campusausweise, Anmeldung mit dem Hochschulkonto, begleitete erste Sitzungen und Abrechnung für Externe.',
+          title: 'Labore, F&E & Hochschulen',
+          body: 'Studierende, Mitarbeitende und F&E-Teams nutzen nur, worin sie eingewiesen sind. Campusausweise, Anmeldung mit dem Hochschulkonto, begleitete erste Sitzungen und Abrechnung für Externe.',
           tags: ['Werkstätten & Labore', 'Campusausweise', 'SAML & OIDC', 'Begleitete Sitzungen'],
         },
         hero: {
           eyebrow: 'Labore, Werkstätten & Hochschulen',
-          title: 'Einmal einweisen. An jeder Maschine prüfen.',
-          lead: 'Jedes Semester Hunderte neue Leute, eine Handvoll Einweiser:innen, teure Maschinen. Attraccess weiß, wer worin eingewiesen ist, lässt Einweiser:innen erste Sitzungen begleiten und gibt die Maschine nur für Qualifizierte frei.',
+          title: 'Zugangskontrolle für Maschinen und Laborgeräte in Hochschulwerkstatt, Labor und F&E.',
+          slogan: 'Einmal einweisen. An jeder Maschine prüfen.',
+          lead: 'Jedes Semester Hunderte neue Leute oder wechselnde Projektteams, eine Handvoll Einweiser:innen, teure Geräte. Attraccess weiß, wer worin eingewiesen ist, lässt Einweiser:innen erste Sitzungen begleiten und gibt die Maschine nur für Qualifizierte frei.',
           primary: 'Kostenloses Erstgespräch',
           secondary: 'Ablauf ansehen',
-          note: ['Im Einsatz an der TUHH', 'Anmeldung mit dem Hochschulkonto', 'Kostenlos für Gemeinnützige'],
+          note: ['Im Einsatz an der TUHH', 'Anmeldung mit dem Hochschulkonto', 'Kern kostenlos für Gemeinnützige'],
           trace: {
             label: 'Zugangsentscheidung · Beispiel',
             pick: 'Person wählen',
@@ -649,8 +654,8 @@ export const de: Copy = {
         },
         scenario: {
           eyebrow: 'So funktioniert’s',
-          title: 'Vom Semesterstart bis zur Abrechnung.',
-          lead: 'Studierende melden sich mit dem Hochschulkonto an und tappen den Campusausweis, den sie ohnehin haben.',
+          title: 'Geräte\u00adeinweisung im Labor: von der Unterweisung bis zur Abrechnung in einer Software.',
+          lead: 'Studierende melden sich mit dem Hochschulkonto an und tappen den Campusausweis, den sie ohnehin haben. In Forschung und Entwicklung läuft der Maschinenzugang genauso, mit Firmenkonto und Firmenausweis.',
           steps: [
             { key: 'qualify', label: 'Zum Semesterstart', title: 'Unterweisungen und Einweisungen', body: 'Laborunterweisungen mit Ablaufdatum, Maschineneinweisungen durch Einweiser:innen pro Maschine oder Gruppe. Einweisungen können nach Monaten ohne Nutzung verfallen.' },
             { key: 'tap', label: 'An der Maschine', title: 'Campusausweis tappen', body: 'Der Attractap liest DESFire-Campusausweise. Noch nicht eingewiesen? Eine Einweiser:in tappt zur Begleitung dazu – nach einer festgelegten Zahl begleiteter Sitzungen gilt die Einweisung automatisch.' },
@@ -662,12 +667,14 @@ export const de: Copy = {
           eyebrow: 'Was ihr bekommt',
           title: 'Entstanden mit einer Hochschul\u00adwerkstatt.',
           lead: 'Attraccess ist in Makerspaces groß geworden und läuft an der Technischen Universität Hamburg. Das sind die Funktionen, die Hochschulen am meisten nutzen.',
-          note: 'Gemeinnützige Organisationen nutzen alle Funktionen kostenlos. Ob eine Hochschule eine kommerzielle Lizenz braucht, hängt davon ab, wie sie Attraccess betreibt – sprecht uns an.',
+          note: 'Gemeinnützige Organisationen nutzen den Kern kostenlos; die Plugins WAGO (SPS) und Reservierungen (Buchung) sind kostenpflichtige Add-ons. Ob eine Hochschule eine kommerzielle Lizenz braucht, hängt davon ab, wie sie Attraccess betreibt – sprecht uns an.',
           items: [
             { status: 'available', title: 'Begleitete Sitzungen und automatische Einweisung', body: 'Einweiser:innen bestätigen begleitete Sitzungen am Leser oder in der App; nach einer festgelegten Zahl gilt die Einweisung automatisch.' },
             { status: 'available', title: 'Single Sign-on mit dem Campuskonto', body: 'SAML und OIDC mit dem Identity Provider eurer Hochschule. Gruppen werden automatisch zu Rollen.' },
             { status: 'available', title: 'Campusausweise', body: 'MIFARE-DESFire-EV2/EV3-Campusausweise mit einer Applikation eures Ausweisausstellers.' },
             { status: 'available', title: 'Projekte und Abrechnung', body: 'Sitzungen auf Projekte buchen, Externe pro Nutzung und Minute abrechnen.' },
+            { status: 'available', title: 'Nutzungsnachweise und CSV-Export', body: 'Wer hat welches Gerät wann und wie lange genutzt? Sitzungen gibt es als CSV mit den Spalten, die ihr wählt, zum Beispiel mit Kostenstelle. Die Nutzung pro Projekt zeigt die App.' },
+            { status: 'available', title: 'Buchung (kostenpflichtiges Add-on)', body: 'Mit dem Plugin Reservierungen lassen sich Geräte für ein Zeitfenster buchen. Es ist ein kostenpflichtiges Add-on und gehört nicht zum kostenlosen Kern.' },
             { status: 'available', title: 'Kiosk und druckbare QR-Codes', body: 'Sitzung am geteilten Tablet starten oder per QR-Code an der Maschine.' },
             { status: 'pilot', title: 'Maschinen, Abluft und Absaugung', body: 'Relais, SPS-Ausgänge und MQTT-Flows – die ersten Maschinen richten wir mit eurem Werkstattteam ein.' },
           ],
@@ -677,7 +684,11 @@ export const de: Copy = {
           items: [
             {
               q: 'Ist Attraccess für Hochschulen kostenlos?',
-              a: 'Gemeinnützige Organisationen nutzen es kostenlos. Bei Hochschulen kommt es darauf an, wie ihr es betreibt – erzählt uns von eurem Setup, dann finden wir gemeinsam eine faire Lösung.',
+              a: 'Gemeinnützige Organisationen nutzen den Kern kostenlos; WAGO (SPS) und Reservierungen (Buchung) sind kostenpflichtige Add-ons. Bei Hochschulen kommt es darauf an, wie ihr es betreibt – erzählt uns von eurem Setup, dann finden wir gemeinsam eine faire Lösung.',
+            },
+            {
+              q: 'Passt das auch für Forschung und Entwicklung im Unternehmen?',
+              a: 'Ja. F&E-Abteilungen nutzen dieselben Funktionen mit Firmenkonto und Firmenausweis: Gerätezugang nach Einweisung, begleitete erste Sitzungen, Nutzungsstatistik pro Projekt und Sitzungsnachweise als CSV-Export. Gewerbliche Nutzung braucht nach 30 Tagen Testphase eine Lizenz.',
             },
             {
               q: 'Können Studierende ihren Campusausweis nutzen?',
@@ -685,7 +696,7 @@ export const de: Copy = {
             },
             {
               q: 'Wer betreibt es – unsere IT oder die Werkstatt?',
-              a: 'Meist hostet die zentrale IT den Docker-Container und bindet SSO an; das Werkstattteam verwaltet Maschinen, Einweiser:innen und Einweisungen selbst.',
+              a: 'Meist hostet die zentrale IT die Docker-Container und bindet SSO an; das Werkstattteam verwaltet Maschinen, Einweiser:innen und Einweisungen selbst.',
             },
           ],
         },
@@ -696,7 +707,264 @@ export const de: Copy = {
           primary: 'Kostenloses Erstgespräch',
         },
       },
+      makerspace: {
+        metaTitle: 'Zugangssystem für Makerspace & FabLab per RFID | Attraccess',
+        metaDescription:
+          'Maschinen im Makerspace per RFID freischalten: Software für FabLab, offene Werkstatt und Verein. Einweisungen, Aufsicht, Relais. Kern kostenlos für Gemeinnützige.',
+        card: {
+          title: 'Makerspaces & Vereine',
+          body: 'Mitglieder starten nur, worin sie eingewiesen sind. RFID-Karten, begleitete erste Sitzungen und smarte Relais, betreut von Ehrenamtlichen. Der Kern ist für Gemeinnützige kostenlos.',
+          tags: ['FabLabs & offene Werkstätten', 'Einweisungen', 'Smarte Relais', 'Kostenloser Kern'],
+        },
+        hero: {
+          eyebrow: 'Makerspaces, FabLabs & offene Werkstätten',
+          title: 'Zugangssystem für Makerspace, FabLab und offene Werkstatt.',
+          slogan: 'Keine Einweisung. Kein Laser.',
+          lead: 'In einer offenen Werkstatt muss jemand wissen, wer an den Lasercutter darf, und das sollte nicht das Gedächtnis einer einzigen Person sein. Attraccess merkt sich jede Einweisung, prüft sie beim Auflegen der Karte und schaltet die Maschine nur für Leute frei, die eingewiesen sind.',
+          primary: 'Schreibt uns',
+          secondary: 'Ablauf ansehen',
+          note: ['Kern kostenlos für Gemeinnützige', 'Unbegrenzt Mitglieder & Maschinen', 'Läuft auf eurem Server'],
+          trace: {
+            label: 'Zugangsentscheidung · Beispiel',
+            pick: 'Mitglied wählen',
+            resource: 'Lasercutter · offene Werkstatt',
+            resourceDetail: 'Geschaltet über ein smartes Relais',
+            people: [
+              {
+                name: 'Nora',
+                role: 'Mitglied · weist ehrenamtlich ein',
+                ok: true,
+                checks: [
+                  { label: 'Mitgliedskarte', detail: 'RFID-Karte aktiv', ok: true },
+                  { label: 'Lasereinweisung', detail: 'Im Mai von Sam gegeben', ok: true },
+                  { label: 'Maschinenstatus', detail: 'Keine offene Wartung', ok: true },
+                  { label: 'Formular am Leser', detail: 'Absaugung geprüft', ok: true },
+                ],
+                result: 'Laser freigeschaltet',
+                resultDetail: 'Sitzung gestartet und protokolliert',
+              },
+              {
+                name: 'Elias',
+                role: 'Neues Mitglied · offener Abend',
+                ok: false,
+                checks: [
+                  { label: 'Mitgliedskarte', detail: 'RFID-Karte aktiv', ok: true },
+                  { label: 'Lasereinweisung', detail: '1 von 3 begleiteten Sitzungen', ok: false },
+                  { label: 'Maschinenstatus', detail: 'Nicht geprüft', ok: true },
+                  { label: 'Formular am Leser', detail: 'Nicht gestartet', ok: true },
+                ],
+                result: 'Aufsicht nötig',
+                resultDetail: 'Eine Einweiser:in tappt dazu und bleibt an der Maschine',
+              },
+            ],
+          },
+        },
+        problems: {
+          eyebrow: 'Heute',
+          title: 'Wer im Makerspace an die Maschinen darf, hängt davon ab, wer gerade da ist.',
+          lead: 'Offene Abende, wechselnde Ehrenamtliche und Maschinen, die verletzen oder kaputtgehen können: Da kommt die Liste an der Wand nicht mit.',
+          items: [
+            { title: 'Niemand weiß, wer eingewiesen ist', body: 'Die Einweisungslisten stehen im Wiki, im Chat und in einem Ordner. Am Samstag kann die Person am Tresen nicht sagen, ob der Unbekannte an der Tischkreissäge dort stehen darf.' },
+            { title: 'Einweisen ist Ehrenamt', body: 'Zwei Leute können in den Laser einweisen, beide haben einen Job. Jede Einweisung, die wiederholt werden muss, weil sie niemand notiert hat, kostet einen Abend.' },
+            { title: 'Schon wieder kaputt', body: 'Die Düse fehlt, das Bett ist zerkratzt, und niemand weiß mehr, wer zuletzt dran war und welches Material im Spiel war.' },
+          ],
+        },
+        scenario: {
+          eyebrow: 'So funktioniert’s',
+          title: 'Maschinen im Makerspace per RFID freischalten.',
+          lead: 'Mitglieder registrieren sich selbst. Wer einweist, entscheidet über den Zugang, ohne dass ein Admin ranmuss.',
+          steps: [
+            { key: 'qualify', label: 'Am Einweisungsabend', title: 'Eine Einweisung für die ganze Gruppe', body: 'Am Attractap Touch startet ihr eine Sammeleinweisung, und alle aus der Gruppe legen ihre Karte auf oder machen per Handy mit. Einweisungen gelten für eine Maschine oder für eine ganze Gruppe ähnlicher Geräte.' },
+            { key: 'tap', label: 'An der Maschine', title: 'RFID-Karte auflegen', body: 'Der Leser prüft, ob das Mitglied eingewiesen ist. Wenn nicht, kann eine Einweiser:in dazutappen und beaufsichtigen. Nach so vielen begleiteten Sitzungen, wie ihr festlegt, gilt die Einweisung automatisch.' },
+            { key: 'enable', label: 'An der Steckdose', title: 'Ein smartes Relais schaltet', body: 'Ein Flow schaltet beim Start ein Shelly-Relais oder sendet eine MQTT- oder HTTP-Nachricht, und am Ende schaltet er wieder ab. Arbeiten am Netzstrom gehören in die Hände einer Elektrofachkraft.' },
+            { key: 'defect', label: 'Wenn etwas kaputtgeht', title: 'Gleich vor Ort melden', body: 'Mitglieder melden Probleme in der App oder am Touch-Leser. Ist das Gerät in Wartung, können es nur noch Einweiser:innen und andere mit Wartungsrecht starten, bis jemand die Wartung abschließt.' },
+          ],
+        },
+        capabilities: {
+          eyebrow: 'Was ihr bekommt',
+          title: 'FabLab-Software zur Maschinen\u00adverwaltung, im Kern kostenlos für Vereine.',
+          lead: 'Gemeinnützige Organisationen nutzen den Kern mit einem kostenlosen Lizenzschlüssel. Das steckt drin, und das kostet extra.',
+          note: 'Attraccess entscheidet, wer eine Maschine nutzen darf. Es ist keine Sicherheitsfunktion und ersetzt weder Not-Halt noch Schutzhauben noch Aufsicht.',
+          items: [
+            { status: 'available', title: 'Einweisungen durch Ehrenamtliche', body: 'Ihr benennt Einweiser:innen pro Maschine oder Gruppe. Sie vergeben und entziehen Einweisungen selbst, und jede Änderung wird mit Person, Zeit und Kommentar protokolliert.' },
+            { status: 'available', title: 'Sitzungen mit Aufsicht', body: 'Eine Begleitung an der Maschine erlauben oder vorschreiben. Nach einer festgelegten Zahl begleiteter Sitzungen gilt die Einweisung automatisch.' },
+            { status: 'available', title: 'RFID-Karten', body: 'Sichere Karten vom Typ NTAG 424 DNA und MIFARE DESFire EV2/EV3. Billige MIFARE-Classic- oder NTAG21x-Karten gehen nur als unsichere UID-Karten, wenn die Administration das einschaltet.' },
+            { status: 'available', title: 'Smarte Relais und Automatisierung', body: 'Ein Shelly-Plugin, MQTT und HTTP im grafischen Flow-Editor, zum Beispiel damit die Absaugung nach dem Laser noch ein paar Minuten läuft.' },
+            { status: 'available', title: 'Kosten pro Sitzung oder Minute', body: 'Mitglieder haben ein Guthaben, von dem die Nutzung abgeht. Aufladen geht über SumUp, wenn ihr ein Konto verbindet.' },
+            { status: 'available', title: 'Türen, Kiosk und QR-Codes', body: 'Leser können auch Türen öffnen. Ohne Leser starten Mitglieder am Handy, am gemeinsamen Tablet oder mit dem QR-Code an der Maschine.' },
+            { status: 'available', title: 'Buchung (kostenpflichtiges Add-on)', body: 'Mit dem Plugin Reservierungen buchen Mitglieder eine Maschine für ein Zeitfenster. Es braucht eine bezahlte Lizenz, auch bei Gemeinnützigen.' },
+            { status: 'pilot', title: 'WAGO-SPS (kostenpflichtiges Add-on)', body: 'Das WAGO-Plugin für die SPS-Steuerung braucht eine bezahlte Lizenz, auch bei Gemeinnützigen. Wir richten es mit euch im Pilotprojekt ein.' },
+          ],
+        },
+        proof: {
+          title: 'Im Einsatz beim Attraktor',
+          body: 'Der gemeinnützige Verein Attraktor e.V. nutzt Attraccess, damit Maschinen und Werkzeuge nur von Personen verwendet werden, die eine Einweisung bekommen haben. Das öffentliche Wiki erklärt den Mitgliedern, wie sie sich registrieren, wer Einweisungen gibt und wie sie eine Sitzung starten.',
+          link: 'Attraccess im Attraktor-Wiki',
+          href: 'https://wiki.attraktor.org/Attraccess',
+        },
+        faq: {
+          title: 'Fragen aus Makerspaces.',
+          items: [
+            {
+              q: 'Gibt es ein kostenloses Zugangssystem für eine offene Werkstatt im Verein?',
+              a: 'Ja: Der Kern von Attraccess ist für gemeinnützige Organisationen und private Nutzung kostenlos, ohne Grenze bei Mitgliedern oder Maschinen. Ihr gebt den Community-Lizenzschlüssel ein und betreibt die Software auf eurem eigenen Server. Die Plugins Reservierungen und WAGO sind kostenpflichtige Add-ons, und Leser, Karten und Relais kosten extra. Ein Makerspace, der als Geschäft betrieben wird, braucht nach 30 Tagen eine gewerbliche Lizenz.',
+            },
+            {
+              q: 'Brauchen wir an jeder Maschine einen Leser?',
+              a: 'Nein. Ihr könnt mit der Web-App und QR-Codes anfangen und Leser dort ergänzen, wo es darauf ankommt, zum Beispiel am Laser und an der Tischkreissäge. Ein Leser kann auch mehrere Maschinen betreuen.',
+            },
+            {
+              q: 'Was passiert, wenn das Netz ausfällt?',
+              a: 'Dann lässt sich nichts starten: Der Leser fragt bei jeder Karte den Server, einen Offline-Modus gibt es nicht. Plant für eure Werkstatt einen Ersatzweg ein, etwa einen Schlüssel, den der Vorstand verwahrt.',
+            },
+            {
+              q: 'Ist Attraccess Open Source?',
+              a: 'Der Quellcode ist offen einsehbar (source-available). Er liegt auf GitHub, und Gemeinnützige dürfen ihn im Rahmen der Lizenz nutzen und ändern. Die gewerbliche Nutzung ist eingeschränkt, deshalb ist es im strengen Sinn kein Open Source.',
+            },
+            {
+              q: 'Was brauchen wir für den Betrieb?',
+              a: 'Einen kleinen Server oder PC mit Docker; für den Anfang reicht 1 GB Arbeitsspeicher. Der Schnellstart führt durch die Installation, und die App gibt es auf Deutsch und Englisch.',
+            },
+          ],
+        },
+        cta: {
+          title: 'Fangt mit dem Lasercutter an.',
+          lead: 'Installiert es selbst mit dem Schnellstart, oder schreibt uns, wenn ihr nicht sicher seid, wie ihr eure Maschinen anbindet.',
+          steps: ['Attraccess auf eurem Server einrichten', 'Eine Maschine und ihre Einweiser:innen anlegen', 'Eintragen, wer schon eingewiesen ist', 'Relais und Leser anschließen'],
+          primary: 'Schreibt uns',
+          docs: { label: 'Zum Schnellstart', href: 'https://docs.attraccess.org/#/de/getting-started/quick-start' },
+        },
+      },
+      workshop: {
+        metaTitle: 'Maschinenfreigabe Werkstatt & Tischlerei | Attraccess',
+        metaDescription:
+          'Maschinenfreigabe nachrüsten: Zugangskontrolle per RFID für Tischlerei, Holzwerkstatt, Metallwerkstatt und Coworking-Werkstatt, mit Abrechnung pro Minute.',
+        card: {
+          title: 'Kleine & geteilte Werkstätten',
+          body: 'Tischlerei, Metallwerkstatt, Coworking-Werkstatt: Eingewiesene schalten die Maschine mit der Karte frei, und Mieter:innen zahlen die Minuten, die sie nutzen.',
+          tags: ['Holz & Metall', 'Coworking-Werkstatt', 'Abrechnung pro Minute', 'Nachrüstbar'],
+        },
+        hero: {
+          eyebrow: 'Tischlerei, Metallbau & Coworking-Werkstatt',
+          title: 'Maschinenfreigabe in Werkstatt und Tischlerei nachrüsten.',
+          slogan: 'Deine Kreissäge weiß, wer eingewiesen ist.',
+          lead: 'Azubis, Aushilfen, Mieter:innen, Kundschaft mit eigenem Projekt: In einer kleinen Werkstatt teilen sich viele Leute wenige Maschinen. Attraccess gibt jede Maschine nur für Leute frei, die daran eingewiesen sind, und hält fest, wer sie wie lange genutzt hat.',
+          primary: 'Kostenloses Erstgespräch',
+          secondary: 'Ablauf ansehen',
+          note: ['30 Tage testen', 'Für vorhandene Maschinen', 'Start mit einer Maschine'],
+          trace: {
+            label: 'Zugangsentscheidung · Beispiel',
+            pick: 'Person wählen',
+            resource: 'Formatkreissäge · Coworking-Werkstatt',
+            resourceDetail: 'Freigabe über ein Relais',
+            people: [
+              {
+                name: 'C. Moreau',
+                role: 'Mieterin · Möbelbau',
+                ok: true,
+                checks: [
+                  { label: 'Einweisung Kreissäge', detail: 'Im Februar abgezeichnet', ok: true },
+                  { label: 'Zuletzt genutzt', detail: 'Vor 9 Tagen', ok: true },
+                  { label: 'Maschinenstatus', detail: 'Keine offene Wartung', ok: true },
+                  { label: 'Formular am Leser', detail: 'Spaltkeil montiert', ok: true },
+                ],
+                result: 'Säge frei · Absaugung an',
+                resultDetail: 'Minuten gehen vom Guthaben der Mieterin ab',
+              },
+              {
+                name: 'B. Hansen',
+                role: 'Azubi · erstes Lehrjahr',
+                ok: false,
+                checks: [
+                  { label: 'Einweisung Kreissäge', detail: 'Fehlt', ok: false },
+                  { label: 'Zuletzt genutzt', detail: 'Nicht geprüft', ok: true },
+                  { label: 'Maschinenstatus', detail: 'Nicht geprüft', ok: true },
+                  { label: 'Formular am Leser', detail: 'Nicht gestartet', ok: true },
+                ],
+                result: 'Säge bleibt gesperrt',
+                resultDetail: 'Andere Maschinen gehen mit derselben Karte weiterhin',
+              },
+            ],
+          },
+        },
+        problems: {
+          eyebrow: 'Heute',
+          title: 'Die geteilte Werkstatt läuft auf Vertrauen und einen Schlüsselbund.',
+          lead: 'Mit drei Leuten klappt das. Mit Azubis, Mieter:innen und Feierabendnutzung nicht mehr.',
+          items: [
+            { title: 'Die Chefin ist die Zugangskontrolle', body: 'Du weißt, wer mit der Tischfräse umgehen kann. Bist du auf Montage, weiß es niemand, und die Maschine läuft trotzdem.' },
+            { title: 'Pauschalen, die nicht fair sind', body: 'Der eine Mieter lässt den ganzen Tag die CNC laufen, die andere hobelt zwei Bretter im Monat. Ohne Maschinenzeiten zahlen beide dasselbe.' },
+            { title: 'Stumpfe Messer, niemand war’s', body: 'Den Schaden merkst du, wenn du die Maschine selbst brauchst. Wer war zuletzt dran, und mit welchem Holz?' },
+          ],
+        },
+        scenario: {
+          eyebrow: 'So funktioniert’s',
+          title: 'Maschinen in der Holzwerkstatt per RFID freischalten.',
+          lead: 'Dafür brauchst du keine IT-Abteilung, und du musst nicht alle Maschinen auf einmal umrüsten.',
+          steps: [
+            { key: 'qualify', label: 'Einmal pro Person', title: 'An der Maschine einweisen und eintragen', body: 'Du oder jemand aus deinem Team weist ein und trägt es in der App ein. Auf Wunsch muss die Einweisung nach einer festen Zahl von Tagen oder nach langer Nutzungspause aufgefrischt werden.' },
+            { key: 'tap', label: 'An der Säge', title: 'RFID-Karte auflegen', body: 'Der Leser neben der Maschine prüft die Einweisung. Ein kurzes Formular kann vor dem Start eine Kontrolle abfragen, etwa Spaltkeil oder Anschlag.' },
+            { key: 'enable', label: 'Am Schütz', title: 'Freigabe mit Absaugung', body: 'Ein Relais gibt die Maschine frei, ein Flow startet die Späneabsaugung und lässt sie nachlaufen. Die Verdrahtung macht eine Elektrofachkraft; Not-Halt und Schutzhauben bleiben, wie sie sind.' },
+            { key: 'record', label: 'Am Monatsende', title: 'Minuten statt Schätzung', body: 'Jede Sitzung hat eine Person, eine Dauer und auf Wunsch ein Projekt. Mieter:innen zahlen pro Nutzung oder Minute, und die Zeiten gibt es als CSV für deine Rechnungen.' },
+          ],
+        },
+        capabilities: {
+          eyebrow: 'Ehrlicher Stand',
+          title: 'Zugangs\u00adkontrolle für Maschinen in Tischlerei und Coworking-Werkstatt: Das geht heute.',
+          lead: 'Die Software ist fertig. Beim elektrischen Teil helfen wir dir, die erste Maschine auszuwählen und einzurichten.',
+          note: 'Attraccess entscheidet, wer eine Maschine nutzen darf. Es ist keine Sicherheitsfunktion: Not-Halt, Bremse und Schutzhauben bleiben, wie sie sind.',
+          items: [
+            { status: 'available', title: 'Einweisung pro Maschine oder Gruppe', body: 'Kreissäge, Hobel und Tischfräse einzeln, alle Akkugeräte zusammen. Auffrischung nach einer festgelegten Zahl von Tagen oder einer Zeit ohne Nutzung.' },
+            { status: 'available', title: 'Abrechnung für Mieter:innen und Gäste', body: 'Ein Betrag pro Nutzung, pro Minute oder beides, abgezogen vom Guthaben. Aufladen geht über SumUp, wenn du ein Konto verbindest.' },
+            { status: 'available', title: 'Wartung nach Stunden', body: 'Neue Messer oder ein Service nach einer festen Zahl von Betriebsstunden. Eine Maschine in Wartung bleibt für alle außer Einweiser:innen und anderen mit Wartungsrecht gesperrt.' },
+            { status: 'available', title: 'Start ohne Leser', body: 'Für den ersten Versuch reicht ein QR-Code an der Maschine oder ein gemeinsames Tablet. Der RFID-Leser kommt dort dazu, wo du den Zugang durchsetzen willst.' },
+            { status: 'pilot', title: 'Relais und Absaugung', body: 'Smarte Relais wie Shelly, oder MQTT und HTTP. Die erste Maschine planen wir mit dir, angeschlossen wird sie von deinem Elektrobetrieb.' },
+            { status: 'available', title: 'Buchung (kostenpflichtiges Add-on)', body: 'Mit dem Plugin Reservierungen buchen Mieter:innen eine Maschine für ein Zeitfenster. Es braucht ein eigenes Lizenzmodul.' },
+          ],
+        },
+        proof: {
+          title: 'Im Einsatz bei Atic Interior',
+          body: 'Atic Interior verbindet Holzwerkstatt-Coworking mit Innenausbau und nutzt Attraccess im produktiven Einsatz.',
+        },
+        faq: {
+          title: 'Fragen aus kleinen Werkstätten.',
+          items: [
+            {
+              q: 'Was kostet das für einen kleinen Betrieb?',
+              a: 'Du kannst Attraccess 30 Tage kostenlos testen. Danach braucht die gewerbliche Nutzung eine Lizenz, auch bei Soloselbstständigen und bei einer Coworking-Werkstatt, die als Geschäft läuft. Das Buchungs-Plugin Reservierungen gehört nicht zur Testphase und braucht von Anfang an eine bezahlte Lizenz. Sag uns, wie viele Maschinen und Leute es sind, dann machen wir dir ein Angebot.',
+            },
+            {
+              q: 'Lässt sich die Maschinenfreigabe an alten Maschinen nachrüsten?',
+              a: 'Oft ja. Attraccess braucht keine moderne Steuerung, nur eine Stelle, an der ein Relais die Maschine freigeben darf, zum Beispiel die Spule des Schützes. Das muss eine Elektrofachkraft für jede Maschine beurteilen und verdrahten. Einfach die Netzzuleitung zu trennen, passt nicht zu jeder Maschine.',
+            },
+            {
+              q: 'Können Mitglieder der Coworking-Werkstatt nur einen Teil der Maschinen nutzen?',
+              a: 'Ja. Jedes Mitglied hat eigene Einweisungen, für einzelne Maschinen oder für Gruppen. Dieselbe Karte gibt den Hobel frei und lässt die Tischfräse gesperrt.',
+            },
+            {
+              q: 'Wer kümmert sich um den Server?',
+              a: 'Attraccess läuft mit Docker auf deiner eigenen Hardware; ein kleiner PC in der Werkstatt reicht. Wenn du niemanden für die IT hast, sprich uns auf Hilfe bei der Einrichtung an.',
+            },
+          ],
+        },
+        cta: {
+          title: 'Fang mit der gefähr\u00adlichsten Maschine an.',
+          lead: 'Im kostenlosen Gespräch schauen wir auf deine Maschinen und sagen ehrlich, welche sich mit vertretbarem Aufwand nachrüsten lassen.',
+          steps: ['Kostenloses Gespräch über Maschinen und Nutzende', 'Eine Maschine wählen und die Verdrahtung prüfen lassen', 'Einweisungen eintragen, Karten ausgeben', 'Nach 30 Tagen entscheiden'],
+          primary: 'Kostenloses Erstgespräch',
+        },
+      },
     },
+  },
+  guide: {
+    metaTitle: 'Unterweisung an Maschinen dokumentieren: Ratgeber | Attraccess',
+    metaDescription: 'Unterweisung und Maschineneinweisung richtig dokumentieren: Was in den Nachweis gehört, Vorlage, Fristen und was BetrSichV und DGUV Vorschrift 1 verlangen.',
+    /** The <h1>, also the headline in the structured data. */
+    title: 'Unterweisung an Maschinen dokumentieren: Nachweis, Vorlage, Fristen',
+    updated: 'Stand',
+    label: 'Unterweisung dokumentieren',
+    cardTitle: 'Unterweisung an Maschinen dokumentieren',
+    cardBody: 'Was in den Nachweis gehört, eine Vorlage zum Übernehmen, Fristen und die amtlichen Quellen.',
   },
   contact: {
     metaTitle: 'Kontakt & kostenloses Erstgespräch | Attraccess',
@@ -757,7 +1025,7 @@ export const de: Copy = {
   },
   footer: {
     privacySettings: 'Datenschutz-Einstellungen',
-    tagline: 'Maschinenzugang für Unternehmen, Labore und Werkstätten.',
+    tagline: 'Maschinenzugang für Unternehmen, Labore, Werkstätten und Makerspaces.',
     product: 'Produkt',
     resources: 'Ressourcen',
     docs: 'Dokumentation',

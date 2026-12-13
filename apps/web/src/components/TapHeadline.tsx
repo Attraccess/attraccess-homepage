@@ -148,7 +148,7 @@ export function TapHeadline({
   delay = 1,
   onTap,
 }: {
-  /** Small kicker above the big lines. It is part of the <h1> so the heading names the topic, not only the slogan. */
+  /** Names the topic of the page, as the first and clearly readable part of the <h1>; the slogan follows. */
   eyebrow: string;
   lines: readonly string[];
   lead: string;
@@ -161,7 +161,7 @@ export function TapHeadline({
 }) {
   return (
     <h1 className={className}>
-      <span style={entrance(0, 10)} className="hero-rise mb-8 block font-mono text-xs font-normal uppercase tracking-[0.25em] text-neon">
+      <span style={entrance(0, 10)} className="hero-rise mb-6 block text-balance text-[clamp(1.5rem,3.4vw,2.75rem)] font-bold leading-tight tracking-tight text-neon">
         {eyebrow}
       </span>{' '}
       {lines.map((line) => (

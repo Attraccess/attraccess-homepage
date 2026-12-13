@@ -4,7 +4,7 @@ import { ChevronDown, Languages, Menu, Moon, Sun, X } from 'lucide-react';
 import { USE_CASE_ICONS } from '../components/useCaseIcons';
 import { AnimatePresence, m, useMotionValueEvent, useScroll } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
-import { rememberLanguage, useSite } from '../lib/site';
+import { useSite } from '../lib/site';
 import { USE_CASE_IDS, languageSwitchHref, pathFor, type UseCaseId } from '../lib/routes';
 
 export function Nav() {
@@ -70,7 +70,8 @@ export function Nav() {
         <div className="ml-auto flex shrink-0 items-center gap-1 xl:ml-0">
           <a
             href={languageSwitchHref(page, otherLocale)}
-            onClick={() => rememberLanguage(otherLocale)}
+            // The script in index.html remembers the choice when a link with this attribute is clicked.
+            data-language-switch={otherLocale}
             className={buttonVariants({ variant: 'ghost', size: 'sm' })}
             hrefLang={otherLocale}
             lang={otherLocale}

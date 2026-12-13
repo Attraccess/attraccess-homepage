@@ -13,3 +13,9 @@ dist-ssr
 
 # Full-resolution captures; the optimised WebP copies in public/screenshots are what ships.
 screenshots-raw/
+
+# Search Console / Bing exports and rank lookups. This repository is public; they must not be committed.
+**/seo/private/
+Queries.csv
+Keywords.csv
+lookups.csv

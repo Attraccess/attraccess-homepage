@@ -171,6 +171,11 @@ body > #root > footer {
   contain-intrinsic-size: auto 900px;
 }
 
+/* A jump to a section needs the real heights above it, or it stops far from its target (set in index.html). */
+[data-all-sections] :is(main > section, #root > footer) {
+  content-visibility: visible;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -184,9 +189,24 @@ body > #root > footer {
   }
 }
 
+/* The guide has a form to print: no fixed header over the text, and dark text also in dark mode. */
+@media print {
+  header.fixed,
+  #root > footer {
+    display: none;
+  }
+  html,
+  body,
+  .legal,
+  .legal * {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}
+
 /* Legal pages: long-form German text ported verbatim, styled here instead of per element. */
 .legal h1 {
-  @apply font-display text-4xl font-extrabold tracking-tight sm:text-5xl;
+  @apply font-display text-3xl font-extrabold tracking-tight sm:text-5xl;
 }
 .legal h2 {
   @apply mt-10 mb-3 font-display text-2xl font-bold tracking-tight;
