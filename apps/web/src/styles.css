@@ -195,8 +195,11 @@ body > #root > footer {
   #root > footer {
     display: none;
   }
+  html,
+  body,
   .legal,
   .legal * {
+    background: #fff !important;
     color: #000 !important;
   }
 }

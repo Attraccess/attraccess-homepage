@@ -288,7 +288,7 @@ export const en = {
   },
   cta: {
     title: 'Pilot it on three machines.',
-    lead: 'Start with a free, no-obligation call about your machines. We help you pick the machines, wire the PLC and connect your identity provider – and you decide after 30 days.',
+    lead: 'Start with a free, no-obligation call about your machines. We help you pick the machines, wire the PLC and connect your identity provider – and you decide after 30 days. The free evaluation covers the core, not the WAGO and Reservations plugins.',
     primary: 'Book a free intro call',
     secondary: 'Read the docs',
   },
@@ -773,7 +773,7 @@ export const en = {
             { key: 'qualify', label: 'Induction evening', title: 'One induction for the whole group', body: 'At an Attractap Touch reader, a trainer starts a group induction (“mass introduction” in the app) and everyone in the group taps their card or joins by phone. Inductions apply to one machine or a whole group of similar tools.' },
             { key: 'tap', label: 'At the machine', title: 'Tap the RFID card', body: 'The reader checks whether this member has had the induction. If not, a trainer can tap in and supervise. After the number of supervised sessions you set, the induction is granted automatically.' },
             { key: 'enable', label: 'At the plug', title: 'A smart relay switches the tool', body: 'A flow switches a Shelly relay or sends an MQTT or HTTP message when the session starts, and switches off when it ends. Have mains wiring done by a qualified electrician.' },
-            { key: 'defect', label: 'When something breaks', title: 'Report it right there', body: 'Members report a problem in the app or on the touch reader. Once the tool is in maintenance, only trainers and maintainers can start it until someone marks it as done.' },
+            { key: 'defect', label: 'When something breaks', title: 'Report it right there', body: 'Members report a problem in the app or on the touch reader. Once the tool is in maintenance, only trainers and others with maintenance rights can start it until someone marks it as done.' },
           ],
         },
         capabilities: {
@@ -912,7 +912,7 @@ export const en = {
           items: [
             { status: 'available', title: 'Inductions per machine or group', body: 'Table saw, planer and spindle moulder separately, all cordless tools together. Refreshers after a set number of days or a time without use.' },
             { status: 'available', title: 'Billing for tenants and guests', body: 'A fee per use, per minute or both, charged to a credit balance. Topping up works through SumUp if you connect an account.' },
-            { status: 'available', title: 'Maintenance by hours', body: 'New blades or a service after a set number of operating hours. A machine in maintenance stays locked for everyone except trainers and maintainers.' },
+            { status: 'available', title: 'Maintenance by hours', body: 'New blades or a service after a set number of operating hours. A machine in maintenance stays locked for everyone except trainers and others with maintenance rights.' },
             { status: 'available', title: 'Starting without a reader', body: 'A QR code at the machine or a shared tablet is enough for a first try. The RFID reader follows where you want to enforce access.' },
             { status: 'pilot', title: 'Relays and dust extraction', body: 'Smart relays such as Shelly, or MQTT and HTTP. We plan the first machine with you; your electrician connects it.' },
             { status: 'available', title: 'Booking (paid add-on)', body: 'The Reservations plugin lets tenants book a machine for a time slot. It needs its own license module.' },

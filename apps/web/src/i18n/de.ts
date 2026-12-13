@@ -290,7 +290,7 @@ export const de: Copy = {
   },
   cta: {
     title: 'Teste es an drei Maschinen.',
-    lead: 'Zum Start ein kostenloses, unverbindliches Gespräch über deine Maschinen. Wir helfen dir bei der Auswahl der Maschinen, der SPS-Anbindung und dem Identity Provider – und du entscheidest nach 30 Tagen.',
+    lead: 'Zum Start ein kostenloses, unverbindliches Gespräch über deine Maschinen. Wir helfen dir bei der Auswahl der Maschinen, der SPS-Anbindung und dem Identity Provider – und du entscheidest nach 30 Tagen. Die kostenlose Testphase gilt für den Kern, nicht für die Plugins WAGO und Reservierungen.',
     primary: 'Kostenloses Erstgespräch',
     secondary: 'Zur Doku',
   },
@@ -777,7 +777,7 @@ export const de: Copy = {
             { key: 'qualify', label: 'Am Einweisungsabend', title: 'Eine Einweisung für die ganze Gruppe', body: 'Am Attractap Touch startet ihr eine Sammeleinweisung, und alle aus der Gruppe legen ihre Karte auf oder machen per Handy mit. Einweisungen gelten für eine Maschine oder für eine ganze Gruppe ähnlicher Geräte.' },
             { key: 'tap', label: 'An der Maschine', title: 'RFID-Karte auflegen', body: 'Der Leser prüft, ob das Mitglied eingewiesen ist. Wenn nicht, kann eine Einweiser:in dazutappen und beaufsichtigen. Nach so vielen begleiteten Sitzungen, wie ihr festlegt, gilt die Einweisung automatisch.' },
             { key: 'enable', label: 'An der Steckdose', title: 'Ein smartes Relais schaltet', body: 'Ein Flow schaltet beim Start ein Shelly-Relais oder sendet eine MQTT- oder HTTP-Nachricht, und am Ende schaltet er wieder ab. Arbeiten am Netzstrom gehören in die Hände einer Elektrofachkraft.' },
-            { key: 'defect', label: 'Wenn etwas kaputtgeht', title: 'Gleich vor Ort melden', body: 'Mitglieder melden Probleme in der App oder am Touch-Leser. Ist das Gerät in Wartung, können es nur noch Einweiser:innen und Wartungsverantwortliche starten, bis jemand die Wartung abschließt.' },
+            { key: 'defect', label: 'Wenn etwas kaputtgeht', title: 'Gleich vor Ort melden', body: 'Mitglieder melden Probleme in der App oder am Touch-Leser. Ist das Gerät in Wartung, können es nur noch Einweiser:innen und andere mit Wartungsrecht starten, bis jemand die Wartung abschließt.' },
           ],
         },
         capabilities: {
@@ -916,7 +916,7 @@ export const de: Copy = {
           items: [
             { status: 'available', title: 'Einweisung pro Maschine oder Gruppe', body: 'Kreissäge, Hobel und Tischfräse einzeln, alle Akkugeräte zusammen. Auffrischung nach einer festgelegten Zahl von Tagen oder einer Zeit ohne Nutzung.' },
             { status: 'available', title: 'Abrechnung für Mieter:innen und Gäste', body: 'Ein Betrag pro Nutzung, pro Minute oder beides, abgezogen vom Guthaben. Aufladen geht über SumUp, wenn du ein Konto verbindest.' },
-            { status: 'available', title: 'Wartung nach Stunden', body: 'Neue Messer oder ein Service nach einer festen Zahl von Betriebsstunden. Eine Maschine in Wartung bleibt für alle außer Einweisenden und Wartungsverantwortlichen gesperrt.' },
+            { status: 'available', title: 'Wartung nach Stunden', body: 'Neue Messer oder ein Service nach einer festen Zahl von Betriebsstunden. Eine Maschine in Wartung bleibt für alle außer Einweiser:innen und anderen mit Wartungsrecht gesperrt.' },
             { status: 'available', title: 'Start ohne Leser', body: 'Für den ersten Versuch reicht ein QR-Code an der Maschine oder ein gemeinsames Tablet. Der RFID-Leser kommt dort dazu, wo du den Zugang durchsetzen willst.' },
             { status: 'pilot', title: 'Relais und Absaugung', body: 'Smarte Relais wie Shelly, oder MQTT und HTTP. Die erste Maschine planen wir mit dir, angeschlossen wird sie von deinem Elektrobetrieb.' },
             { status: 'available', title: 'Buchung (kostenpflichtiges Add-on)', body: 'Mit dem Plugin Reservierungen buchen Mieter:innen eine Maschine für ein Zeitfenster. Es braucht ein eigenes Lizenzmodul.' },

@@ -14,10 +14,10 @@ export function GuidePage() {
   const date = new Intl.DateTimeFormat(locale === 'de' ? 'de-DE' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(updated));
   return (
     <div className="mx-auto max-w-3xl px-6 pb-24 pt-36">
-      <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-accent">{copy.useCases.guide}</p>
+      <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-accent print:text-black">{copy.useCases.guide}</p>
       {/* `legal` is the site's style for long text. */}
       <article className="legal mt-4">{locale === 'de' ? <GuideContentDe title={copy.guide.title} /> : <GuideContentEn title={copy.guide.title} />}</article>
-      <p className="mt-10 text-sm text-muted">
+      <p className="mt-10 text-sm text-muted print:text-black">
         Attraccess · {copy.guide.updated}: <time dateTime={updated}>{date}</time>
       </p>
       <ul className="mt-6 space-y-3 print:hidden">

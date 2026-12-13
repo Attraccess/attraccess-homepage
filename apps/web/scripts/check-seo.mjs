@@ -58,7 +58,7 @@ for (const page of pages.values()) {
 const expectedUrls = ROUTES.filter((route) => route.indexable).flatMap((route) => [SITE + route.paths.en, SITE + route.paths.de]);
 for (const url of sitemap.keys()) if (!expectedUrls.includes(url)) problems.push(`sitemap: ${url} is not an indexable page`);
 const robots = readFileSync(path.join(dist, 'robots.txt'), 'utf8');
-if (/^Disallow:\s*\S/m.test(robots)) problems.push('robots.txt blocks crawlers');
+if (/^Disallow:[ \t]*\S/m.test(robots)) problems.push('robots.txt blocks crawlers');
 if (!robots.includes(`Sitemap: ${SITE}/sitemap.xml`)) problems.push('robots.txt does not name the sitemap');
 
 const nginx = readFileSync(path.join(root, 'deployment', 'nginx.conf'), 'utf8');
