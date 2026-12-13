@@ -236,7 +236,7 @@ export const de: Copy = {
         body: 'Für Vereine, gemeinnützige Makerspaces, Schulen und private Nutzung. Der Kern ist kostenlos; die Plugins WAGO (SPS) und Reservierungen (Buchung) sind kostenpflichtige Add-ons.',
         features: ['Der ganze Kern: Einweisungen, RFID-Leser, Flows, Abrechnung', 'Unbegrenzt Nutzer:innen & Maschinen', 'Selbst gehostet auf deinem Server', 'Community-Support auf GitHub'],
         cta: 'Zum Schnellstart',
-        href: 'https://docs.attraccess.org/#/de/getting-started/quick-start',
+        href: 'https://docs.attraccess.org/de/getting-started/quick-start',
       },
     ],
     badge: 'Für Unternehmen',
@@ -832,7 +832,7 @@ export const de: Copy = {
           lead: 'Installiert es selbst mit dem Schnellstart, oder schreibt uns, wenn ihr nicht sicher seid, wie ihr eure Maschinen anbindet.',
           steps: ['Attraccess auf eurem Server einrichten', 'Eine Maschine und ihre Einweiser:innen anlegen', 'Eintragen, wer schon eingewiesen ist', 'Relais und Leser anschließen'],
           primary: 'Schreibt uns',
-          docs: { label: 'Zum Schnellstart', href: 'https://docs.attraccess.org/#/de/getting-started/quick-start' },
+          docs: { label: 'Zum Schnellstart', href: 'https://docs.attraccess.org/de/getting-started/quick-start' },
         },
       },
       workshop: {
