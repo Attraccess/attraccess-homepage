@@ -55,9 +55,17 @@ const RECORDER = import.meta.env.VITE_UMAMI_RECORDER ?? 'recorder.js';
 // Accepts "umami.example.org", "https://umami.example.org" or a sub-path like "example.org/umami".
 const BASE = `https://${(HOST ?? '').replace(/^https?:\/\//, '').replace(/\/+$/, '')}/`;
 
-/** True where tracking may run at all: a production build in a browser, with Umami configured. */
+// Public domains of the site. PR previews (pr-<N>.homepage…) and local builds are never tracked.
+const PRODUCTION_HOSTS = ['attraccess.org', 'attraccess.de', 'attraccess.eu', 'attraccess.com'];
+
+/** True where tracking may run at all: a production build on a public domain, with Umami configured. */
 export function analyticsEnabled(): boolean {
-  return Boolean(HOST && WEBSITE_ID) && import.meta.env.PROD && typeof window !== 'undefined';
+  return (
+    Boolean(HOST && WEBSITE_ID) &&
+    import.meta.env.PROD &&
+    typeof window !== 'undefined' &&
+    PRODUCTION_HOSTS.includes(location.hostname.replace(/^www\./, ''))
+  );
 }
 
 /** Do Not Track or Global Privacy Control: no tracking, no replay, no consent banner. */
@@ -133,7 +141,9 @@ export function initAnalytics(context: { page: PageId; locale: string }): void {
       // Web Vitals (LCP, INP, CLS, FCP, TTFB) and uncaught JavaScript errors.
       performance: 'true',
       errors: 'true',
-      environment: location.hostname === 'attraccess.org' ? 'production' : 'preview',
+      environment: 'production',
+      // The tracker's own guard, in case the script is ever loaded elsewhere.
+      domains: PRODUCTION_HOSTS.join(','),
     },
     () => {
       identify(context.locale);
