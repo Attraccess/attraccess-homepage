@@ -1,8 +1,8 @@
 # Attraccess homepage
 
 The marketing site for [Attraccess](https://github.com/Attraccess/Attraccess) at
-[attraccess.org](https://attraccess.org): machine access control for companies, research labs and
-universities.
+[attraccess.org](https://attraccess.org): machine access control for companies, research labs,
+universities, makerspaces and small workshops.
 
 Vite + React + [HeroUI](https://heroui.com) + Tailwind, with [Motion](https://motion.dev) and
 [Lenis](https://lenis.darkroom.engineering) for animation. `pnpm build` prerenders every page to static
@@ -17,6 +17,7 @@ pnpm build          # static site → apps/web/dist/
 pnpm preview        # serve dist/ on http://localhost:4500
 pnpm lint && pnpm typecheck && pnpm test
 pnpm check:links    # after a build; add --external to also request every outside URL
+pnpm check:seo      # after a build: canonicals, hreflang, titles, sitemap, tracked search queries
 ```
 
 ## Deployment
@@ -40,6 +41,9 @@ Keep the existing `VITE_UMAMI_*` variables enabled at build time. Deploying only
 requires the production build; the screenshot pipeline runs locally when product
 captures need refreshing.
 
+Coolify keeps its own copy of the nginx configuration. After changing `deployment/nginx.conf`, update
+`custom_nginx_configuration` of the application and deploy with `--force`.
+
 ## Pages
 
 | Path | Page |
@@ -48,24 +52,70 @@ captures need refreshing.
 | `/use-cases/critical-infrastructure`, `/de/einsatzbereiche/kritis` | Use case: airports, utilities & KRITIS (German page uses “Sie”) |
 | `/use-cases/manufacturing`, `/de/einsatzbereiche/produktion` | Use case: manufacturing & production |
 | `/use-cases/labs-and-universities`, `/de/einsatzbereiche/labore-und-hochschulen` | Use case: labs, workshops & universities |
+| `/use-cases/makerspaces`, `/de/einsatzbereiche/makerspaces` | Use case: makerspaces, FabLabs & non-profits |
+| `/use-cases/small-workshops`, `/de/einsatzbereiche/werkstaetten` | Use case: small businesses, woodworking & coworking workshops |
+| `/guides/machine-training-records`, `/de/ratgeber/maschinenunterweisung-dokumentieren` | Guide: documenting machine training (separate texts per language, not translations) |
 | `/contact`, `/de/contact` | Contact – prepares an email, nothing is sent to the site |
 | `/credits`, `/de/credits` | Image credits & licenses |
 | `/datenschutz`, `/agb`, `/impressum` | Legal pages (German only) |
 | `/404` | Not found (`apps/web/dist/404.html`) |
 
 Routes live in `src/lib/routes.ts`; prerendering, the sitemap, the language switch and the language
-redirect all read from there.
+redirect all read from there. Adding a page also takes an entry in `src/pages/registry.tsx`, the language
+pair in `index.html` (a test compares it with `routes.ts`) and, for a use case, an icon in
+`src/components/useCaseIcons.ts`.
+
+Set `updated` in `routes.ts` to the current date when a page's content changes noticeably. It becomes the
+sitemap's `lastmod`. The build never fills in a date itself, because search engines ignore `lastmod` once it
+turns out to be wrong.
+
+The legal statements in the guide (`src/pages/GuideDe.tsx`, `GuideEn.tsx`) link to the official text they were
+checked against. Check them again before changing one.
 
 ## Language and theme
 
 - **Language** – on first visit, the pre-paint script in `index.html` sends visitors to the English or
-  German version based on their browser's preferred languages. The language switch remembers an
-  explicit choice (`?lang=` + `localStorage.language`). Crawlers are never redirected, and every page
+  German version based on their browser's preferred languages. The language switch links
+  to the clean URL of the other version; that script stores the choice (`localStorage.language`) on click,
+  so it also works before React has loaded. Links within the site are never redirected, which keeps the
+  choice even when storage is blocked. Old `?lang=` links still work and end on the clean URL. Crawlers are never redirected, and every page
   carries `hreflang` alternates.
 - **Theme** – follows the operating system (live) until someone uses the toggle
   (`localStorage.theme`).
 
 Both storage keys are documented in the privacy policy (`/datenschutz`, section 3). Keep them in sync.
+
+## Search positions
+
+`seo/queries.json` lists the searches we want to be found for. Each one belongs to exactly one page, and
+`pnpm check:seo` (also in CI) fails when that page is gone, not indexable or no longer uses the words in `terms`.
+Tier A is the first priority, tier B has much stronger competition. Reword a query only with evidence of what
+people search for, such as the Search Console, because the old measurements no longer apply to the new wording.
+
+Positions are measured by hand. Don't scrape result pages, and stop when Google shows a CAPTCHA.
+
+1. Open a signed-out browser window and search on the first two result pages:
+   German queries with `https://www.google.com/search?hl=de&gl=de&pws=0&q=…`, English ones with
+   `hl=en&gl=us`; on Bing use `cc=de&setlang=de` and `cc=us&setlang=en`. Count organic results only.
+2. Add one line per search to `seo/private/lookups.csv`. Write `>20` if the site is not in the first 20 results.
+
+   ```csv
+   date,engine,query,country,language,tool,position,url
+   2027-01-15,google,example query,DE,de,manual,12,https://attraccess.org/de/
+   2027-01-15,google,another example,DE,de,manual,>20,
+   ```
+3. Optionally export the queries from the Search Console (Performance → Export → CSV, `Queries.csv`) and Bing
+   Webmaster Tools (Search Performance → Keywords). Set the date range first.
+4. Print the comparison with the oldest lookup of each query, and everything that is not in the top 10:
+
+   ```sh
+   pnpm rank --gsc ~/Downloads/Queries.csv --bing ~/Downloads/Keywords.csv
+   ```
+
+Only a lookup counts as a position. The console average mixes countries and devices, so it is shown for context.
+
+**This repository is public: never commit lookups, exports or results.** `seo/private/` is gitignored; the
+shared record is a document in the team's Outline.
 
 ## Analytics
 

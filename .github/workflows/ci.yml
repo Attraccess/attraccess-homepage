@@ -25,3 +25,5 @@ jobs:
       - run: pnpm build
       # Internal links, assets and anchors only; external sites are checked locally with --external.
       - run: pnpm check:links
+      # Indexing basics, and that every tracked search query still has a page that covers it.
+      - run: pnpm check:seo
