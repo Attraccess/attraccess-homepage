@@ -30,6 +30,15 @@ export const normaliseQuery = (query) => query.toLowerCase().replace(/\s+/g, ' '
 
 const number = (value) => Number(String(value).replace(/[%\s]/g, '').replace(',', '.'));
 
+/** Counts may have a thousands separator: "1,234" in English, "1.234" in German exports. */
+const count = (value) => Number(String(value).replace(/\D/g, ''));
+
+/** YYYY-MM-DD, and a day that exists. */
+const isDay = (value) => {
+  const time = /^\d{4}-\d{2}-\d{2}$/.test(value) ? Date.parse(value) : NaN;
+  return !Number.isNaN(time) && new Date(time).toISOString().startsWith(value);
+};
+
 const COLUMNS = {
   query: ['top queries', 'query', 'queries', 'häufigste suchanfragen', 'suchanfrage', 'keyword', 'keywords'],
   impressions: ['impressions', 'impressionen'],
@@ -49,7 +58,7 @@ export function readConsoleExport(text) {
     }),
   );
   for (const row of rows) {
-    result.set(normaliseQuery(row[column.query]), { position: number(row[column.position]), impressions: number(row[column.impressions]) });
+    result.set(normaliseQuery(row[column.query]), { position: number(row[column.position]), impressions: count(row[column.impressions]) });
   }
   return result;
 }
@@ -68,7 +77,7 @@ export function readLookups(text) {
   return parseCsv(text).map((row, i) => {
     const where = `lookup in line ${i + 2}`;
     for (const name of REQUIRED) if (!row[name]) throw new Error(`${where}: "${name}" is missing`);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(row.date)) throw new Error(`${where}: date must be YYYY-MM-DD, got "${row.date}"`);
+    if (!isDay(row.date)) throw new Error(`${where}: date must be a real day as YYYY-MM-DD, got "${row.date}"`);
     const engine = row.engine.toLowerCase();
     if (engine !== 'google' && engine !== 'bing') throw new Error(`${where}: engine must be google or bing, got "${row.engine}"`);
     const position = readPosition(row.position, where);

@@ -13,6 +13,12 @@ import { parseArgs } from 'node:util';
 import { compare, readConsoleExport, readLookups, untracked } from './lib/rank.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// Typos in the files are the normal case: say what is wrong, without a stack trace.
+process.on('uncaughtException', (error) => {
+  console.error(error.message);
+  process.exit(1);
+});
+
 const { values } = parseArgs({
   // pnpm passes a "--" through to the script.
   args: process.argv.slice(2).filter((arg) => arg !== '--'),
@@ -29,6 +35,7 @@ const read = (file) => {
 
 const queries = JSON.parse(readFileSync(path.join(root, 'seo/queries.json'), 'utf8'));
 const lookups = readLookups(read(values.lookups));
+if (lookups.length === 0) console.warn(`No lookups in ${values.lookups}: every query counts as not measured`);
 const rows = compare(queries, lookups, {
   google: values.gsc && readConsoleExport(read(values.gsc)),
   bing: values.bing && readConsoleExport(read(values.bing)),

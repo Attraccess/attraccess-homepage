@@ -14,6 +14,8 @@ describe('rank check', () => {
     const de = readConsoleExport('Häufigste Suchanfragen,Klicks,Impressionen,CTR,Position\nfoo bar,1,20,"5 %","12,5"\n');
     expect(en.get('foo bar')).toEqual({ position: 12.5, impressions: 20 });
     expect(de).toEqual(en);
+    expect(readConsoleExport('Query,Impressions,Position\nfoo,"1,234",2.5\n').get('foo')).toEqual({ position: 2.5, impressions: 1234 });
+    expect(readConsoleExport('Suchanfrage;Impressionen;Position\nfoo;1.234;2,5\n').get('foo')).toEqual({ position: 2.5, impressions: 1234 });
     expect(() => readConsoleExport('Top pages,Clicks\n/,1\n')).toThrow('no query column');
   });
 
@@ -36,6 +38,7 @@ describe('rank check', () => {
   it('rejects incomplete lookups and names untracked ones', () => {
     expect(() => readLookups(`${HEADER}2027-01-01,google,x,DE,de,manual,3,\n`)).toThrow('needs the url');
     expect(() => readLookups(`${HEADER}1.1.2027,google,x,DE,de,manual,>10,\n`)).toThrow('YYYY-MM-DD');
+    expect(() => readLookups(`${HEADER}2027-02-30,google,x,DE,de,manual,>10,\n`)).toThrow('real day');
     expect(() => readLookups(`${HEADER}2027-01-01,google,x,DE,de,manual,top,\n`)).toThrow('position');
     expect(untracked(QUERIES, readLookups(`${HEADER}2027-01-01,google,typo,DE,de,manual,>10,\n`))).toEqual(['typo|de']);
   });
