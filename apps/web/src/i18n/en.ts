@@ -222,7 +222,7 @@ export const en = {
         price: 'Let’s talk',
         period: '',
         body: 'For companies, research institutes and anyone running Attraccess as part of a business.',
-        features: ['30-day free evaluation', 'Commercial license', 'Priority support', 'Help with setup, hardware and PLC integration'],
+        features: ['30-day free evaluation of the core', 'Commercial license', 'Priority support', 'Help with setup, hardware and PLC integration'],
         cta: 'Book a free intro call',
         href: '/contact',
       },
@@ -274,7 +274,7 @@ export const en = {
       },
       {
         q: 'Is it really free for non-profits?',
-        a: 'The core is. Introductions, RFID readers, flows, maintenance, billing and single sign-on cost non-profit organisations nothing, with no limit on users or machines. The WAGO (PLC) and Reservations (booking) plugins are paid add-ons for everyone. Commercial use needs a license after a 30-day evaluation.',
+        a: 'The core is. Introductions, RFID readers, flows, maintenance, billing and single sign-on cost non-profit organisations nothing, with no limit on users or machines. The WAGO (PLC) and Reservations (booking) plugins are paid add-ons for everyone. Commercial use needs a license after a 30-day evaluation. The free evaluation covers the core, not the two plugins.',
       },
       {
         q: 'Is Attraccess open source?',
@@ -581,7 +581,7 @@ export const en = {
         },
         cta: {
           title: 'Pilot it on three machines.',
-          lead: 'Start with a free, no-obligation call. We help you pick the machines, wire the PLC and connect your identity provider – and you decide after 30 days.',
+          lead: 'Start with a free, no-obligation call. We help you pick the machines, wire the PLC and connect your identity provider – and you decide after 30 days. The free evaluation covers the core; the WAGO plugin needs a paid license from the start.',
           steps: ['Free intro call about your machines', 'Pick three machines and agree on criteria', 'Wire, connect SSO, brief the operators', 'Decide after 30 days'],
           primary: 'Book a free intro call',
         },
@@ -770,10 +770,10 @@ export const en = {
           title: 'Makerspace tool training tracking, from induction evening to last session.',
           lead: 'Members sign up themselves. Trainers decide who may use what, without needing an admin.',
           steps: [
-            { key: 'qualify', label: 'Induction evening', title: 'One induction for the whole group', body: 'At an Attractap Touch reader, a trainer starts a mass introduction and everyone in the group taps their card or joins by phone. Inductions apply to one machine or a whole group of similar tools.' },
+            { key: 'qualify', label: 'Induction evening', title: 'One induction for the whole group', body: 'At an Attractap Touch reader, a trainer starts a group induction (“mass introduction” in the app) and everyone in the group taps their card or joins by phone. Inductions apply to one machine or a whole group of similar tools.' },
             { key: 'tap', label: 'At the machine', title: 'Tap the RFID card', body: 'The reader checks whether this member has had the induction. If not, a trainer can tap in and supervise. After the number of supervised sessions you set, the induction is granted automatically.' },
             { key: 'enable', label: 'At the plug', title: 'A smart relay switches the tool', body: 'A flow switches a Shelly relay or sends an MQTT or HTTP message when the session starts, and switches off when it ends. Have mains wiring done by a qualified electrician.' },
-            { key: 'defect', label: 'When something breaks', title: 'Report it right there', body: 'Members report a problem in the app or on the touch reader. Once the tool is in maintenance, nobody can start it until someone marks it as done.' },
+            { key: 'defect', label: 'When something breaks', title: 'Report it right there', body: 'Members report a problem in the app or on the touch reader. Once the tool is in maintenance, only trainers and maintainers can start it until someone marks it as done.' },
           ],
         },
         capabilities: {
@@ -783,7 +783,7 @@ export const en = {
           note: 'Attraccess decides who may use a machine. It is not a safety function and doesn’t replace emergency stops, guards or supervision.',
           items: [
             { status: 'available', title: 'Inductions and volunteer trainers', body: 'Appoint trainers per machine or machine group. They grant and revoke inductions themselves, and every change is logged with person, time and comment.' },
-            { status: 'available', title: 'Supervised sessions', body: 'Allow or require a trainer at the machine. After a number of supervised sessions, the member gets the induction automatically.' },
+            { status: 'available', title: 'Supervised sessions', body: 'Allow or require a trainer at the machine. After a set number of supervised sessions, the member gets the induction automatically.' },
             { status: 'available', title: 'RFID cards', body: 'Secure NTAG 424 DNA and MIFARE DESFire EV2/EV3 cards. Cheap MIFARE Classic or NTAG21x cards only work as insecure UID-only cards, if an administrator switches that on.' },
             { status: 'available', title: 'Smart relays and automation', body: 'A Shelly plugin, MQTT and HTTP in a visual flow editor, for example to run the extraction for a few minutes after the laser stops.' },
             { status: 'available', title: 'Costs per session or minute', body: 'Members have a credit balance that usage is charged to. They can top it up through SumUp if you connect an account.' },
@@ -834,7 +834,7 @@ export const en = {
       workshop: {
         metaTitle: 'Woodworking & Shared Workshop Machine Access | Attraccess',
         metaDescription:
-          'Machine access control for woodworking shops, metal shops and coworking workshops: RFID cards, inductions per machine, billing by the minute. Retrofit.',
+          'Machine access control for woodworking shops, metal shops and coworking workshops: RFID cards, inductions per machine, billing by the minute. Fits existing machines.',
         card: {
           title: 'Small & shared workshops',
           body: 'Joineries, metal shops and coworking workshops: trained people switch on the machine with a card, and tenants pay for the minutes they use.',
@@ -898,9 +898,9 @@ export const en = {
           title: 'Shared workshop machine access control in four steps.',
           lead: 'You don’t need an IT department, and you don’t have to convert every machine at once.',
           steps: [
-            { key: 'qualify', label: 'Once per person', title: 'Train on the machine, record it', body: 'You or someone on your team gives the induction and enters it in the app. If you like, it has to be refreshed after a set number of days, or after a long time without use.' },
+            { key: 'qualify', label: 'Once per person', title: 'Train on the machine, record it', body: 'You or someone on your team gives the induction and enters it in the app, where it’s called an introduction. If you like, it has to be refreshed after a set number of days, or after a long time without use.' },
             { key: 'tap', label: 'At the saw', title: 'Hold up the RFID card', body: 'The reader next to the machine checks the induction. A short form can ask for a check before the start, such as the riving knife or the fence.' },
-            { key: 'enable', label: 'In the supply line', title: 'Released, with extraction', body: 'A relay releases the machine, a flow starts the dust extraction and lets it run on for a while. A qualified electrician does the wiring; emergency stop and guards stay as they are.' },
+            { key: 'enable', label: 'At the contactor', title: 'Released, with extraction', body: 'A relay releases the machine, a flow starts the dust extraction and lets it run on for a while. A qualified electrician does the wiring; emergency stop and guards stay as they are.' },
             { key: 'record', label: 'At the end of the month', title: 'Minutes instead of guesswork', body: 'Every session has a person, a duration and, if you want, a project. Charge tenants per use or per minute, and export the times as CSV for your invoices.' },
           ],
         },
@@ -910,9 +910,9 @@ export const en = {
           lead: 'The software is ready. For the electrical part, we help you choose and set up the first machine.',
           note: 'Attraccess decides who may use a machine. It is not a safety function: emergency stops, brakes and guards stay as they are.',
           items: [
-            { status: 'available', title: 'Inductions per machine or group', body: 'Table saw, planer and spindle moulder separately, all cordless tools together. Refreshers after a number of days or a time without use.' },
+            { status: 'available', title: 'Inductions per machine or group', body: 'Table saw, planer and spindle moulder separately, all cordless tools together. Refreshers after a set number of days or a time without use.' },
             { status: 'available', title: 'Billing for tenants and guests', body: 'A fee per use, per minute or both, charged to a credit balance. Topping up works through SumUp if you connect an account.' },
-            { status: 'available', title: 'Maintenance by hours', body: 'New blades or a service after a set number of operating hours. A machine in maintenance stays locked.' },
+            { status: 'available', title: 'Maintenance by hours', body: 'New blades or a service after a set number of operating hours. A machine in maintenance stays locked for everyone except trainers and maintainers.' },
             { status: 'available', title: 'Starting without a reader', body: 'A QR code at the machine or a shared tablet is enough for a first try. The RFID reader follows where you want to enforce access.' },
             { status: 'pilot', title: 'Relays and dust extraction', body: 'Smart relays such as Shelly, or MQTT and HTTP. We plan the first machine with you; your electrician connects it.' },
             { status: 'available', title: 'Booking (paid add-on)', body: 'The Reservations plugin lets tenants book a machine for a time slot. It needs its own license module.' },
@@ -927,7 +927,7 @@ export const en = {
           items: [
             {
               q: 'What does it cost for a small business?',
-              a: 'You can evaluate Attraccess for 30 days free of charge. After that, commercial use needs a license, and that includes sole traders and coworking workshops run as a business. Tell us how many machines and people you have, and we’ll make you an offer.',
+              a: 'You can evaluate Attraccess for 30 days free of charge. After that, commercial use needs a license, and that includes sole traders and coworking workshops run as a business. The Reservations plugin for booking isn’t part of the evaluation and needs a paid license from the start. Tell us how many machines and people you have, and we’ll make you an offer.',
             },
             {
               q: 'Can we retrofit old machines?',
@@ -955,6 +955,9 @@ export const en = {
   guide: {
     metaTitle: 'Machine Training Records for Operators: Guide | Attraccess',
     metaDescription: 'How to document machine operator training and inductions: what belongs in the record, a template, refresher intervals and what PUWER and OSHA say.',
+    /** The <h1>, also the headline in the structured data. */
+    title: 'Machine training records: how to document operator training',
+    updated: 'Last updated',
     label: 'Machine training records',
     cardTitle: 'Machine training records: how to document inductions',
     cardBody: 'What belongs in the record, a template to copy, when to refresh, and the official sources.',

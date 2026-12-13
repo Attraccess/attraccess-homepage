@@ -31,7 +31,7 @@ export function GuideTable({ head, rows }: { head: readonly [string, string]; ro
 /** A blank record to copy. */
 export function GuideTemplate({ label, children }: { label: string; children: string }) {
   return (
-    <pre aria-label={label} tabIndex={0} className="my-5 whitespace-pre-wrap rounded-2xl border border-border bg-surface-secondary p-5 font-mono text-sm leading-relaxed">
+    <pre role="region" aria-label={label} className="my-5 break-inside-avoid whitespace-pre-wrap rounded-2xl border border-border bg-surface-secondary p-5 font-mono text-sm leading-relaxed">
       {children}
     </pre>
   );

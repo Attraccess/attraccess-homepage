@@ -224,7 +224,7 @@ export const de: Copy = {
         price: 'Auf Anfrage',
         period: '',
         body: 'Für Unternehmen, Forschungseinrichtungen und alle, die Attraccess im Rahmen eines Geschäfts betreiben.',
-        features: ['30 Tage kostenlos testen', 'Gewerbliche Lizenz', 'Bevorzugter Support', 'Hilfe bei Einrichtung, Hardware und SPS-Anbindung'],
+        features: ['Den Kern 30 Tage kostenlos testen', 'Gewerbliche Lizenz', 'Bevorzugter Support', 'Hilfe bei Einrichtung, Hardware und SPS-Anbindung'],
         cta: 'Kostenloses Erstgespräch',
         href: '/de/contact',
       },
@@ -252,7 +252,7 @@ export const de: Copy = {
       },
       {
         q: 'Wie schaltet Attraccess unsere Maschinen?',
-        a: 'Über die Steuerungen, die du schon hast. Das WAGO-Plugin, ein kostenpflichtiges Add-on, das wir im Pilotprojekt mit dir einrichten, steuert SPS-Ausgänge direkt, Flows senden MQTT-, AMQP- oder HTTP-Nachrichten an alles andere. Für kleinere Setups gehen auch Shelly-Relais. OPC UA ist geplant.',
+        a: 'Über die Steuerungen, die du schon hast. Das WAGO-Plugin steuert SPS-Ausgänge direkt. Es ist ein kostenpflichtiges Add-on, das wir im Pilotprojekt mit dir einrichten. Flows senden MQTT-, AMQP- oder HTTP-Nachrichten an alles andere. Für kleinere Setups gehen auch Shelly-Relais. OPC UA ist geplant.',
       },
       {
         q: 'Welche RFID-Karten gehen? Können Mitarbeitende ihre vorhandenen Ausweise nutzen?',
@@ -276,7 +276,7 @@ export const de: Copy = {
       },
       {
         q: 'Ist es für Gemeinnützige wirklich kostenlos?',
-        a: 'Der Kern ja: Einweisungen, RFID-Leser, Flows, Wartung, Abrechnung und Single Sign-on kosten gemeinnützige Organisationen nichts, ohne Grenze bei Nutzer:innen oder Maschinen. Die Plugins WAGO (SPS) und Reservierungen (Buchung) sind für alle kostenpflichtige Add-ons. Gewerbliche Nutzung braucht nach 30 Tagen Testphase eine Lizenz.',
+        a: 'Der Kern ja: Einweisungen, RFID-Leser, Flows, Wartung, Abrechnung und Single Sign-on kosten gemeinnützige Organisationen nichts, ohne Grenze bei Nutzer:innen oder Maschinen. Die Plugins WAGO (SPS) und Reservierungen (Buchung) sind für alle kostenpflichtige Add-ons. Gewerbliche Nutzung braucht nach 30 Tagen Testphase eine Lizenz. Die kostenlose Testphase gilt für den Kern, nicht für die beiden Plugins.',
       },
       {
         q: 'Ist Attraccess Open Source?',
@@ -585,7 +585,7 @@ export const de: Copy = {
         },
         cta: {
           title: 'Teste es an drei Maschinen.',
-          lead: 'Zum Start ein kostenloses, unverbindliches Gespräch. Wir helfen bei der Auswahl der Maschinen, der SPS-Anbindung und dem Identity Provider – und du entscheidest nach 30 Tagen.',
+          lead: 'Zum Start ein kostenloses, unverbindliches Gespräch. Wir helfen bei der Auswahl der Maschinen, der SPS-Anbindung und dem Identity Provider – und du entscheidest nach 30 Tagen. Die kostenlose Testphase gilt für den Kern; das WAGO-Plugin braucht von Anfang an eine bezahlte Lizenz.',
           steps: ['Kostenloses Erstgespräch zu deinen Maschinen', 'Drei Maschinen wählen, Kriterien festlegen', 'Verdrahten, SSO anbinden, Bediener:innen einweisen', 'Nach 30 Tagen entscheiden'],
           primary: 'Kostenloses Erstgespräch',
         },
@@ -654,7 +654,7 @@ export const de: Copy = {
         },
         scenario: {
           eyebrow: 'So funktioniert’s',
-          title: 'Geräte\u00adeinweisung im Labor: eine Software von der Unterweisung bis zur Abrechnung.',
+          title: 'Geräte\u00adeinweisung im Labor: von der Unterweisung bis zur Abrechnung in einer Software.',
           lead: 'Studierende melden sich mit dem Hochschulkonto an und tappen den Campusausweis, den sie ohnehin haben. In Forschung und Entwicklung läuft der Maschinenzugang genauso, mit Firmenkonto und Firmenausweis.',
           steps: [
             { key: 'qualify', label: 'Zum Semesterstart', title: 'Unterweisungen und Einweisungen', body: 'Laborunterweisungen mit Ablaufdatum, Maschineneinweisungen durch Einweiser:innen pro Maschine oder Gruppe. Einweisungen können nach Monaten ohne Nutzung verfallen.' },
@@ -777,7 +777,7 @@ export const de: Copy = {
             { key: 'qualify', label: 'Am Einweisungsabend', title: 'Eine Einweisung für die ganze Gruppe', body: 'Am Attractap Touch startet ihr eine Sammeleinweisung, und alle aus der Gruppe legen ihre Karte auf oder machen per Handy mit. Einweisungen gelten für eine Maschine oder für eine ganze Gruppe ähnlicher Geräte.' },
             { key: 'tap', label: 'An der Maschine', title: 'RFID-Karte auflegen', body: 'Der Leser prüft, ob das Mitglied eingewiesen ist. Wenn nicht, kann eine Einweiser:in dazutappen und beaufsichtigen. Nach so vielen begleiteten Sitzungen, wie ihr festlegt, gilt die Einweisung automatisch.' },
             { key: 'enable', label: 'An der Steckdose', title: 'Ein smartes Relais schaltet', body: 'Ein Flow schaltet beim Start ein Shelly-Relais oder sendet eine MQTT- oder HTTP-Nachricht, und am Ende schaltet er wieder ab. Arbeiten am Netzstrom gehören in die Hände einer Elektrofachkraft.' },
-            { key: 'defect', label: 'Wenn etwas kaputtgeht', title: 'Gleich vor Ort melden', body: 'Mitglieder melden Probleme in der App oder am Touch-Leser. Ist das Gerät in Wartung, kann es niemand starten, bis jemand die Wartung abschließt.' },
+            { key: 'defect', label: 'Wenn etwas kaputtgeht', title: 'Gleich vor Ort melden', body: 'Mitglieder melden Probleme in der App oder am Touch-Leser. Ist das Gerät in Wartung, können es nur noch Einweiser:innen und Wartungsverantwortliche starten, bis jemand die Wartung abschließt.' },
           ],
         },
         capabilities: {
@@ -787,7 +787,7 @@ export const de: Copy = {
           note: 'Attraccess entscheidet, wer eine Maschine nutzen darf. Es ist keine Sicherheitsfunktion und ersetzt weder Not-Halt noch Schutzhauben noch Aufsicht.',
           items: [
             { status: 'available', title: 'Einweisungen durch Ehrenamtliche', body: 'Ihr benennt Einweiser:innen pro Maschine oder Gruppe. Sie vergeben und entziehen Einweisungen selbst, und jede Änderung wird mit Person, Zeit und Kommentar protokolliert.' },
-            { status: 'available', title: 'Sitzungen mit Aufsicht', body: 'Eine Begleitung an der Maschine erlauben oder vorschreiben. Nach einer Zahl begleiteter Sitzungen gilt die Einweisung automatisch.' },
+            { status: 'available', title: 'Sitzungen mit Aufsicht', body: 'Eine Begleitung an der Maschine erlauben oder vorschreiben. Nach einer festgelegten Zahl begleiteter Sitzungen gilt die Einweisung automatisch.' },
             { status: 'available', title: 'RFID-Karten', body: 'Sichere Karten vom Typ NTAG 424 DNA und MIFARE DESFire EV2/EV3. Billige MIFARE-Classic- oder NTAG21x-Karten gehen nur als unsichere UID-Karten, wenn die Administration das einschaltet.' },
             { status: 'available', title: 'Smarte Relais und Automatisierung', body: 'Ein Shelly-Plugin, MQTT und HTTP im grafischen Flow-Editor, zum Beispiel damit die Absaugung nach dem Laser noch ein paar Minuten läuft.' },
             { status: 'available', title: 'Kosten pro Sitzung oder Minute', body: 'Mitglieder haben ein Guthaben, von dem die Nutzung abgeht. Aufladen geht über SumUp, wenn ihr ein Konto verbindet.' },
@@ -798,7 +798,7 @@ export const de: Copy = {
         },
         proof: {
           title: 'Im Einsatz beim Attraktor',
-          body: 'Der gemeinnützige Verein Attraktor e.V. nutzt Attraccess, damit Maschinen und Werkzeuge nur von Personen verwendet werden, die eine Einführung bekommen haben. Das öffentliche Wiki erklärt den Mitgliedern, wie sie sich registrieren, wer Einführungen gibt und wie sie eine Sitzung starten.',
+          body: 'Der gemeinnützige Verein Attraktor e.V. nutzt Attraccess, damit Maschinen und Werkzeuge nur von Personen verwendet werden, die eine Einweisung bekommen haben. Das öffentliche Wiki erklärt den Mitgliedern, wie sie sich registrieren, wer Einweisungen gibt und wie sie eine Sitzung starten.',
           link: 'Attraccess im Attraktor-Wiki',
           href: 'https://wiki.attraktor.org/Attraccess',
         },
@@ -904,7 +904,7 @@ export const de: Copy = {
           steps: [
             { key: 'qualify', label: 'Einmal pro Person', title: 'An der Maschine einweisen und eintragen', body: 'Du oder jemand aus deinem Team weist ein und trägt es in der App ein. Auf Wunsch muss die Einweisung nach einer festen Zahl von Tagen oder nach langer Nutzungspause aufgefrischt werden.' },
             { key: 'tap', label: 'An der Säge', title: 'RFID-Karte auflegen', body: 'Der Leser neben der Maschine prüft die Einweisung. Ein kurzes Formular kann vor dem Start eine Kontrolle abfragen, etwa Spaltkeil oder Anschlag.' },
-            { key: 'enable', label: 'In der Zuleitung', title: 'Freigabe mit Absaugung', body: 'Ein Relais gibt die Maschine frei, ein Flow startet die Späneabsaugung und lässt sie nachlaufen. Die Verdrahtung macht eine Elektrofachkraft; Not-Halt und Schutzhauben bleiben, wie sie sind.' },
+            { key: 'enable', label: 'Am Schütz', title: 'Freigabe mit Absaugung', body: 'Ein Relais gibt die Maschine frei, ein Flow startet die Späneabsaugung und lässt sie nachlaufen. Die Verdrahtung macht eine Elektrofachkraft; Not-Halt und Schutzhauben bleiben, wie sie sind.' },
             { key: 'record', label: 'Am Monatsende', title: 'Minuten statt Schätzung', body: 'Jede Sitzung hat eine Person, eine Dauer und auf Wunsch ein Projekt. Mieter:innen zahlen pro Nutzung oder Minute, und die Zeiten gibt es als CSV für deine Rechnungen.' },
           ],
         },
@@ -914,9 +914,9 @@ export const de: Copy = {
           lead: 'Die Software ist fertig. Beim elektrischen Teil helfen wir dir, die erste Maschine auszuwählen und einzurichten.',
           note: 'Attraccess entscheidet, wer eine Maschine nutzen darf. Es ist keine Sicherheitsfunktion: Not-Halt, Bremse und Schutzhauben bleiben, wie sie sind.',
           items: [
-            { status: 'available', title: 'Einweisung pro Maschine oder Gruppe', body: 'Kreissäge, Hobel und Tischfräse einzeln, alle Akkugeräte zusammen. Auffrischung nach einer Zahl von Tagen oder einer Zeit ohne Nutzung.' },
+            { status: 'available', title: 'Einweisung pro Maschine oder Gruppe', body: 'Kreissäge, Hobel und Tischfräse einzeln, alle Akkugeräte zusammen. Auffrischung nach einer festgelegten Zahl von Tagen oder einer Zeit ohne Nutzung.' },
             { status: 'available', title: 'Abrechnung für Mieter:innen und Gäste', body: 'Ein Betrag pro Nutzung, pro Minute oder beides, abgezogen vom Guthaben. Aufladen geht über SumUp, wenn du ein Konto verbindest.' },
-            { status: 'available', title: 'Wartung nach Stunden', body: 'Neue Messer oder ein Service nach einer festen Zahl von Betriebsstunden. Eine Maschine in Wartung bleibt gesperrt.' },
+            { status: 'available', title: 'Wartung nach Stunden', body: 'Neue Messer oder ein Service nach einer festen Zahl von Betriebsstunden. Eine Maschine in Wartung bleibt für alle außer Einweisenden und Wartungsverantwortlichen gesperrt.' },
             { status: 'available', title: 'Start ohne Leser', body: 'Für den ersten Versuch reicht ein QR-Code an der Maschine oder ein gemeinsames Tablet. Der RFID-Leser kommt dort dazu, wo du den Zugang durchsetzen willst.' },
             { status: 'pilot', title: 'Relais und Absaugung', body: 'Smarte Relais wie Shelly, oder MQTT und HTTP. Die erste Maschine planen wir mit dir, angeschlossen wird sie von deinem Elektrobetrieb.' },
             { status: 'available', title: 'Buchung (kostenpflichtiges Add-on)', body: 'Mit dem Plugin Reservierungen buchen Mieter:innen eine Maschine für ein Zeitfenster. Es braucht ein eigenes Lizenzmodul.' },
@@ -931,7 +931,7 @@ export const de: Copy = {
           items: [
             {
               q: 'Was kostet das für einen kleinen Betrieb?',
-              a: 'Du kannst Attraccess 30 Tage kostenlos testen. Danach braucht die gewerbliche Nutzung eine Lizenz, auch bei Soloselbstständigen und bei einer Coworking-Werkstatt, die als Geschäft läuft. Sag uns, wie viele Maschinen und Leute es sind, dann machen wir dir ein Angebot.',
+              a: 'Du kannst Attraccess 30 Tage kostenlos testen. Danach braucht die gewerbliche Nutzung eine Lizenz, auch bei Soloselbstständigen und bei einer Coworking-Werkstatt, die als Geschäft läuft. Das Buchungs-Plugin Reservierungen gehört nicht zur Testphase und braucht von Anfang an eine bezahlte Lizenz. Sag uns, wie viele Maschinen und Leute es sind, dann machen wir dir ein Angebot.',
             },
             {
               q: 'Lässt sich die Maschinenfreigabe an alten Maschinen nachrüsten?',
@@ -959,6 +959,9 @@ export const de: Copy = {
   guide: {
     metaTitle: 'Unterweisung an Maschinen dokumentieren: Ratgeber | Attraccess',
     metaDescription: 'Unterweisung und Maschineneinweisung richtig dokumentieren: Was in den Nachweis gehört, Vorlage, Fristen und was BetrSichV und DGUV Vorschrift 1 verlangen.',
+    /** The <h1>, also the headline in the structured data. */
+    title: 'Unterweisung an Maschinen dokumentieren: Nachweis, Vorlage, Fristen',
+    updated: 'Stand',
     label: 'Unterweisung dokumentieren',
     cardTitle: 'Unterweisung an Maschinen dokumentieren',
     cardBody: 'Was in den Nachweis gehört, eine Vorlage zum Übernehmen, Fristen und die amtlichen Quellen.',

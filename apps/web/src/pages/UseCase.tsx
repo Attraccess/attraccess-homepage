@@ -60,8 +60,8 @@ export function UseCasePage({ id }: { id: UseCaseId }) {
         </div>
       </section>
       <Proof id={id} />
-      {/* Written for procurement and IT security; volunteers running a makerspace don't have either. */}
-      {id !== 'makerspace' && <SmallTeam withAnswers />}
+      {/* The answers are for procurement and IT security. Small workshops don't have either, makerspaces no vendor questions at all. */}
+      {id !== 'makerspace' && <SmallTeam withAnswers={id !== 'workshop'} />}
       <UseCaseCta id={id} />
       <OtherUseCases current={id} />
     </>

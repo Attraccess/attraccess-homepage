@@ -85,7 +85,8 @@ function structuredData(route, locale, url, title, description) {
       description,
       inLanguage: locale,
       isPartOf: { '@id': WEBSITE_ID },
-      about: { '@id': SOFTWARE_ID },
+      // The guide is about documenting training, not about the product.
+      ...(route.id !== 'guide' && { about: { '@id': SOFTWARE_ID } }),
       primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/og-${locale}.png`, width: 1200, height: 630 },
       ...(breadcrumbName && { breadcrumb: { '@id': `${url}#breadcrumb` } }),
     },
@@ -116,7 +117,7 @@ function structuredData(route, locale, url, title, description) {
     graph.push({
       '@type': 'Article',
       '@id': `${url}#article`,
-      headline: copy.guide.cardTitle,
+      headline: copy.guide.title,
       description,
       inLanguage: locale,
       dateModified: route.updated,

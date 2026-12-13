@@ -28,7 +28,7 @@ Inhalte
 [ ] Was nicht erlaubt ist (Materialien, Arbeitsgänge)
 [ ] Verhalten bei Störung, Unfall und Erster Hilfe
 [ ] Betriebsanweisung gezeigt, Fundort bekannt
-[ ] Selbst unter Aufsicht gearbeitet
+[ ] Unter Aufsicht selbst an der Maschine gearbeitet
 
 Datum:
 Unterwiesene Person:
@@ -37,10 +37,10 @@ Nächste Unterweisung spätestens am:
 Bemerkungen / Einschränkungen:
 Unterschriften:`;
 
-export function GuideContentDe() {
+export function GuideContentDe({ title }: { title: string }) {
   return (
     <>
-      <h1>Unterweisung an Maschinen dokumentieren: Nachweis, Vorlage, Fristen</h1>
+      <h1>{title}</h1>
       <p className="mt-5 text-lg">
         Wer durfte wann an welche Maschine, und wer hat das erklärt? Nach einem Unfall oder im Audit muss die Antwort auf dem Tisch liegen. Dieser
         Ratgeber zeigt, was in den Nachweis gehört, wann eine Unterweisung fällig ist und woran Dokumentation in der Praxis scheitert.
@@ -134,7 +134,7 @@ export function GuideContentDe() {
         <li>wenn sich Aufgabe, Maschine, Werkzeug oder Arbeitsablauf ändern</li>
       </ul>
       <p>
-        Darüber hinaus hat sich bewährt, nach Unfällen und Beinaheunfällen neu zu unterweisen und nach langer Pause. Wer die Abkantpresse zuletzt vor
+        Darüber hinaus hat sich bewährt, nach Unfällen, Beinaheunfällen und langen Pausen neu zu unterweisen. Wer die Abkantpresse zuletzt vor
         zehn Monaten bedient hat, ist formal vielleicht noch unterwiesen, sicher ist er oder sie damit nicht.
       </p>
 
@@ -145,7 +145,7 @@ export function GuideContentDe() {
       </p>
       <ul>
         <li>
-          <strong>Papier</strong> reicht für eine Handvoll Leute. Es warnt aber nicht vor Fristen und hängt selten dort, wo die Maschine steht.
+          <strong>Papier</strong> reicht für eine Handvoll Leute. Es erinnert aber nicht an Fristen und hängt selten dort, wo die Maschine steht.
         </li>
         <li>
           <strong>Eine Tabelle</strong> zeigt Fristen, solange sie jemand pflegt. Spätestens bei mehreren Unterweisenden gibt es zwei Versionen davon.

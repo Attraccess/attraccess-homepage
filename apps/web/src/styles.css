@@ -189,6 +189,18 @@ body > #root > footer {
   }
 }
 
+/* The guide has a form to print: no fixed header over the text, and dark text also in dark mode. */
+@media print {
+  header.fixed,
+  #root > footer {
+    display: none;
+  }
+  .legal,
+  .legal * {
+    color: #000 !important;
+  }
+}
+
 /* Legal pages: long-form German text ported verbatim, styled here instead of per element. */
 .legal h1 {
   @apply font-display text-3xl font-extrabold tracking-tight sm:text-5xl;

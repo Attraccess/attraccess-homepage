@@ -35,10 +35,10 @@ Limits (e.g. supervised only, no tool changes):
 Refresher due:
 Signatures:`;
 
-export function GuideContentEn() {
+export function GuideContentEn({ title }: { title: string }) {
   return (
     <>
-      <h1>Machine training records: how to document operator training</h1>
+      <h1>{title}</h1>
       <p className="mt-5 text-lg">
         Who was trained on which machine, when, and by whom? You need that answer after an accident, in an audit, and every time someone new walks up to
         the lathe. This guide covers what to write down, when to refresh it, and where training records usually fall apart.
