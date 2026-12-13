@@ -8,8 +8,7 @@ import {
   AccordionTrigger,
   buttonVariants,
 } from '@heroui/react';
-import { ArrowRight, ArrowUpRight, Check, Info, ShieldAlert } from 'lucide-react';
-import { Fragment } from 'react';
+import { ArrowRight, ArrowUpRight, BookOpen, Check, Info, ShieldAlert } from 'lucide-react';
 import { DecisionTrace } from '../components/DecisionTrace';
 import { REFERENCE_KEYS, ReferenceLogo } from '../components/ReferenceLogo';
 import { entrance, Reveal, SectionHeading, WALLPAPER } from '../components/primitives';
@@ -60,7 +59,9 @@ export function UseCasePage({ id }: { id: UseCaseId }) {
           </Reveal>
         </div>
       </section>
-      <SmallTeam withAnswers />
+      <Proof id={id} />
+      {/* Written for procurement and IT security; volunteers running a makerspace don't have either. */}
+      {id !== 'makerspace' && <SmallTeam withAnswers />}
       <UseCaseCta id={id} />
       <OtherUseCases current={id} />
     </>
@@ -78,27 +79,17 @@ function UseCaseHero({ id }: { id: UseCaseId }) {
       <div className="absolute inset-0 bg-gradient-to-b from-ink/40 via-ink/75 to-ink" aria-hidden />
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
         <div>
-          {/* The eyebrow is part of the <h1>, so the heading names the sector and not only the slogan. */}
-          <h1 className="text-white">
-            <span
-              style={entrance(0, 10)}
-              className="hero-rise flex items-start gap-2 font-mono text-xs font-normal uppercase leading-relaxed tracking-[0.15em] text-neon sm:items-center sm:tracking-[0.25em]"
-            >
-              <Icon className="mt-0.5 size-4 shrink-0 sm:mt-0" aria-hidden />
-              {h.eyebrow}
-            </span>{' '}
-            <span className="mt-6 block text-[clamp(2.6rem,6vw,5rem)] font-extrabold leading-[0.95] tracking-[-0.04em]">
-              {/* One line per sentence: “No valid permit. / No engine start.” never breaks mid-claim. */}
-              {h.title.split(/(?<=\.)\s+/).map((sentence, i) => (
-                <Fragment key={sentence}>
-                  {/* Keeps the sentences apart in the accessible name and in copied text. */}
-                  {i > 0 && ' '}
-                  <span className="block">{sentence}</span>
-                </Fragment>
-              ))}
-            </span>
-          </h1>
-          <p className="mt-7 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg"
+          <p
+            style={entrance(0, 10)}
+            className="hero-rise flex items-start gap-2 font-mono text-xs uppercase leading-relaxed tracking-[0.15em] text-neon sm:items-center sm:tracking-[0.25em]"
+          >
+            <Icon className="mt-0.5 size-4 shrink-0 sm:mt-0" aria-hidden />
+            {h.eyebrow}
+          </p>
+          {/* The heading says what this is and for whom, in the words people search for; the slogan follows it. */}
+          <h1 className="mt-6 text-balance break-words hyphens-auto text-[clamp(1.75rem,4.2vw,3.6rem)] [hyphenate-limit-chars:18_6_5] font-extrabold leading-[1.02] tracking-[-0.03em] text-white">{h.title}</h1>
+          <p className="mt-5 text-xl font-bold text-neon sm:text-2xl">{h.slogan}</p>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg"
           >
             {h.lead}
           </p>
@@ -143,6 +134,28 @@ function UseCaseHero({ id }: { id: UseCaseId }) {
           </span>
         ))}
       </div>
+    </section>
+  );
+}
+
+/** A named reference with more to say than its logo in the hero. */
+function Proof({ id }: { id: UseCaseId }) {
+  const { copy } = useSite();
+  const page = copy.useCases.pages[id];
+  if (!('proof' in page)) return null;
+  const { proof } = page;
+  return (
+    <section className="px-6 pb-20 sm:pb-28">
+      <Reveal className="mx-auto max-w-7xl rounded-3xl border border-border bg-surface p-6 sm:p-10">
+        <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{proof.title}</h2>
+        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">{proof.body}</p>
+        {'href' in proof && (
+          <a href={proof.href} className="mt-5 inline-flex items-center gap-1.5 font-medium text-accent hover:underline">
+            {proof.link}
+            <ArrowUpRight className="size-4" aria-hidden />
+          </a>
+        )}
+      </Reveal>
     </section>
   );
 }
@@ -317,6 +330,14 @@ function UseCaseCta({ id }: { id: UseCaseId }) {
                 {c.primary}
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
               </a>
+              {'docs' in c && (
+                <a
+                  href={c.docs.href}
+                  className={`${buttonVariants({ variant: 'outline', size: 'lg' })} w-full justify-center border-white/30 text-white hover:bg-white/10 sm:w-auto`}
+                >
+                  {c.docs.label}
+                </a>
+              )}
             </div>
           </Reveal>
         </div>
@@ -326,7 +347,7 @@ function UseCaseCta({ id }: { id: UseCaseId }) {
 }
 
 function OtherUseCases({ current }: { current: UseCaseId }) {
-  const { copy } = useSite();
+  const { copy, locale } = useSite();
   return (
     <section className="py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-6">
@@ -336,6 +357,17 @@ function OtherUseCases({ current }: { current: UseCaseId }) {
             <UseCaseCard key={id} id={id} compact />
           ))}
         </div>
+        <h2 className="mt-12 font-mono text-xs uppercase tracking-[0.2em] text-muted">{copy.useCases.guide}</h2>
+        <a
+          href={pathFor('guide', locale)}
+          className="group mt-6 flex items-start gap-4 rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-accent sm:p-7"
+        >
+          <BookOpen className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden />
+          <span>
+            <span className="block text-lg font-bold">{copy.guide.cardTitle}</span>
+            <span className="mt-1 block leading-relaxed text-muted">{copy.guide.cardBody}</span>
+          </span>
+        </a>
       </div>
     </section>
   );
@@ -379,9 +411,10 @@ export function UseCases() {
     <section id="use-cases" className="py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeading eyebrow={o.eyebrow} title={o.title} lead={o.lead} />
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:mt-14 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:mt-14 md:grid-cols-2 lg:grid-cols-6">
           {USE_CASE_IDS.map((id, index) => (
-            <Reveal key={id} delay={index * 0.08}>
+            // Five cards: a row of three and a row of two on wide screens, the last one full width on tablets.
+            <Reveal key={id} delay={(index % 3) * 0.08} className={`${index < 3 ? 'lg:col-span-2' : 'lg:col-span-3'} ${index === 4 ? 'md:col-span-2' : ''}`}>
               <UseCaseCard id={id} />
             </Reveal>
           ))}

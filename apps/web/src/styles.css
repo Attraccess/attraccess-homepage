@@ -186,7 +186,7 @@ body > #root > footer {
 
 /* Legal pages: long-form German text ported verbatim, styled here instead of per element. */
 .legal h1 {
-  @apply font-display text-4xl font-extrabold tracking-tight sm:text-5xl;
+  @apply font-display text-3xl font-extrabold tracking-tight sm:text-5xl;
 }
 .legal h2 {
   @apply mt-10 mb-3 font-display text-2xl font-bold tracking-tight;

@@ -2,9 +2,9 @@ export const en = {
   meta: {
     lang: 'en',
     ogImageAlt: 'Attraccess: machine access control with the Attractap NFC badge reader',
-    title: 'Machine Access Control for Industry & Labs | Attraccess',
+    title: 'RFID Machine Access Control Software | Attraccess',
     description:
-      'Attraccess checks safety briefings and machine trainings at the NFC badge reader, enables machines via your PLC and logs every session. On-premises, with SSO.',
+      'Machine access control system for workshops, industry and labs: an RFID reader checks training, enables the machine and logs every use. Self-hosted, with SSO.',
   },
   nav: {
     features: 'How it works',
@@ -22,7 +22,8 @@ export const en = {
     skip: 'Skip to content',
   },
   hero: {
-    eyebrow: 'Machine access control for industry, R&D and universities',
+    // The topic part of the <h1>, shown large above the slogan.
+    eyebrow: 'RFID machine access control software',
     title: ['Every machine.', 'Every operator.'],
     tapLead: 'One',
     tapWord: 'tap.',
@@ -30,7 +31,7 @@ export const en = {
     badge: { name: 'J. Weber', role: 'Operator · CNC' },
     granted: 'Access granted · CNC milling machine',
     grantedDetail: 'Safety briefing valid until 03/2027 · PLC output enabled',
-    lead: 'Attraccess checks qualifications and safety briefings at the badge reader, enables the machine through your PLC, and records every session for audits, cost centres and maintenance.',
+    lead: 'Attraccess is a machine access control system for workshops, manufacturing, labs and makerspaces. It checks training and safety briefings at the RFID reader, enables the machine through a PLC or relay, and records every session.',
     primary: 'Book a free intro call',
     secondary: 'Try the reader',
     note: ['30-day evaluation', 'On-premises, your data', 'Single sign-on via OIDC & SAML'],
@@ -52,7 +53,7 @@ export const en = {
   },
   story: {
     eyebrow: 'How it works',
-    title: 'Qualify. Tap. Record.',
+    title: 'How machine access control works: qualify, tap, record.',
     lead: 'Three steps that replace paper sign-off sheets, shared keys and guesswork.',
     steps: [
       {
@@ -204,16 +205,16 @@ export const en = {
       { key: 'security', title: 'Passkeys & 2FA', body: 'Passwordless sign-in, authenticator codes and password policies.' },
       { key: 'roles', title: 'Roles & permissions', body: 'Fine-grained permissions for resource managers, billing and user admins.' },
       { key: 'audit', title: 'Audit log', body: 'Every sensitive change is recorded – who, what, when.' },
-      { key: 'selfhosted', title: 'Self-hosted', body: 'One Docker container, your server, your data. Backups are a single folder.' },
+      { key: 'selfhosted', title: 'Self-hosted', body: 'Runs with Docker Compose on your server, with a PostgreSQL database. Your hardware, your data.' },
       { key: 'monitoring', title: 'Monitoring', body: 'Prometheus metrics and ready-made Grafana dashboards.' },
-      { key: 'plugins', title: 'Plugins', body: 'Extend the backend and frontend – WAGO and Shelly support ship as plugins.' },
+      { key: 'plugins', title: 'Plugins', body: 'Extend the backend and frontend. Shelly support is a plugin; WAGO and Reservations are paid add-ons.' },
       { key: 'languages', title: 'English & German', body: 'Including email templates, so everyone feels at home.' },
     ],
   },
   pricing: {
     eyebrow: 'Pricing',
-    title: 'Licensed for business. Free for non-profits.',
-    lead: 'Commercial licenses come with priority support and help with setup and integration. Non-profit workshops and schools keep using Attraccess for free.',
+    title: 'Licensed for business. Free core for non-profits.',
+    lead: 'Commercial licenses come with priority support and help with setup and integration. Non-profit workshops and schools use the core for free.',
     plans: [
       {
         key: 'commercial',
@@ -230,8 +231,8 @@ export const en = {
         name: 'Non-profit',
         price: 'Free',
         period: 'forever',
-        body: 'For associations, community makerspaces, schools and private use.',
-        features: ['Every feature, no limits', 'Unlimited users & machines', 'Self-hosted on your own server', 'Community support on GitHub'],
+        body: 'For associations, community makerspaces, schools and private use. The core is free; the WAGO (PLC) and Reservations (booking) plugins are paid add-ons.',
+        features: ['The full core: introductions, RFID readers, flows, billing', 'Unlimited users & machines', 'Self-hosted on your own server', 'Community support on GitHub'],
         cta: 'Read the quick start',
         href: 'https://docs.attraccess.org/#/en/getting-started/quick-start',
       },
@@ -249,11 +250,11 @@ export const en = {
       },
       {
         q: 'How does Attraccess switch our machines?',
-        a: 'Through the controllers you already have. The WAGO plugin drives PLC outputs directly; flows send MQTT, AMQP or HTTP messages to anything else. For smaller setups, Shelly relays work too. OPC UA support is planned.',
+        a: 'Through the controllers you already have. The WAGO plugin, a paid add-on, drives PLC outputs directly; flows send MQTT, AMQP or HTTP messages to anything else. For smaller setups, Shelly relays work too. OPC UA support is planned.',
       },
       {
-        q: 'Can employees use the badges they already have?',
-        a: 'Yes. The Attractap reads MIFARE DESFire EV2/EV3 cards securely, including existing company or campus badges with an application from your badge issuer. Attraccess can also issue its own DESFire or NTAG 424 DNA cards.',
+        q: 'Which RFID cards work? Can employees use the badges they already have?',
+        a: 'The Attractap reads MIFARE DESFire EV2/EV3 cards securely, including existing company or campus badges with an application from your badge issuer. Attraccess can also issue its own DESFire or NTAG 424 DNA cards. Simple cards such as MIFARE Classic only work if an administrator allows insecure, copyable UID-only cards.',
       },
       {
         q: 'Our machine is controlled by a PC. Do we need to touch the machine?',
@@ -265,7 +266,7 @@ export const en = {
       },
       {
         q: 'Where is our data stored?',
-        a: 'On your own servers. Attraccess runs as a single Docker container, so there’s no cloud account and no lock-in.',
+        a: 'On your own servers. Attraccess runs with Docker Compose and stores its data in a PostgreSQL database, so there’s no cloud account and no lock-in.',
       },
       {
         q: 'We already manage accounts in Entra ID or Keycloak.',
@@ -273,11 +274,11 @@ export const en = {
       },
       {
         q: 'Is it really free for non-profits?',
-        a: 'Yes. Non-profit organisations get the full feature set at no cost. Commercial use needs a license after a 30-day evaluation.',
+        a: 'The core is: introductions, RFID readers, flows, maintenance, billing and single sign-on cost non-profit organisations nothing, with no limit on users or machines. The WAGO (PLC) and Reservations (booking) plugins are paid add-ons for everyone. Commercial use needs a license after a 30-day evaluation.',
       },
       {
         q: 'Is Attraccess open source?',
-        a: 'It is source-available: the code is public on GitHub under the Prosperity Public License 3.0 (modified), so your security team can read it. Non-profits use it for free; commercial use needs a license.',
+        a: 'It is source-available: the code is public on GitHub under the Prosperity Public License 3.0 (modified), so your security team can read it. Non-profits use the core for free; commercial use needs a license.',
       },
       {
         q: 'What do the screenshots show?',
@@ -306,11 +307,12 @@ export const en = {
   useCases: {
     nav: 'Use cases',
     other: 'Other use cases',
+    guide: 'Guide',
     checkStates: { passed: 'passed', failed: 'failed', skipped: 'Not checked' },
     overview: {
       eyebrow: 'Use cases',
-      title: 'Different rules. Same check.',
-      lead: 'Production halls, campus workshops and critical infrastructure follow different rules. The principle stays the same: only qualified people, and a record of every use.',
+      title: 'Machine access for your workshop, lab or plant.',
+      lead: 'Production halls, makerspaces, joineries, campus workshops and airports follow different rules. The principle stays the same: only qualified people, and a record of every use.',
     },
     status: {
       available: 'Available',
@@ -334,15 +336,15 @@ export const en = {
         items: [
           { q: 'No ISO 27001 certificate.', a: 'We answer your security questionnaire in full – including the answers that are “no” – and show how we scan our dependencies.' },
           { q: 'No 24/7 call centre.', a: 'Support hours, response times and escalation are agreed in the contract – and you reach an engineer directly.' },
-          { q: 'What if we’re gone?', a: 'Attraccess runs on your servers, with your data in one folder. Data export, licence continuation and source-code escrow can be part of the contract.' },
+          { q: 'What if we’re gone?', a: 'Attraccess runs on your servers, with your data in your own PostgreSQL database. Data export, licence continuation and source-code escrow can be part of the contract.' },
         ],
       },
     },
     pages: {
       kritis: {
-        metaTitle: 'Training & Permit Checks for Airports | Attraccess',
+        metaTitle: 'GSE Operator Training Records for Airports | Attraccess',
         metaDescription:
-          'Apron permits, vehicle-type trainings and departure checks, recorded on your own servers for airports and utilities. Engine-start release is planned.',
+          'Software for ground support equipment operator training records, apron permits and checks, on your own servers. Access control at engine start is planned.',
         card: {
           title: 'Airports & critical infrastructure',
           body: 'Apron permits and type trainings for ground support equipment, utility workshops and plant rooms – documented on your own servers. Engine start release is planned.',
@@ -350,7 +352,8 @@ export const en = {
         },
         hero: {
           eyebrow: 'Airports, utilities & critical infrastructure',
-          title: 'No valid permit. No engine start.',
+          title: 'GSE operator training records and equipment access control.',
+          slogan: 'No valid permit. No engine start.',
           lead: 'The goal: a reader in the cab checks apron permit, type training and departure check before a ground vehicle’s engine can start. This engine start release is planned. Qualifications, checklists and usage records are in Attraccess today. For airports, ground handlers and utilities, on your own servers.',
           primary: 'Book a free intro call',
           secondary: 'See how it works',
@@ -393,7 +396,7 @@ export const en = {
         },
         problems: {
           eyebrow: 'Today',
-          title: 'Three lists, one key rack, no check.',
+          title: 'GSE training records in three lists, and no check.',
           lead: 'In most depots and plant workshops the rules are right. They just aren’t enforced at the moment someone turns the key.',
           items: [
             { title: 'Permits and trainings live apart', body: 'The apron permit sits with the airport’s ID office, type trainings and welding certificates in a spreadsheet, keys on a rack. Nobody cross-checks all three at 5 a.m. before the first turnaround.' },
@@ -403,7 +406,7 @@ export const en = {
         },
         scenario: {
           eyebrow: 'How it works',
-          title: 'The goal: from badge to engine start in seconds.',
+          title: 'Ground support equipment access control: the goal.',
           lead: 'The example is a pushback tug. The vehicle part – a reader in the cab that releases the engine start – is planned. The same flow is meant for de-icers, high loaders and baggage tractors. For the lifts, tyre changers and welding gear in the GSE workshop, we set it up with you in the pilot.',
           steps: [
             { key: 'qualify', label: 'Beforehand', title: 'Permits and trainings, with expiry', body: 'Record apron permits, vehicle-type trainings and safety briefings per person, with an expiry date or a refresher interval. Trainers sign off in the app; if you want, supervised first drives count towards the introduction.' },
@@ -416,7 +419,7 @@ export const en = {
         capabilities: {
           eyebrow: 'Honest status',
           title: 'What works today – and what we build with you.',
-          lead: 'Critical infrastructure deserves precise answers. Here is what Attraccess does now, what we set up together in a pilot, what is planned, and what doesn’t exist yet.',
+          lead: 'GSE operators, utilities and other critical infrastructure deserve precise answers. Here is what Attraccess does now, what we set up together in a pilot, what is planned, and what doesn’t exist yet.',
           note: 'Attraccess decides who may use a resource. It is not a safety function and has no PL or SIL rating.',
           items: [
             { status: 'available', title: 'Qualifications with expiry and refreshers', body: 'Expiry by date or after a period without use, trainers per resource or group, supervised sessions that turn into an introduction.' },
@@ -424,7 +427,7 @@ export const en = {
             { status: 'available', title: 'Existing badges, secured with AES', body: 'MIFARE DESFire EV2/EV3 with an application from your badge issuer, or DESFire and NTAG 424 DNA cards issued by Attraccess.' },
             { status: 'available', title: 'Maintenance that blocks use', body: 'Inspections by usage hours, number of uses or interval. Anything in maintenance stays locked for everyone except the workshop.' },
             { status: 'available', title: 'Audit log and exports', body: 'Every sensitive change with who, what and when, with configurable retention. Session exports per resource as CSV.' },
-            { status: 'available', title: 'On-premises with single sign-on', body: 'One Docker container in your data centre, no cloud account. OIDC and SAML with Entra ID, Keycloak & co., passkeys and 2FA.' },
+            { status: 'available', title: 'On-premises with single sign-on', body: 'Docker containers in your data centre, no cloud account. OIDC and SAML with Entra ID, Keycloak & co., passkeys and 2FA.' },
             { status: 'pilot', title: 'Workshop equipment, lockers and gates', body: 'Relays and PLC outputs switched by flows. We wire, commission and test them with you on site.' },
             { status: 'pilot', title: 'Your telematics and training systems', body: 'A REST API and MQTT/HTTP flows pass go/no-go decisions to systems you already run. We build the connector with you – scope and cost are agreed upfront, and it may be paid work.' },
             { status: 'planned', title: 'Engine start release on the vehicle', body: 'Releasing the engine start from a reader in the cab is planned. We’re working it out with pilot partners.' },
@@ -468,9 +471,9 @@ export const en = {
         },
       },
       industry: {
-        metaTitle: 'Machine Access Control for Manufacturing | Attraccess',
+        metaTitle: 'CNC Machine Operator Access Control | Attraccess',
         metaDescription:
-          'Only briefed operators start the CNC, laser or press: training checked at the badge reader, machine enabled via PLC, every session logged for audits.',
+          'Machine operator authorization for manufacturing: an RFID reader checks training, the PLC enables the CNC, laser or press, every session is logged.',
         card: {
           title: 'Manufacturing & production',
           body: 'Only briefed operators start the CNC, laser or press. Enabled through your PLC, control PCs locked until a session runs, every session on record for audits and cost centres.',
@@ -478,8 +481,9 @@ export const en = {
         },
         hero: {
           eyebrow: 'Manufacturing & production',
-          title: 'No briefing. No spindle.',
-          lead: 'Attraccess checks safety briefings and machine introductions at the badge reader, enables the machine through your PLC and records every session – the records your safety officer asks for, without a binder.',
+          title: 'CNC and machine operator access control.',
+          slogan: 'No briefing. No spindle.',
+          lead: 'Attraccess is a machine operator authorization system. It checks safety briefings and machine introductions at the RFID reader, enables the machine through your PLC and records every session – the records your safety officer asks for, without a binder.',
           primary: 'Book a free intro call',
           secondary: 'See how it works',
           note: ['30-day evaluation', 'On-premises, your data', 'Existing DESFire badges'],
@@ -520,7 +524,7 @@ export const en = {
         },
         problems: {
           eyebrow: 'Today',
-          title: 'Paper doesn’t stop a machine.',
+          title: 'Paper doesn’t stop an untrained operator.',
           lead: 'The rules exist. What’s missing is a check at the moment someone presses start.',
           items: [
             { title: 'Briefings in a binder', body: 'The yearly instruction is signed on paper. Whether it’s still valid at the machine, nobody knows until the auditor asks.' },
@@ -530,7 +534,7 @@ export const en = {
         },
         scenario: {
           eyebrow: 'How it works',
-          title: 'Qualify. Tap. Enable. Record.',
+          title: 'From operator training to machine release.',
           lead: 'From the safety briefing to the cost-centre report – one system instead of binders, key switches and spreadsheets.',
           steps: [
             { key: 'qualify', label: 'Beforehand', title: 'Briefings with an expiry date', body: 'Record the yearly safety briefing and machine introductions with expiry and refresher intervals. Appoint trainers per machine or machine group.' },
@@ -549,7 +553,7 @@ export const en = {
             { status: 'available', title: 'Companion app for control PCs', body: 'Locks the CNC’s control PC or a shared CAD workstation until a qualified person starts a session. Windows, macOS and Linux.' },
             { status: 'available', title: 'Maintenance by usage hours', body: 'By operating hours, number of uses or interval. A machine in maintenance stays locked for everyone except maintenance staff.' },
             { status: 'available', title: 'Exports for audits and cost centres', body: 'Sessions per machine, person or project as CSV, plus an audit log of every rule change.' },
-            { status: 'pilot', title: 'PLC, relays and MQTT', body: 'WAGO PLC outputs, Modbus, relays and MQTT/HTTP flows. We wire and commission the first machines with you.' },
+            { status: 'pilot', title: 'PLC, relays and MQTT', body: 'WAGO PLC outputs and Modbus (paid WAGO add-on), relays and MQTT/HTTP flows. We wire and commission the first machines with you.' },
             { status: 'planned', title: 'OPC UA', body: 'Talk to machine controllers directly over OPC UA.' },
             { status: 'planned', title: 'ERP / SAP export', body: 'Machine time per cost centre straight into your ERP.' },
           ],
@@ -583,21 +587,22 @@ export const en = {
         },
       },
       research: {
-        metaTitle: 'Equipment Access for University Labs | Attraccess',
+        metaTitle: 'Access Control for University Workshops & Labs | Attraccess',
         metaDescription:
-          'Machine inductions at campus scale: campus badges, university SSO, supervised first sessions and billing for external users. In use at TU Hamburg.',
+          'Machine and lab equipment access control for universities and R&D: training records, campus cards, SSO, usage logs and billing. In use at TU Hamburg.',
         card: {
-          title: 'Labs & universities',
-          body: 'Students and staff only use what they’ve been introduced to. Campus badges, sign-in with the university account, supervised first sessions and billing for external users.',
+          title: 'Labs, R&D & universities',
+          body: 'Students, staff and R&D teams only use what they’ve been introduced to. Campus badges, sign-in with the university account, supervised first sessions and billing for external users.',
           tags: ['Workshops & labs', 'Campus badges', 'SAML & OIDC', 'Supervised sessions'],
         },
         hero: {
           eyebrow: 'Labs, workshops & universities',
-          title: 'Introduce once. Enforce at every machine.',
-          lead: 'Hundreds of new people every semester, a handful of trainers, expensive machines. Attraccess tracks who has been introduced to what, lets trainers supervise first sessions and enables the machine only for those who are qualified.',
+          title: 'Machine access control for university workshops, labs and R&D.',
+          slogan: 'Introduce once. Enforce at every machine.',
+          lead: 'Hundreds of new people every semester or changing project teams, a handful of trainers, expensive equipment. Attraccess tracks who has been introduced to what, lets trainers supervise first sessions and enables the machine only for those who are qualified.',
           primary: 'Book a free intro call',
           secondary: 'See how it works',
-          note: ['In use at TUHH', 'Sign in with the university account', 'Free for non-profits'],
+          note: ['In use at TUHH', 'Sign in with the university account', 'Free core for non-profits'],
           trace: {
             label: 'Access decision · example',
             pick: 'Choose a person',
@@ -645,8 +650,8 @@ export const en = {
         },
         scenario: {
           eyebrow: 'How it works',
-          title: 'From semester start to billing.',
-          lead: 'Students sign in with the university account and tap the campus badge they already carry.',
+          title: 'Lab equipment training and access, from induction to billing.',
+          lead: 'Students sign in with the university account and tap the campus badge they already carry. R&D teams do the same with their company account and badge.',
           steps: [
             { key: 'qualify', label: 'At the start of term', title: 'Briefings and introductions', body: 'Lab briefings with an expiry date, machine introductions by trainers per machine or group. Introductions can lapse after months without use.' },
             { key: 'tap', label: 'At the machine', title: 'Tap the campus badge', body: 'The Attractap reads DESFire campus badges. Not introduced yet? A trainer taps in to supervise – after a set number of supervised sessions, the introduction is granted automatically.' },
@@ -658,12 +663,14 @@ export const en = {
           eyebrow: 'What you get',
           title: 'Made with a university workshop.',
           lead: 'Attraccess grew up in makerspaces and runs at Hamburg University of Technology. These are the features campuses use most.',
-          note: 'Non-profit organisations use every feature for free. Whether a university needs a commercial license depends on how it runs Attraccess – let’s talk about it.',
+          note: 'Non-profit organisations use the core for free; the WAGO (PLC) and Reservations (booking) plugins are paid add-ons. Whether a university needs a commercial license depends on how it runs Attraccess – let’s talk about it.',
           items: [
             { status: 'available', title: 'Supervised sessions and auto-introduction', body: 'Trainers confirm supervised sessions at the reader or in the app; after a set number the introduction is granted automatically.' },
             { status: 'available', title: 'Single sign-on with the campus account', body: 'SAML and OIDC with your university identity provider. Groups map to roles automatically.' },
             { status: 'available', title: 'Campus badges', body: 'MIFARE DESFire EV2/EV3 campus badges with an application from your badge issuer.' },
             { status: 'available', title: 'Projects and billing', body: 'Book sessions to projects, charge external users by use and by minute.' },
+            { status: 'available', title: 'Usage records and CSV export', body: 'Who used which equipment, when, for how long and for which project. Reports export as CSV with the columns you choose, for example a cost centre.' },
+            { status: 'available', title: 'Booking (paid add-on)', body: 'The Reservations plugin lets people book equipment for a time slot. It is a paid add-on and not part of the free core.' },
             { status: 'available', title: 'Kiosk and printable QR codes', body: 'Start a session on a shared tablet or by scanning the QR code at the machine.' },
             { status: 'pilot', title: 'Machines, fans and extraction', body: 'Relays, PLC outputs and MQTT flows – we set up the first machines with your workshop team.' },
           ],
@@ -673,7 +680,11 @@ export const en = {
           items: [
             {
               q: 'Is Attraccess free for universities?',
-              a: 'Non-profit organisations use it for free. For universities it depends on how you run it – tell us about your setup and we’ll find a fair answer together.',
+              a: 'Non-profit organisations use the core for free; WAGO (PLC) and Reservations (booking) are paid add-ons. For universities it depends on how you run it – tell us about your setup and we’ll find a fair answer together.',
+            },
+            {
+              q: 'Does it work for corporate R&D and prototype labs?',
+              a: 'Yes. R&D departments use the same functions with a company account and badge: equipment access by training, supervised first sessions, and usage records per project that export as CSV. Commercial use needs a license after a 30-day evaluation.',
             },
             {
               q: 'Can students use their campus card?',
@@ -681,7 +692,7 @@ export const en = {
             },
             {
               q: 'Who runs it – our IT or the workshop?',
-              a: 'Usually the central IT hosts the Docker container and connects SSO; the workshop team manages machines, trainers and introductions themselves.',
+              a: 'Usually the central IT hosts the Docker containers and connects SSO; the workshop team manages machines, trainers and introductions themselves.',
             },
           ],
         },
@@ -692,7 +703,260 @@ export const en = {
           primary: 'Book a free intro call',
         },
       },
+      makerspace: {
+        metaTitle: 'Makerspace Access Control System, Free Core | Attraccess',
+        metaDescription:
+          'Machine access control for makerspaces, FabLabs and hackerspaces: RFID cards, tool training tracking, supervised sessions. Free core for non-profits.',
+        card: {
+          title: 'Makerspaces & non-profits',
+          body: 'Members only start the tools they’ve had an induction for. RFID cards, supervised first sessions and smart relays, run by volunteers. The core is free for non-profits.',
+          tags: ['FabLabs & hackerspaces', 'Tool inductions', 'Smart relays', 'Free core'],
+        },
+        hero: {
+          eyebrow: 'Makerspaces, FabLabs & non-profit workshops',
+          title: 'Makerspace access control system for machines and tools.',
+          slogan: 'No induction. No laser.',
+          lead: 'In a community workshop, someone has to know who may use the laser cutter, and it shouldn’t be one volunteer’s memory. Attraccess tracks tool training per member, checks it when a card is tapped and switches the machine on only for people who have had the induction.',
+          primary: 'Ask us a question',
+          secondary: 'See how it works',
+          note: ['Free core for non-profits', 'Unlimited members & machines', 'Runs on your own server'],
+          trace: {
+            label: 'Access decision · example',
+            pick: 'Choose a member',
+            resource: 'Laser cutter · community workshop',
+            resourceDetail: 'Switched by a smart relay',
+            people: [
+              {
+                name: 'Nora',
+                role: 'Member · volunteer trainer',
+                ok: true,
+                checks: [
+                  { label: 'Membership card', detail: 'RFID card active', ok: true },
+                  { label: 'Laser induction', detail: 'Given by Sam in May', ok: true },
+                  { label: 'Machine status', detail: 'No open maintenance', ok: true },
+                  { label: 'Form on the reader', detail: 'Extraction checked', ok: true },
+                ],
+                result: 'Laser switched on',
+                resultDetail: 'Session started and logged',
+              },
+              {
+                name: 'Elias',
+                role: 'New member · open evening',
+                ok: false,
+                checks: [
+                  { label: 'Membership card', detail: 'RFID card active', ok: true },
+                  { label: 'Laser induction', detail: '1 of 3 supervised sessions done', ok: false },
+                  { label: 'Machine status', detail: 'Not checked', ok: true },
+                  { label: 'Form on the reader', detail: 'Not started', ok: true },
+                ],
+                result: 'Supervisor needed',
+                resultDetail: 'A trainer taps in and stays at the machine',
+              },
+            ],
+          },
+        },
+        problems: {
+          eyebrow: 'Today',
+          title: 'Without machine access control, it depends on who is there.',
+          lead: 'Open evenings, changing volunteers and machines that can hurt people or break: a list on the wall doesn’t keep up.',
+          items: [
+            { title: 'Nobody knows who is trained', body: 'Induction lists live in a wiki, a chat and a ring binder. On a Saturday, the person at the desk can’t tell whether the stranger at the table saw is allowed to be there.' },
+            { title: 'Trainers are volunteers', body: 'Two people can give the laser induction, and both have jobs. Every training that has to be repeated because it wasn’t written down costs an evening.' },
+            { title: 'The machine is broken, again', body: 'The nozzle is gone, the bed is scratched, and nobody remembers who was there last or what material they cut.' },
+          ],
+        },
+        scenario: {
+          eyebrow: 'How it works',
+          title: 'Makerspace tool training tracking, from induction evening to last session.',
+          lead: 'Members sign up themselves. Trainers decide who may use what, without needing an admin.',
+          steps: [
+            { key: 'qualify', label: 'Induction evening', title: 'One induction for the whole group', body: 'At an Attractap Touch reader, a trainer starts a mass introduction and everyone in the group taps their card or joins by phone. Inductions apply to one machine or a whole group of similar tools.' },
+            { key: 'tap', label: 'At the machine', title: 'Tap the RFID card', body: 'The reader checks whether this member has had the induction. If not, a trainer can tap in and supervise. After the number of supervised sessions you set, the induction is granted automatically.' },
+            { key: 'enable', label: 'At the plug', title: 'A smart relay switches the tool', body: 'A flow switches a Shelly relay or sends an MQTT or HTTP message when the session starts, and switches off when it ends. Have mains wiring done by a qualified electrician.' },
+            { key: 'defect', label: 'When something breaks', title: 'Report it right there', body: 'Members report a problem in the app or on the touch reader. Once the tool is in maintenance, nobody can start it until someone marks it as done.' },
+          ],
+        },
+        capabilities: {
+          eyebrow: 'What you get',
+          title: 'Access control software for a non-profit makerspace, with a free core.',
+          lead: 'Non-profit organisations use the core with a free license key. Here is what is in it and what costs extra.',
+          note: 'Attraccess decides who may use a machine. It is not a safety function and doesn’t replace emergency stops, guards or supervision.',
+          items: [
+            { status: 'available', title: 'Inductions and volunteer trainers', body: 'Appoint trainers per machine or machine group. They grant and revoke inductions themselves, and every change is logged with person, time and comment.' },
+            { status: 'available', title: 'Supervised sessions', body: 'Allow or require a trainer at the machine. After a number of supervised sessions, the member gets the induction automatically.' },
+            { status: 'available', title: 'RFID cards', body: 'Secure NTAG 424 DNA and MIFARE DESFire EV2/EV3 cards. Cheap MIFARE Classic or NTAG21x cards only work as insecure UID-only cards, if an administrator switches that on.' },
+            { status: 'available', title: 'Smart relays and automation', body: 'A Shelly plugin, MQTT and HTTP in a visual flow editor, for example to run the extraction for a few minutes after the laser stops.' },
+            { status: 'available', title: 'Costs per session or minute', body: 'Members have a credit balance that usage is charged to. They can top it up through SumUp if you connect an account.' },
+            { status: 'available', title: 'Doors, kiosk and QR codes', body: 'Readers can open doors too. Without a reader, members start a session on their phone, at a shared tablet or with the QR code at the machine.' },
+            { status: 'available', title: 'Booking and WAGO PLC (paid add-ons)', body: 'The Reservations plugin for booking and the WAGO plugin for PLC control need a paid license, also for non-profits. WAGO control is set up in a pilot.' },
+          ],
+        },
+        proof: {
+          title: 'In use at Attraktor',
+          body: 'The non-profit association Attraktor e.V. uses Attraccess so that machines and tools are only used by people who have had an introduction. Its public wiki explains to members how they sign up, see who gives introductions and start a session.',
+          link: 'Attraccess in the Attraktor wiki (German)',
+          href: 'https://wiki.attraktor.org/Attraccess',
+        },
+        faq: {
+          title: 'Questions from makerspaces.',
+          items: [
+            {
+              q: 'Is there free access control software for a non-profit makerspace?',
+              a: 'Yes: the Attraccess core is free for non-profit organisations and private use, without a limit on members or machines. You enter the community license key and run it on your own server. The Reservations and WAGO plugins are paid add-ons, and readers, cards and relays cost extra. A makerspace run as a business needs a commercial license after 30 days.',
+            },
+            {
+              q: 'Do we need a reader at every machine?',
+              a: 'No. You can start with the web app and QR codes and add readers where enforcement matters most, for example at the laser and the table saw. A reader can look after more than one machine.',
+            },
+            {
+              q: 'What happens when the network is down?',
+              a: 'Nothing can be started: the reader asks the server for every tap, and there is no offline mode. Plan a manual fallback for your workshop, such as a key that the board holds.',
+            },
+            {
+              q: 'Is Attraccess open source?',
+              a: 'It is source-available. The code is public on GitHub, and non-profits may use and change it under the license terms. Commercial use is restricted, so it is not open source in the strict sense.',
+            },
+            {
+              q: 'What do we need to run it?',
+              a: 'A small server or PC with Docker; 1 GB of memory is enough to start. The quick start takes you through the installation, and the app is available in English and German.',
+            },
+          ],
+        },
+        cta: {
+          title: 'Start with the laser cutter.',
+          lead: 'Install it yourselves with the quick start, or write to us if you’re not sure how to connect your machines.',
+          steps: ['Set up Attraccess on your server', 'Add one machine and its trainers', 'Enter the people who’ve had the induction', 'Connect a relay and a reader'],
+          primary: 'Ask us a question',
+          docs: { label: 'Read the quick start', href: 'https://docs.attraccess.org/#/en/getting-started/quick-start' },
+        },
+      },
+      workshop: {
+        metaTitle: 'Woodworking & Shared Workshop Machine Access | Attraccess',
+        metaDescription:
+          'Machine access control for woodworking shops, metal shops and coworking workshops: RFID cards, inductions per machine, billing by the minute. Retrofit.',
+        card: {
+          title: 'Small & shared workshops',
+          body: 'Joineries, metal shops and coworking workshops: trained people switch on the machine with a card, and tenants pay for the minutes they use.',
+          tags: ['Woodworking & metal', 'Coworking workshops', 'Billing by the minute', 'Retrofit'],
+        },
+        hero: {
+          eyebrow: 'Joineries, metal shops & coworking workshops',
+          title: 'Machine access control for woodworking shops and shared workshops.',
+          slogan: 'Your table saw knows who’s been trained.',
+          lead: 'Apprentices, temporary staff, tenants, customers with a project: in a small workshop, many people share few machines. Attraccess releases each machine only to people who have been trained on it, and records who used it and for how long.',
+          primary: 'Book a free intro call',
+          secondary: 'See how it works',
+          note: ['30-day evaluation', 'Retrofits to existing machines', 'Start with one machine'],
+          trace: {
+            label: 'Access decision · example',
+            pick: 'Choose a person',
+            resource: 'Panel saw · shared workshop',
+            resourceDetail: 'Released through a relay',
+            people: [
+              {
+                name: 'C. Moreau',
+                role: 'Tenant · furniture maker',
+                ok: true,
+                checks: [
+                  { label: 'Saw induction', detail: 'Signed off in February', ok: true },
+                  { label: 'Last used', detail: '9 days ago', ok: true },
+                  { label: 'Machine status', detail: 'No open maintenance', ok: true },
+                  { label: 'Form on the reader', detail: 'Riving knife fitted', ok: true },
+                ],
+                result: 'Saw released · extraction on',
+                resultDetail: 'Minutes are charged to the tenant’s balance',
+              },
+              {
+                name: 'B. Hansen',
+                role: 'Apprentice · first year',
+                ok: false,
+                checks: [
+                  { label: 'Saw induction', detail: 'Missing', ok: false },
+                  { label: 'Last used', detail: 'Not checked', ok: true },
+                  { label: 'Machine status', detail: 'Not checked', ok: true },
+                  { label: 'Form on the reader', detail: 'Not started', ok: true },
+                ],
+                result: 'Saw stays locked',
+                resultDetail: 'The other machines still work with this card',
+              },
+            ],
+          },
+        },
+        problems: {
+          eyebrow: 'Today',
+          title: 'A shared workshop runs on trust and one set of keys.',
+          lead: 'That works with three people. With apprentices, tenants and evening users, it doesn’t.',
+          items: [
+            { title: 'The boss is the access control', body: 'You know who can handle the spindle moulder. When you’re at a customer’s site, nobody does, and the machine runs anyway.' },
+            { title: 'Flat fees that aren’t fair', body: 'One tenant runs the CNC all day, another planes two boards a month. Without machine times, both pay the same.' },
+            { title: 'Blunt blades, no culprit', body: 'You notice the damage when you need the machine yourself. Who worked on it last, and what did they cut?' },
+          ],
+        },
+        scenario: {
+          eyebrow: 'How it works',
+          title: 'Shared workshop machine access control in four steps.',
+          lead: 'You don’t need an IT department, and you don’t have to convert every machine at once.',
+          steps: [
+            { key: 'qualify', label: 'Once per person', title: 'Train on the machine, record it', body: 'You or your foreman give the induction and enter it in the app. If you like, it has to be refreshed after a set number of days, or after a long time without use.' },
+            { key: 'tap', label: 'At the saw', title: 'Hold up the RFID card', body: 'The reader next to the machine checks the induction. A short form can ask for a check before the start, such as the riving knife or the fence.' },
+            { key: 'enable', label: 'In the supply line', title: 'Released, with extraction', body: 'A relay releases the machine, a flow starts the dust extraction and lets it run on for a while. A qualified electrician does the wiring; emergency stop and guards stay as they are.' },
+            { key: 'record', label: 'At the end of the month', title: 'Minutes instead of guesswork', body: 'Every session has a person, a duration and, if you want, a project. Charge tenants per use or per minute, and export the times as CSV for your invoices.' },
+          ],
+        },
+        capabilities: {
+          eyebrow: 'Honest status',
+          title: 'What woodworking shops and coworking workshops can use today.',
+          lead: 'The software is ready. For the electrical part, we help you choose and set up the first machine.',
+          note: 'Attraccess decides who may use a machine. It is not a safety function: emergency stops, brakes and guards stay as they are.',
+          items: [
+            { status: 'available', title: 'Inductions per machine or group', body: 'Table saw, planer and spindle moulder separately, all cordless tools together. Refreshers after a number of days or a time without use.' },
+            { status: 'available', title: 'Billing for tenants and guests', body: 'A fee per use, per minute or both, charged to a credit balance. Topping up works through SumUp if you connect an account.' },
+            { status: 'available', title: 'Maintenance by hours', body: 'New blades or a service after a set number of operating hours. A machine in maintenance stays locked.' },
+            { status: 'available', title: 'Starting without a reader', body: 'A QR code at the machine or a shared tablet is enough for a first try. The RFID reader follows where you want to enforce access.' },
+            { status: 'pilot', title: 'Relays and dust extraction', body: 'Smart relays such as Shelly, or MQTT and HTTP. We plan the first machine with you; your electrician connects it.' },
+            { status: 'available', title: 'Booking (paid add-on)', body: 'The Reservations plugin lets tenants book a machine for a time slot. It needs its own license module.' },
+          ],
+        },
+        proof: {
+          title: 'In use at Atic Interior',
+          body: 'Atic Interior combines a woodworking coworking space with interior manufacturing, and runs Attraccess in production.',
+        },
+        faq: {
+          title: 'Questions from small workshops.',
+          items: [
+            {
+              q: 'What does it cost for a small business?',
+              a: 'You can evaluate Attraccess for 30 days free of charge. After that, commercial use needs a license, and that includes sole traders and coworking workshops run as a business. Tell us how many machines and people you have, and we’ll make you an offer.',
+            },
+            {
+              q: 'Can we retrofit old machines?',
+              a: 'Often, yes. Attraccess doesn’t need a modern control, only a point where a relay may release the machine, for example the coil of the contactor. A qualified electrician has to decide and wire that for each machine. Simply cutting the mains supply isn’t suitable for every machine.',
+            },
+            {
+              q: 'Can coworking members only use some of the machines?',
+              a: 'Yes. Every member has their own inductions, for single machines or for groups. The same card opens the planer and leaves the spindle moulder locked.',
+            },
+            {
+              q: 'Who looks after the server?',
+              a: 'Attraccess runs on your own hardware with Docker; a small PC in the workshop is enough. If you have nobody for IT, talk to us about help with the setup.',
+            },
+          ],
+        },
+        cta: {
+          title: 'Start with your most dangerous machine.',
+          lead: 'In a free call we look at your machines and tell you honestly which ones can be retrofitted with reasonable effort.',
+          steps: ['Free call about machines and users', 'Choose one machine and have the wiring checked', 'Enter the inductions, hand out cards', 'Decide after 30 days'],
+          primary: 'Book a free intro call',
+        },
+      },
     },
+  },
+  guide: {
+    metaTitle: 'Machine Training Records for Operators: Guide | Attraccess',
+    metaDescription: 'How to document machine operator training and inductions: what belongs in the record, a template, refresher intervals and what PUWER and OSHA say.',
+    label: 'Machine training records',
+    cardTitle: 'Machine training records: how to document inductions',
+    cardBody: 'What belongs in the record, a template to copy, when to refresh, and the official sources.',
   },
   contact: {
     metaTitle: 'Contact & Free Intro Call | Attraccess',
@@ -753,7 +1017,7 @@ export const en = {
   },
   footer: {
     privacySettings: 'Privacy settings',
-    tagline: 'Machine access control for companies, labs and workshops.',
+    tagline: 'Machine access control for companies, labs, workshops and makerspaces.',
     product: 'Product',
     resources: 'Resources',
     docs: 'Documentation',

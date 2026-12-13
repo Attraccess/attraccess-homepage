@@ -215,6 +215,7 @@ export function Footer() {
       title: f.resources,
       links: [
         { label: f.docs, href: `https://docs.attraccess.org/#/${locale}/home` },
+        { label: copy.guide.label, href: pathFor('guide', locale) },
         { label: f.github, href: 'https://github.com/Attraccess/Attraccess' },
         { label: f.license, href: 'https://github.com/Attraccess/Attraccess/blob/main/LICENSE.md' },
         { label: f.contact, href: pathFor('contact', locale) },

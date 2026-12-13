@@ -6,11 +6,13 @@ import {
   FileClock,
   FlaskConical,
   Gauge,
+  Hammer,
   Nfc,
   Plane,
   Power,
   Rocket,
   Users,
+  Warehouse,
   Wrench,
   type LucideIcon,
 } from 'lucide-react';
@@ -20,6 +22,8 @@ export const USE_CASE_ICONS: Record<UseCaseId, LucideIcon> = {
   kritis: Plane,
   industry: Factory,
   research: FlaskConical,
+  makerspace: Hammer,
+  workshop: Warehouse,
 };
 
 // Step keys are shared by every use case's scenario, so the copy only has to pick one.

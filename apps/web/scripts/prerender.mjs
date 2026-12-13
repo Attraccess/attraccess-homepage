@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 // Turns the client build into static, crawlable HTML for every route in src/lib/routes.ts, plus
 // sitemap.xml and robots.txt. Runs after `vite build` and `vite build --ssr src/entry-server.tsx`.
-import { execFileSync } from 'node:child_process';
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -29,6 +28,8 @@ function titleFor(id, copy) {
   switch (id) {
     case 'home':
       return { title: copy.meta.title, description: copy.meta.description };
+    case 'guide':
+      return { title: copy.guide.metaTitle, description: copy.guide.metaDescription };
     case 'contact':
       return { title: copy.contact.metaTitle, description: copy.contact.metaDescription };
     case 'credits':
@@ -57,6 +58,7 @@ const SOFTWARE_ID = `${SITE}/#software`;
 function structuredData(route, locale, url, title, description) {
   const copy = COPY[locale];
   const home = `${SITE}${ROUTES.find((r) => r.id === 'home').paths[locale]}`;
+  const breadcrumbName = route.id === 'guide' ? copy.guide.cardTitle : copy.useCases.pages[route.id]?.card.title;
   const graph = [
     {
       '@type': 'Organization',
@@ -85,7 +87,7 @@ function structuredData(route, locale, url, title, description) {
       isPartOf: { '@id': WEBSITE_ID },
       about: { '@id': SOFTWARE_ID },
       primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/og-${locale}.png`, width: 1200, height: 630 },
-      ...(copy.useCases.pages[route.id] && { breadcrumb: { '@id': `${url}#breadcrumb` } }),
+      ...(breadcrumbName && { breadcrumb: { '@id': `${url}#breadcrumb` } }),
     },
   ];
   if (route.id === 'home') {
@@ -95,7 +97,7 @@ function structuredData(route, locale, url, title, description) {
       '@id': SOFTWARE_ID,
       name: 'Attraccess',
       applicationCategory: 'BusinessApplication',
-      applicationSubCategory: copy.hero.eyebrow,
+      applicationSubCategory: 'Machine access control',
       operatingSystem: 'Linux, Docker',
       url: `${SITE}/`,
       description: copy.meta.description,
@@ -110,14 +112,27 @@ function structuredData(route, locale, url, title, description) {
       ],
     });
   }
-  const useCase = copy.useCases.pages[route.id];
-  if (useCase) {
+  if (route.id === 'guide') {
+    graph.push({
+      '@type': 'Article',
+      '@id': `${url}#article`,
+      headline: copy.guide.cardTitle,
+      description,
+      inLanguage: locale,
+      dateModified: route.updated,
+      image: `${SITE}/og-${locale}.png`,
+      author: { '@id': ORG_ID },
+      publisher: { '@id': ORG_ID },
+      mainEntityOfPage: { '@id': `${url}#webpage` },
+    });
+  }
+  if (breadcrumbName) {
     graph.push({
       '@type': 'BreadcrumbList',
       '@id': `${url}#breadcrumb`,
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Attraccess', item: home },
-        { '@type': 'ListItem', position: 2, name: useCase.card.title },
+        { '@type': 'ListItem', position: 2, name: breadcrumbName },
       ],
     });
   }
@@ -226,22 +241,16 @@ for (const route of ROUTES) {
   }
 }
 
-// Google only uses <lastmod> when it is reliably accurate, and the build date changes on every
-// deploy. Use the last commit that touched the site's content instead, and leave it out when the
-// build has no git history (e.g. a container build without .git).
-function lastModified() {
-  try {
-    const date = execFileSync('git', ['log', '-1', '--format=%cs', '--', 'src', 'public', 'index.html'], { cwd: root, encoding: 'utf8' }).trim();
-    return /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null;
-  } catch {
-    return null;
-  }
+// Google only uses <lastmod> when it is reliably accurate, so it comes from the date maintained with each
+// route. The build date would change on every deploy, and the production build has no git history.
+for (const { id, updated } of ROUTES.filter((r) => r.indexable)) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(updated ?? '')) throw new Error(`Page "${id}" needs an \`updated\` date in src/lib/routes.ts`);
 }
-const lastmod = lastModified();
 const urls = ROUTES.filter((r) => r.indexable).flatMap((route) =>
   ['en', 'de'].map(
     (locale) => `  <url>
-    <loc>${SITE}${route.paths[locale]}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''}
+    <loc>${SITE}${route.paths[locale]}</loc>
+    <lastmod>${route.updated}</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="${SITE}${route.paths.en}"/>
     <xhtml:link rel="alternate" hreflang="de" href="${SITE}${route.paths.de}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${route.paths.en}"/>
