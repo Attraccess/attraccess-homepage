@@ -8,7 +8,7 @@ export function PrivacyContent() {
               Datenschutz&shy;erklärung
             </h1>
             <p>
-              Stand: 7. Oktober 2026
+              Stand: 13. Dezember 2026
             </p>
 
                         <div>
@@ -93,12 +93,15 @@ export function PrivacyContent() {
               <p>
                 Diese Website setzt <span>keine Cookies</span>. Auch die
                 eingesetzte Reichweitenmessung (siehe Ziffer 4) arbeitet ausdrücklich ohne
-                Cookies. Ein Cookie-Banner ist daher nicht erforderlich.
+                Cookies. Für die freiwilligen Sitzungsaufzeichnungen und Heatmaps (Ziffer 4a)
+                fragen wir Ihre Einwilligung ab; ohne diese Einwilligung findet keine Aufzeichnung
+                statt.
               </p>
               <p>
                 Im lokalen Speicher (localStorage) Ihres Browsers werden Ihre Auswahl des hellen
-                oder dunklen Designs unter dem Schlüssel <code>theme</code> sowie die gewählte
-                Sprache unter <code>language</code> abgelegt. Diese Informationen werden nicht an
+                oder dunklen Designs unter dem Schlüssel <code>theme</code>, die gewählte
+                Sprache unter <code>language</code> sowie Ihre Entscheidung zu den
+                Sitzungsaufzeichnungen (Ziffer 4a) unter <code>analytics-consent</code> abgelegt. Diese Informationen werden nicht an
                 uns übertragen, enthalten keinen Personenbezug und können
                 jederzeit über die Einstellungen Ihres Browsers gelöscht werden. Die Speicherung
                 erfolgt auf Ihre ausdrückliche Anforderung hin (§ 25 Abs. 2 Nr. 2 TDDDG).
@@ -150,18 +153,42 @@ export function PrivacyContent() {
                   IP-Adresse abgeleitet wird
                 </li>
                 <li>
-                  einzelne Interaktionsereignisse, konkret das Absenden des Kontaktformulars
-                  (<code>contact-submit</code>) und das Absenden des Newsletter-Formulars
-                  (<code>newsletter-subscribe</code>)
+                  Interaktionsereignisse ohne Inhalte Ihrer Eingaben: Klicks auf Links und
+                  Schaltflächen mit deren Beschriftung, Bereich der Seite und Linkziel
+                  (<code>cta-contact</code>, <code>cta-docs</code>, <code>cta-github</code>,{" "}
+                  <code>nav-click</code>, <code>outbound-click</code>, <code>email-click</code>,{" "}
+                  <code>button-click</code>), die erreichte Scrolltiefe (<code>scroll-depth</code>),
+                  angesehene Seitenabschnitte (<code>section-view</code>), der Fortschritt des
+                  Produktfilms (<code>film-progress</code>), das Beginnen und Abbrechen eines
+                  Formulars mit dem Namen des zuletzt gewählten Feldes, nicht aber dessen Inhalt
+                  (<code>form-start</code>, <code>form-abandon</code>), das Absenden des
+                  Kontaktformulars (<code>contact-submit</code>) und des Newsletter-Formulars
+                  (<code>newsletter-subscribe</code>), der Aufruf einer nicht vorhandenen Seite
+                  (<code>not-found</code>) sowie Ihre Entscheidung zu Ziffer 4a
+                  (<code>replay-consent</code>)
+                </li>
+                <li>
+                  allgemeine Merkmale des Besuchs: gewählte Sprache, helles oder dunkles Design,
+                  Gerätegröße (Smartphone, Tablet, Desktop) und die Einstellung „Bewegung
+                  reduzieren“
+                </li>
+                <li>
+                  technische Ladezeiten der Seite (Core Web Vitals: LCP, INP, CLS, FCP, TTFB)
+                </li>
+                <li>
+                  technische Fehlermeldungen der Website im Browser (Fehlertext, Programmstelle,
+                  betroffene Seite), damit wir Fehler finden und beheben können
                 </li>
               </ul>
               <p>
                 Ihre <span>IP-Adresse wird nicht gespeichert</span>. Sie
                 wird ausschließlich flüchtig für die regionale Zuordnung und für die Bildung einer
                 pseudonymen Besuchskennung verwendet: Aus IP-Adresse, Browserkennung, Website und
-                einem geheimen, täglich wechselnden Wert wird ein nicht umkehrbarer Hashwert
-                gebildet. Da sich dieser Wert täglich ändert, ist eine Wiedererkennung über den
-                Tag hinaus technisch ausgeschlossen.
+                einem geheimen, monatlich wechselnden Wert wird ein nicht umkehrbarer Hashwert
+                gebildet. Damit können wir wiederkehrende Besuche innerhalb eines Kalendermonats
+                statistisch erkennen (etwa für Auswertungen zur Wiederkehr); da sich der Wert
+                monatlich ändert, ist eine Wiedererkennung über den Monat hinaus technisch
+                ausgeschlossen.
               </p>
               <p>
                 Die Auswertung erfolgt ausschließlich statistisch und pseudonym; eine
@@ -192,9 +219,45 @@ export function PrivacyContent() {
                   contact@attraccess.org
                 </a>
                 . Unabhängig davon können Sie die Erfassung verhindern, indem Sie in Ihrem
-                Browser die Einstellung „Do Not Track“ aktivieren oder das Laden des Skripts über
+                Browser die Einstellung „Do Not Track“ oder „Global Privacy Control“ aktivieren oder das Laden des Skripts über
                 einen Inhaltsblocker unterbinden. Die Nutzung der Website bleibt in beiden Fällen
                 uneingeschränkt möglich.
+              </p>
+            </section>
+
+            <section>
+              <h2>
+                4a. Sitzungsaufzeichnungen und Heatmaps (nur mit Einwilligung)
+              </h2>
+              <p>
+                Nur wenn Sie im Hinweis am unteren Bildschirmrand auf „Erlauben“ klicken, lädt
+                Ihr Browser zusätzlich das Aufzeichnungsskript unserer Umami-Instanz (Ziffer 4).
+                Es erfasst, wie Sie diese Website nutzen: den Aufbau und sichtbaren Text der
+                aufgerufenen Seiten, Mausbewegungen, Klicks und Tipp-Positionen, Scrollbewegungen,
+                Fenstergröße und Seitenwechsel. Daraus entstehen Wiedergaben einzelner Besuche
+                sowie zusammengefasste Klick- und Scroll-Heatmaps. Eine Aufzeichnung dauert
+                höchstens zehn Minuten je Besuch.
+              </p>
+              <p>
+                <span>Eingaben in Formularfelder werden nicht aufgezeichnet</span>, sondern
+                bereits in Ihrem Browser maskiert. Die Aufzeichnung wird der pseudonymen
+                Besuchskennung aus Ziffer 4 zugeordnet; wir verknüpfen sie nicht mit Ihrem Namen,
+                Ihrer E-Mail-Adresse oder anderen Angaben, die Sie uns etwa per E-Mail
+                übermitteln. Die Daten werden ausschließlich auf unserer eigenen Instanz
+                verarbeitet und nicht an Dritte weitergegeben.
+              </p>
+              <p>
+                Zweck ist, Bedienprobleme und unklare Stellen der Website zu erkennen und zu
+                beheben. Rechtsgrundlage ist Ihre Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6
+                Abs. 1 lit. a DSGVO. Die Einwilligung ist freiwillig; lehnen Sie ab, bleibt die
+                Website uneingeschränkt nutzbar. Aufzeichnungen und Heatmap-Daten löschen wir
+                automatisch spätestens sechs Monate nach ihrer Erfassung.
+              </p>
+              <p>
+                Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen,
+                indem Sie im Seitenfuß „Datenschutz-Einstellungen“ wählen und „Nein, danke“
+                anklicken (Art. 7 Abs. 3 DSGVO). Ist in Ihrem Browser „Do Not Track“ oder „Global
+                Privacy Control“ aktiviert, fragen wir nicht nach und zeichnen nichts auf.
               </p>
             </section>
 

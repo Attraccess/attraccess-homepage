@@ -76,6 +76,7 @@ Self-hosted [Umami](https://umami.is) without cookies, configured at **build tim
 | `VITE_UMAMI_HOST` | Umami host, e.g. `umami.example.org`. Analytics is off when unset. |
 | `VITE_UMAMI_WEBSITE_ID` | Website id from Umami. Analytics is off when unset. |
 | `VITE_UMAMI_SCRIPT` | Renamed tracker script (default `script.js`). |
+| `VITE_UMAMI_RECORDER` | Renamed replay/heatmap recorder script (default `recorder.js`). Loaded only after opt-in. |
 
 Nothing is tracked in dev builds. Besides page views, only `contact-submit` and `newsletter-subscribe` are
 recorded, as listed in the privacy policy (section 4). Update the policy before tracking anything else.

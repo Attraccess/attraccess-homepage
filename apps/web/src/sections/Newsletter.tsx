@@ -1,7 +1,7 @@
 import { Button, Checkbox, Input, Label, TextField } from '@heroui/react';
 import { ArrowRight, Mail } from 'lucide-react';
 import { Reveal } from '../components/primitives';
-import { trackEvent } from '../lib/analytics';
+import { beaconEvent } from '../lib/analytics';
 import { pathFor } from '../lib/routes';
 import { useSite } from '../lib/site';
 
@@ -23,7 +23,7 @@ export function Newsletter() {
           <h2 className="mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{n.title}</h2>
           <p className="mt-4 text-muted">{n.lead}</p>
         </div>
-        <form method="post" action={LISTMONK_URL} onSubmit={() => trackEvent('newsletter-subscribe')} className="flex flex-col gap-4">
+        <form method="post" action={LISTMONK_URL} onSubmit={() => beaconEvent('newsletter-subscribe')} data-analytics-form="newsletter" className="flex flex-col gap-4">
           {/* Listmonk's honeypot: humans never see or fill it. */}
           <input type="hidden" name="nonce" />
           <input type="hidden" name="l" value={n.list} />

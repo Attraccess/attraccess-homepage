@@ -747,7 +747,16 @@ export const de: Copy = {
     lead: 'Die gesuchte Seite gibt es nicht (mehr). Der Waschbär hat jede Schublade durchsucht.',
     back: 'Zurück zur Startseite',
   },
+  consent: {
+    label: 'Sitzungsaufzeichnung',
+    title: 'Helfen Sie uns, die Website zu verbessern?',
+    body: 'Mit Ihrer Erlaubnis zeichnen wir auf, wie Sie diese Website nutzen – Klicks, Scrollen und Seitenwechsel – als pseudonyme Wiedergaben und Heatmaps. Formulareingaben werden maskiert, die Daten bleiben auf unserem eigenen Server. Die cookiefreie Basisstatistik läuft in jedem Fall.',
+    accept: 'Erlauben',
+    decline: 'Nein, danke',
+    more: 'Details in der Datenschutzerklärung',
+  },
   footer: {
+    privacySettings: 'Datenschutz-Einstellungen',
     tagline: 'Maschinenzugang für Unternehmen, Labore und Werkstätten.',
     product: 'Produkt',
     resources: 'Ressourcen',

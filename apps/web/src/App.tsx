@@ -5,6 +5,7 @@ import { SiteProvider, type Locale } from './lib/site';
 import type { PageId } from './lib/routes';
 import { Nav } from './sections/Nav';
 import { Footer } from './sections/Closing';
+import { ConsentBanner } from './components/ConsentBanner';
 
 const loadMotionFeatures = () => import('./lib/motionFeatures').then((module) => module.default);
 
@@ -19,6 +20,7 @@ export function App({ page, locale, copy, Page }: { page: PageId; locale: Locale
           <Page />
         </main>
         <Footer />
+        <ConsentBanner />
       </LazyMotion>
     </SiteProvider>
   );

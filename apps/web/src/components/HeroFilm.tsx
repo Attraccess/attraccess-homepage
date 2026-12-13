@@ -1,5 +1,6 @@
 import { Pause, Play } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { trackEvent } from '../lib/analytics';
 import { useSite } from '../lib/site';
 import { entrance } from './primitives';
 
@@ -77,6 +78,19 @@ export function HeroFilm() {
 
     const onPlaying = () => setPlaying(true);
     el.addEventListener('playing', onPlaying);
+    // How far visitors watch the first run of the film (it loops); 100 means it reached the end once.
+    const marks = [25, 50, 75, 100];
+    let reached = 0;
+    let last = 0;
+    const onTime = () => {
+      const t = el.currentTime;
+      const looped = t < last - 1;
+      last = t;
+      const percent = looped ? 100 : (t / (el.duration || 52)) * 100;
+      while (reached < marks.length && percent >= marks[reached] - 1) trackEvent('film-progress', { percent: marks[reached++] });
+      if (reached >= marks.length) el.removeEventListener('timeupdate', onTime);
+    };
+    el.addEventListener('timeupdate', onTime);
     narrow.addEventListener('change', sync);
     reduce.addEventListener('change', sync);
     document.addEventListener('visibilitychange', sync);
@@ -91,6 +105,7 @@ export function HeroFilm() {
     sync();
     return () => {
       el.removeEventListener('playing', onPlaying);
+      el.removeEventListener('timeupdate', onTime);
       narrow.removeEventListener('change', sync);
       reduce.removeEventListener('change', sync);
       document.removeEventListener('visibilitychange', sync);

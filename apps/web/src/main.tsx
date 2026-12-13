@@ -33,4 +33,4 @@ const app = (
 if (prerendered) startTransition(() => void hydrateRoot(container, app));
 else createRoot(container).render(app);
 
-initAnalytics();
+initAnalytics({ page, locale });
