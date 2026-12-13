@@ -3,18 +3,19 @@
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', '#x27': "'", '#39': "'", nbsp: ' ' };
 const decode = (text) => text.replace(/&(amp|lt|gt|quot|#x27|#39|nbsp);/g, (_, name) => ENTITIES[name]);
 
-/** Visible text of the page body, with whitespace collapsed. React's text-node markers vanish without a space. */
+// A comment, an element without readable text, any other tag, or the text between them.
+const TOKEN = /<!--[\s\S]*?-->|<(script|style|svg|noscript)\b[\s\S]*?<\/\1>|<[^>]+>|[^<]+/g;
+/** Tags inside a sentence; every other tag separates words. React's text-node comments don't. */
+const INLINE = /^<(?:!--|\/?(?:strong|em|b|i|a)\b)/;
+
+/** Visible text of the page body, with whitespace collapsed. Only for comparing text, the result is never used as HTML. */
 export function pageText(html) {
   const body = html.match(/<body[\s\S]*<\/body>/)?.[0] ?? html;
-  return decode(
-    body
-      .replace(/<(script|style|svg|noscript)\b[\s\S]*?<\/\1>/g, ' ')
-      .replace(/<!--[\s\S]*?-->/g, '')
-      .replace(/<\/?(?:strong|em|b|i|a|span)\b[^>]*>/g, (tag) => (/<\/?span/.test(tag) ? ' ' : ''))
-      .replace(/<[^>]+>/g, ' '),
-  )
-    .replace(/\s+/g, ' ')
-    .trim();
+  const parts = Array.from(body.matchAll(TOKEN), ([token]) => {
+    if (!token.startsWith('<')) return token;
+    return INLINE.test(token) ? '' : ' ';
+  });
+  return decode(parts.join('')).replace(/\s+/g, ' ').trim();
 }
 
 const attributes = (tag) => Object.fromEntries([...tag.matchAll(/([a-zA-Z-]+)="([^"]*)"/g)].map(([, name, value]) => [name.toLowerCase(), decode(value)]));
