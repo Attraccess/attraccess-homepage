@@ -57,6 +57,15 @@
           true,
         );
 
+        const pairs = /*language-pairs*/ { '/': '/de/', '/use-cases/critical-infrastructure': '/de/einsatzbereiche/kritis', '/use-cases/manufacturing': '/de/einsatzbereiche/produktion', '/use-cases/labs-and-universities': '/de/einsatzbereiche/labore-und-hochschulen', '/use-cases/makerspaces': '/de/einsatzbereiche/makerspaces', '/use-cases/small-workshops': '/de/einsatzbereiche/werkstaetten', '/guides/machine-training-records': '/de/ratgeber/maschinenunterweisung-dokumentieren', '/contact': '/de/contact', '/credits': '/de/credits' };
+        const clean = (pathname) => {
+          const path = pathname.replace(/index\.html$/, '');
+          if (path === '/de') return '/de/';
+          return path.length > 1 && path.endsWith('/') && path !== '/de/' ? path.slice(0, -1) : path;
+        };
+        // Legal pages and the 404 page exist once, so their links may point at the wrong language.
+        const isTranslated = (pathname) => Object.entries(pairs).flat().includes(clean(pathname));
+
         // Language: an explicit choice wins, then the browser's preferred languages. The switch links to
         // clean URLs, so the choice is stored here when it is clicked, even before React has hydrated.
         const remember = (language) => {
@@ -67,18 +76,27 @@
             return false;
           }
         };
-        for (const type of ['click', 'auxclick']) {
+        const onSwitch = (type, handle) =>
           document.addEventListener(
             type,
             (event) => {
               const link = event.target instanceof Element && event.target.closest('a[data-language-switch]');
-              if (!link || event.button > 1) return; // A right-click only opens the menu.
-              // Storage blocked: the link carries the choice, and the page it opens shows its clean URL again.
-              if (!remember(link.dataset.languageSwitch)) link.search = `?lang=${link.dataset.languageSwitch}`;
+              if (link) handle(link, link.dataset.languageSwitch, event);
             },
             true,
           );
+        // Where the choice can't be stored, the link carries it, and the page it opens shows its clean URL again.
+        const carry = (link, language) => (link.search = `?lang=${language}`);
+        for (const type of ['click', 'auxclick']) {
+          onSwitch(type, (link, language, event) => {
+            // A right-click only opens the menu.
+            if (event.button <= 1 && !remember(language)) carry(link, language);
+          });
         }
+        // "Open in new tab" from the menu or a long press is no click, and the new page would not trust this one.
+        onSwitch('pointerdown', (link, language) => {
+          if (!isTranslated(window.location.pathname)) carry(link, language);
+        });
 
         // Old links and Google's index still have ?lang=: honour it, then show the clean URL.
         const url = new URL(window.location.href);
@@ -92,19 +110,12 @@
         // Crawlers are never redirected, so both language versions stay indexable.
         if (/bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent) || navigator.webdriver) return;
 
-        const pairs = /*language-pairs*/ { '/': '/de/', '/use-cases/critical-infrastructure': '/de/einsatzbereiche/kritis', '/use-cases/manufacturing': '/de/einsatzbereiche/produktion', '/use-cases/labs-and-universities': '/de/einsatzbereiche/labore-und-hochschulen', '/use-cases/makerspaces': '/de/einsatzbereiche/makerspaces', '/use-cases/small-workshops': '/de/einsatzbereiche/werkstaetten', '/guides/machine-training-records': '/de/ratgeber/maschinenunterweisung-dokumentieren', '/contact': '/de/contact', '/credits': '/de/credits' };
-        const clean = (pathname) => {
-          const path = pathname.replace(/index\.html$/, '');
-          if (path === '/de') return '/de/';
-          return path.length > 1 && path.endsWith('/') && path !== '/de/' ? path.slice(0, -1) : path;
-        };
         // Links on a page that exists in both languages already point at the right one, the switch included.
         // Not redirecting them also makes loops impossible and keeps the choice when storage is blocked.
-        // Legal pages and the 404 page exist once, so their links may point at the wrong language.
         let fromTranslated = false;
         try {
           const from = new URL(document.referrer);
-          fromTranslated = from.origin === url.origin && Object.entries(pairs).flat().includes(clean(from.pathname));
+          fromTranslated = from.origin === url.origin && isTranslated(from.pathname);
         } catch {
           // No referrer.
         }

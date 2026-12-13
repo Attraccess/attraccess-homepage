@@ -39,7 +39,7 @@ function visit({ url, browser = 'en-US', stored, from = '', type = 'navigate', u
       storage.set(key, value);
     },
   };
-  const location = { href: ORIGIN + url, hash: new URL(ORIGIN + url).hash, replace: (target: string) => (redirect = target) };
+  const location = { href: ORIGIN + url, pathname: new URL(ORIGIN + url).pathname, hash: new URL(ORIGIN + url).hash, replace: (target: string) => (redirect = target) };
   const root = { classList: { add: () => undefined }, dataset: {} };
   const document = {
     documentElement: root,
@@ -103,7 +103,9 @@ describe('language script in index.html', () => {
     }
   });
 
-  it('lets the link carry the choice when storage is blocked', () => {
+  it('lets the link carry the choice when storage is blocked, or when a new tab could not trust the page', () => {
+    expect(visit({ url: '/impressum' }).click('pointerdown', 2).search).toBe('?lang=en');
+    expect(visit({ url: '/de/contact/', from: '/de/' }).click('pointerdown', 2).search).toBe('');
     expect(visit({ url: '/datenschutz', blocked: true }).click('click', 0).search).toBe('?lang=en');
   });
 });
