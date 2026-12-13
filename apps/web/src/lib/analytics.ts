@@ -71,13 +71,19 @@ export function analyticsEnabled(): boolean {
 /** Do Not Track or Global Privacy Control: no tracking, no replay, no consent banner. */
 export function privacySignal(): boolean {
   if (typeof navigator === 'undefined') return false;
+  if (insideUmami()) return true;
   const nav = navigator as Navigator & { globalPrivacyControl?: boolean; msDoNotTrack?: string };
   const win = window as Window & { doNotTrack?: string };
   return nav.globalPrivacyControl === true || [nav.doNotTrack, nav.msDoNotTrack, win.doNotTrack].some((v) => v === '1' || v === 'yes');
 }
 
+/** Umami's heatmap view shows the live page in a frame named "umami.disabled": no tracking, no banner there. */
+function insideUmami(): boolean {
+  return window.name === 'umami.disabled' && window.top !== window;
+}
+
 function active(): boolean {
-  return analyticsEnabled() && !privacySignal();
+  return analyticsEnabled() && !privacySignal() && !insideUmami();
 }
 
 // Events fired before the tracker has loaded wait here instead of being lost.
