@@ -11,8 +11,12 @@ const LINKS = {
 const TEMPLATE = `Machine training record
 
 Machine (name, ID, location):
-Reason:  [ ] first use  [ ] refresher
-         [ ] machine or task changed  [ ] after an incident
+
+Reason
+[ ] First use
+[ ] Refresher
+[ ] Machine or task changed
+[ ] After an incident
 
 Covered
 [ ] Hazards of this machine and the area around it
@@ -57,7 +61,7 @@ export function GuideContentEn() {
           ['Date of training', 'It shows that training came before first use, and it starts the clock for the refresher.'],
           ['Trainer', 'Someone can answer questions about it years later.'],
           ['What was covered', 'Hazards, guards, emergency stop, set-up, cleaning. “Induction done” proves very little.'],
-          ['Assessment', 'Attending is not the same as being able to do it. Note who watched the operator work, and when.'],
+          ['Assess\u00adment', 'Attending is not the same as being able to do it. Note who watched the operator work, and when.'],
           ['Limits', 'For example “supervised only” or “no tool changes”.'],
           ['Refresher due', 'Without a date, nobody will remember.'],
         ]}

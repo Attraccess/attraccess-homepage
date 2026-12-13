@@ -33,7 +33,7 @@ export const de: Copy = {
     badge: { name: 'J. Weber', role: 'Bediener · CNC' },
     granted: 'Zugang erteilt · CNC-Fräse',
     grantedDetail: 'Unterweisung gültig bis 03/2027 · SPS-Ausgang freigegeben',
-    lead: 'Attraccess ist ein Zugangssystem für Maschinen in Werkstatt, Produktion, Labor und Makerspace. Es prüft Unterweisung und Einweisung am RFID-Leser, gibt die Maschine über SPS oder Relais frei und dokumentiert jede Sitzung.',
+    lead: 'Attraccess ist ein Zugangssystem für Maschinen in Werkstatt, Produktion, Labor und Makerspace. Es prüft die Unterweisung am RFID-Leser, gibt die Maschine über SPS oder Relais frei und dokumentiert jede Sitzung.',
     primary: 'Kostenloses Erstgespräch',
     secondary: 'Leser ausprobieren',
     note: ['30 Tage testen', 'On-Premises, deine Daten', 'Single Sign-on per OIDC & SAML'],
@@ -55,7 +55,7 @@ export const de: Copy = {
   },
   story: {
     eyebrow: 'So funktioniert’s',
-    title: 'So läuft der Maschinenzugang: qualifizieren, tappen, dokumentieren.',
+    title: 'So läuft der Maschinen\u00adzugang: qualifizieren, tappen, dokumentieren.',
     lead: 'Drei Schritte statt Unterschriftenlisten, geteilter Schlüssel und Bauchgefühl.',
     steps: [
       {
@@ -240,7 +240,7 @@ export const de: Copy = {
       },
     ],
     badge: 'Für Unternehmen',
-    note: 'Quelloffen einsehbar unter der Prosperity Public License 3.0 (modifiziert).',
+    note: 'Quellcode einsehbar unter der Prosperity Public License 3.0 (modifiziert).',
   },
   faq: {
     eyebrow: 'FAQ',
@@ -252,7 +252,7 @@ export const de: Copy = {
       },
       {
         q: 'Wie schaltet Attraccess unsere Maschinen?',
-        a: 'Über die Steuerungen, die du schon hast. Das WAGO-Plugin, ein kostenpflichtiges Add-on, steuert SPS-Ausgänge direkt, Flows senden MQTT-, AMQP- oder HTTP-Nachrichten an alles andere. Für kleinere Setups gehen auch Shelly-Relais. OPC UA ist geplant.',
+        a: 'Über die Steuerungen, die du schon hast. Das WAGO-Plugin, ein kostenpflichtiges Add-on, das wir im Pilotprojekt mit dir einrichten, steuert SPS-Ausgänge direkt, Flows senden MQTT-, AMQP- oder HTTP-Nachrichten an alles andere. Für kleinere Setups gehen auch Shelly-Relais. OPC UA ist geplant.',
       },
       {
         q: 'Welche RFID-Karten gehen? Können Mitarbeitende ihre vorhandenen Ausweise nutzen?',
@@ -315,7 +315,7 @@ export const de: Copy = {
     checkStates: { passed: 'bestanden', failed: 'nicht bestanden', skipped: 'Nicht geprüft' },
     overview: {
       eyebrow: 'Einsatzbereiche',
-      title: 'Maschinenzugang für Werkstatt, Labor und Produktion.',
+      title: 'Maschinen\u00adzugang für Werkstatt, Labor und Produktion.',
       lead: 'Produktionshalle, Makerspace, Tischlerei, Hochschulwerkstatt und Flughafen folgen unterschiedlichen Regeln. Das Prinzip bleibt: nur qualifizierte Personen – und jede Nutzung dokumentiert.',
     },
     status: {
@@ -400,7 +400,7 @@ export const de: Copy = {
         },
         problems: {
           eyebrow: 'Heute',
-          title: 'Unterweisungsnachweise in drei Listen, aber keine Prüfung.',
+          title: 'Unterweisungs\u00adnachweise in drei Listen, aber keine Prüfung.',
           lead: 'In den meisten Depots und Betriebswerkstätten stimmen die Regeln. Nur werden sie nicht in dem Moment durchgesetzt, in dem jemand den Schlüssel umdreht.',
           items: [
             { title: 'Berechtigungen und Schulungen liegen getrennt', body: 'Der Vorfeldführerschein liegt beim Ausweisbüro des Flughafens, Typschulungen und Schweißnachweise in einer Tabelle, die Schlüssel am Brett. Um 5 Uhr vor dem ersten Turnaround gleicht niemand alle drei ab.' },
@@ -538,7 +538,7 @@ export const de: Copy = {
         },
         scenario: {
           eyebrow: 'So funktioniert’s',
-          title: 'Von der Unterweisung zur Maschinenfreigabe über die SPS.',
+          title: 'Von der Unterweisung zur Maschinen\u00adfreigabe über die SPS.',
           lead: 'Von der Sicherheitsunterweisung bis zum Kostenstellenbericht – ein System statt Ordnern, Schlüsselschaltern und Tabellen.',
           steps: [
             { key: 'qualify', label: 'Vorab', title: 'Unterweisungen mit Ablaufdatum', body: 'Jährliche Sicherheitsunterweisung und Maschineneinweisungen mit Ablauf- und Auffrischungsintervall erfassen. Einweiser:innen pro Maschine oder Maschinengruppe benennen.' },
@@ -556,7 +556,7 @@ export const de: Copy = {
             { status: 'available', title: 'Unterweisungen und Einweisungen mit Ablauf', body: 'Ablauf nach Datum oder nach einer Zeit ohne Nutzung, Einweiser:innen pro Maschine oder Gruppe, begleitete Sitzungen, die zur Einweisung werden.' },
             { status: 'available', title: 'Companion-App für Steuer-PCs', body: 'Sperrt den Steuer-PC der CNC oder einen geteilten CAD-Arbeitsplatz, bis eine qualifizierte Person eine Sitzung startet. Windows, macOS und Linux.' },
             { status: 'available', title: 'Wartung nach Betriebsstunden', body: 'Nach Betriebsstunden, Nutzungszahl oder Intervall. Eine Maschine in Wartung bleibt für alle außer der Instandhaltung gesperrt.' },
-            { status: 'available', title: 'Exporte für Audits und Kostenstellen', body: 'Sitzungen pro Maschine, Person oder Projekt als CSV, dazu ein Audit-Log jeder Regeländerung.' },
+            { status: 'available', title: 'Exporte für Audits und Kostenstellen', body: 'Sitzungen pro Maschine und Person als CSV, Nutzung pro Projekt in der App, dazu ein Audit-Log jeder Regeländerung.' },
             { status: 'pilot', title: 'SPS, Relais und MQTT', body: 'WAGO-SPS-Ausgänge und Modbus (kostenpflichtiges WAGO-Add-on), Relais und MQTT/HTTP-Flows. Die ersten Maschinen verdrahten und nehmen wir gemeinsam in Betrieb.' },
             { status: 'planned', title: 'OPC UA', body: 'Direkt mit Maschinensteuerungen über OPC UA sprechen.' },
             { status: 'planned', title: 'ERP-/SAP-Export', body: 'Maschinenzeit pro Kostenstelle direkt in dein ERP.' },
@@ -654,7 +654,7 @@ export const de: Copy = {
         },
         scenario: {
           eyebrow: 'So funktioniert’s',
-          title: 'Geräteeinweisung im Labor: eine Software von der Unterweisung bis zur Abrechnung.',
+          title: 'Geräte\u00adeinweisung im Labor: eine Software von der Unterweisung bis zur Abrechnung.',
           lead: 'Studierende melden sich mit dem Hochschulkonto an und tappen den Campusausweis, den sie ohnehin haben. In Forschung und Entwicklung läuft der Maschinenzugang genauso, mit Firmenkonto und Firmenausweis.',
           steps: [
             { key: 'qualify', label: 'Zum Semesterstart', title: 'Unterweisungen und Einweisungen', body: 'Laborunterweisungen mit Ablaufdatum, Maschineneinweisungen durch Einweiser:innen pro Maschine oder Gruppe. Einweisungen können nach Monaten ohne Nutzung verfallen.' },
@@ -673,7 +673,7 @@ export const de: Copy = {
             { status: 'available', title: 'Single Sign-on mit dem Campuskonto', body: 'SAML und OIDC mit dem Identity Provider eurer Hochschule. Gruppen werden automatisch zu Rollen.' },
             { status: 'available', title: 'Campusausweise', body: 'MIFARE-DESFire-EV2/EV3-Campusausweise mit einer Applikation eures Ausweisausstellers.' },
             { status: 'available', title: 'Projekte und Abrechnung', body: 'Sitzungen auf Projekte buchen, Externe pro Nutzung und Minute abrechnen.' },
-            { status: 'available', title: 'Nutzungsnachweise und CSV-Export', body: 'Wer hat welches Gerät wann, wie lange und für welches Projekt genutzt? Berichte gibt es als CSV mit den Spalten, die ihr wählt, zum Beispiel mit Kostenstelle.' },
+            { status: 'available', title: 'Nutzungsnachweise und CSV-Export', body: 'Wer hat welches Gerät wann und wie lange genutzt? Sitzungen gibt es als CSV mit den Spalten, die ihr wählt, zum Beispiel mit Kostenstelle. Die Nutzung pro Projekt zeigt die App.' },
             { status: 'available', title: 'Buchung (kostenpflichtiges Add-on)', body: 'Mit dem Plugin Reservierungen lassen sich Geräte für ein Zeitfenster buchen. Es ist ein kostenpflichtiges Add-on und gehört nicht zum kostenlosen Kern.' },
             { status: 'available', title: 'Kiosk und druckbare QR-Codes', body: 'Sitzung am geteilten Tablet starten oder per QR-Code an der Maschine.' },
             { status: 'pilot', title: 'Maschinen, Abluft und Absaugung', body: 'Relais, SPS-Ausgänge und MQTT-Flows – die ersten Maschinen richten wir mit eurem Werkstattteam ein.' },
@@ -688,7 +688,7 @@ export const de: Copy = {
             },
             {
               q: 'Passt das auch für Forschung und Entwicklung im Unternehmen?',
-              a: 'Ja. F&E-Abteilungen nutzen dieselben Funktionen mit Firmenkonto und Firmenausweis: Gerätezugang nach Einweisung, begleitete erste Sitzungen und Nutzungsnachweise pro Projekt, exportierbar als CSV. Gewerbliche Nutzung braucht nach 30 Tagen Testphase eine Lizenz.',
+              a: 'Ja. F&E-Abteilungen nutzen dieselben Funktionen mit Firmenkonto und Firmenausweis: Gerätezugang nach Einweisung, begleitete erste Sitzungen, Nutzungsstatistik pro Projekt und Sitzungsnachweise als CSV-Export. Gewerbliche Nutzung braucht nach 30 Tagen Testphase eine Lizenz.',
             },
             {
               q: 'Können Studierende ihren Campusausweis nutzen?',
@@ -782,7 +782,7 @@ export const de: Copy = {
         },
         capabilities: {
           eyebrow: 'Was ihr bekommt',
-          title: 'FabLab-Software zur Maschinenverwaltung, im Kern kostenlos für Vereine.',
+          title: 'FabLab-Software zur Maschinen\u00adverwaltung, im Kern kostenlos für Vereine.',
           lead: 'Gemeinnützige Organisationen nutzen den Kern mit einem kostenlosen Lizenzschlüssel. Das steckt drin, und das kostet extra.',
           note: 'Attraccess entscheidet, wer eine Maschine nutzen darf. Es ist keine Sicherheitsfunktion und ersetzt weder Not-Halt noch Schutzhauben noch Aufsicht.',
           items: [
@@ -792,7 +792,8 @@ export const de: Copy = {
             { status: 'available', title: 'Smarte Relais und Automatisierung', body: 'Ein Shelly-Plugin, MQTT und HTTP im grafischen Flow-Editor, zum Beispiel damit die Absaugung nach dem Laser noch ein paar Minuten läuft.' },
             { status: 'available', title: 'Kosten pro Sitzung oder Minute', body: 'Mitglieder haben ein Guthaben, von dem die Nutzung abgeht. Aufladen geht über SumUp, wenn ihr ein Konto verbindet.' },
             { status: 'available', title: 'Türen, Kiosk und QR-Codes', body: 'Leser können auch Türen öffnen. Ohne Leser starten Mitglieder am Handy, am gemeinsamen Tablet oder mit dem QR-Code an der Maschine.' },
-            { status: 'available', title: 'Buchung und WAGO-SPS (kostenpflichtige Add-ons)', body: 'Das Plugin Reservierungen für Buchungen und das WAGO-Plugin für SPS-Steuerung brauchen eine bezahlte Lizenz, auch bei Gemeinnützigen. Die WAGO-Steuerung richten wir im Pilotprojekt ein.' },
+            { status: 'available', title: 'Buchung (kostenpflichtiges Add-on)', body: 'Mit dem Plugin Reservierungen buchen Mitglieder eine Maschine für ein Zeitfenster. Es braucht eine bezahlte Lizenz, auch bei Gemeinnützigen.' },
+            { status: 'pilot', title: 'WAGO-SPS (kostenpflichtiges Add-on)', body: 'Das WAGO-Plugin für die SPS-Steuerung braucht eine bezahlte Lizenz, auch bei Gemeinnützigen. Wir richten es mit euch im Pilotprojekt ein.' },
           ],
         },
         proof: {
@@ -901,7 +902,7 @@ export const de: Copy = {
           title: 'Maschinen in der Holzwerkstatt per RFID freischalten.',
           lead: 'Dafür brauchst du keine IT-Abteilung, und du musst nicht alle Maschinen auf einmal umrüsten.',
           steps: [
-            { key: 'qualify', label: 'Einmal pro Person', title: 'An der Maschine einweisen und eintragen', body: 'Du oder dein Meister weist ein und trägt es in der App ein. Auf Wunsch muss die Einweisung nach einer festen Zahl von Tagen oder nach langer Nutzungspause aufgefrischt werden.' },
+            { key: 'qualify', label: 'Einmal pro Person', title: 'An der Maschine einweisen und eintragen', body: 'Du oder jemand aus deinem Team weist ein und trägt es in der App ein. Auf Wunsch muss die Einweisung nach einer festen Zahl von Tagen oder nach langer Nutzungspause aufgefrischt werden.' },
             { key: 'tap', label: 'An der Säge', title: 'RFID-Karte auflegen', body: 'Der Leser neben der Maschine prüft die Einweisung. Ein kurzes Formular kann vor dem Start eine Kontrolle abfragen, etwa Spaltkeil oder Anschlag.' },
             { key: 'enable', label: 'In der Zuleitung', title: 'Freigabe mit Absaugung', body: 'Ein Relais gibt die Maschine frei, ein Flow startet die Späneabsaugung und lässt sie nachlaufen. Die Verdrahtung macht eine Elektrofachkraft; Not-Halt und Schutzhauben bleiben, wie sie sind.' },
             { key: 'record', label: 'Am Monatsende', title: 'Minuten statt Schätzung', body: 'Jede Sitzung hat eine Person, eine Dauer und auf Wunsch ein Projekt. Mieter:innen zahlen pro Nutzung oder Minute, und die Zeiten gibt es als CSV für deine Rechnungen.' },
@@ -909,7 +910,7 @@ export const de: Copy = {
         },
         capabilities: {
           eyebrow: 'Ehrlicher Stand',
-          title: 'Zugangskontrolle für Maschinen in Tischlerei und Coworking-Werkstatt: Das geht heute.',
+          title: 'Zugangs\u00adkontrolle für Maschinen in Tischlerei und Coworking-Werkstatt: Das geht heute.',
           lead: 'Die Software ist fertig. Beim elektrischen Teil helfen wir dir, die erste Maschine auszuwählen und einzurichten.',
           note: 'Attraccess entscheidet, wer eine Maschine nutzen darf. Es ist keine Sicherheitsfunktion: Not-Halt, Bremse und Schutzhauben bleiben, wie sie sind.',
           items: [
@@ -947,7 +948,7 @@ export const de: Copy = {
           ],
         },
         cta: {
-          title: 'Fang mit der gefährlichsten Maschine an.',
+          title: 'Fang mit der gefähr\u00adlichsten Maschine an.',
           lead: 'Im kostenlosen Gespräch schauen wir auf deine Maschinen und sagen ehrlich, welche sich mit vertretbarem Aufwand nachrüsten lassen.',
           steps: ['Kostenloses Gespräch über Maschinen und Nutzende', 'Eine Maschine wählen und die Verdrahtung prüfen lassen', 'Einweisungen eintragen, Karten ausgeben', 'Nach 30 Tagen entscheiden'],
           primary: 'Kostenloses Erstgespräch',

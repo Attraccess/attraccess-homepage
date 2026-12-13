@@ -7,14 +7,19 @@ const LINKS = {
   arbschg12: 'https://www.gesetze-im-internet.de/arbschg/__12.html',
   jarbschg29: 'https://www.gesetze-im-internet.de/jarbschg/__29.html',
   dguv1: 'https://publikationen.dguv.de/regelwerk/dguv-vorschriften/2909/grundsaetze-der-praevention',
+  dguv1New: 'https://publikationen.dguv.de/regelwerk/dguv-vorschriften/5316/grundsaetze-der-praevention',
   trbs1116: 'https://vorschriften.bgn-branchenwissen.de/daten/tr/trbs1116/3.htm',
 };
 
 const TEMPLATE = `Nachweis: Unterweisung und Maschineneinweisung
 
 Maschine (Bezeichnung, Nummer, Standort):
-Anlass:  [ ] erste Nutzung  [ ] jährliche Wiederholung
-         [ ] Änderung an der Maschine  [ ] nach Unfall/Beinaheunfall
+
+Anlass
+[ ] Erste Nutzung
+[ ] Jährliche Wiederholung
+[ ] Änderung an der Maschine
+[ ] Nach Unfall oder Beinaheunfall
 
 Inhalte
 [ ] Gefährdungen an dieser Maschine und am Arbeitsplatz
@@ -58,37 +63,39 @@ export function GuideContentDe() {
         </li>
         <li>
           <strong>Maschineneinweisung:</strong> die praktische Einführung an genau dieser Maschine, vom Einschalten bis zum Reinigen. Bei der ersten
-          Unterweisung gehört sie dazu.
+          Unterweisung gehört sie in der Regel dazu.
         </li>
         <li>
           <strong>Beauftragung:</strong> die Entscheidung des Betriebs, dass eine bestimmte Person eine bestimmte Maschine benutzen soll. Bei
-          Arbeitsmitteln mit besonderen Gefährdungen dürfen nur beauftragte Beschäftigte ran (<a href={LINKS.betrsichv12}>§ 12 Abs. 3 BetrSichV</a>).
+          Arbeitsmitteln mit besonderen Gefährdungen dürfen nur beauftragte Beschäftigte ran (<a href={LINKS.betrsichv12}>§&nbsp;12 Abs. 3 BetrSichV</a>).
         </li>
       </ul>
 
       <h2>Was die Vorschriften verlangen</h2>
       <h3>Betriebssicherheitsverordnung (BetrSichV)</h3>
       <p>
-        <a href={LINKS.betrsichv12}>§ 12 Abs. 1 BetrSichV</a> verpflichtet Arbeitgeber, Beschäftigte tätigkeitsbezogen zu unterweisen, bevor sie ein
+        <a href={LINKS.betrsichv12}>§&nbsp;12 Abs. 1 BetrSichV</a> verpflichtet Arbeitgeber, Beschäftigte tätigkeitsbezogen zu unterweisen, bevor sie ein
         Arbeitsmittel verwenden, und danach regelmäßig, mindestens jedoch einmal jährlich. Das Datum jeder Unterweisung und die Namen der
         Unterwiesenen sind schriftlich festzuhalten. Außerdem braucht es in der Regel eine schriftliche Betriebsanweisung an geeigneter Stelle; eine
         mitgelieferte Gebrauchs- oder Betriebsanleitung kann sie ersetzen, wenn sie die nötigen Informationen enthält (Abs. 2).
       </p>
       <h3>Arbeitsschutzgesetz (ArbSchG)</h3>
       <p>
-        <a href={LINKS.arbschg12}>§ 12 ArbSchG</a> nennt die Anlässe: Einstellung, Veränderungen im Aufgabenbereich, neue Arbeitsmittel und neue
+        <a href={LINKS.arbschg12}>§&nbsp;12 ArbSchG</a> nennt die Anlässe: Einstellung, Veränderungen im Aufgabenbereich, neue Arbeitsmittel und neue
         Technologien, jeweils vor Aufnahme der Tätigkeit. Unterwiesen wird während der Arbeitszeit. Bei Leiharbeit trifft die Pflicht den Betrieb, in
         dem gearbeitet wird.
       </p>
       <h3>DGUV Vorschrift 1</h3>
       <p>
-        Auch die Unfallversicherung verlangt in <a href={LINKS.dguv1}>§ 4 der DGUV Vorschrift 1</a> eine Unterweisung der Versicherten, mindestens
-        einmal jährlich, und sie muss dokumentiert werden.
+        Auch die Unfallversicherung verlangt in <a href={LINKS.dguv1}>§&nbsp;4 der DGUV Vorschrift 1</a> eine Unterweisung der Versicherten, mindestens
+        einmal jährlich, und sie muss dokumentiert werden. Im Dezember 2026 hat die DGUV eine <a href={LINKS.dguv1New}>neue Fassung</a> beschlossen, die
+        die Unfallversicherungsträger voraussichtlich ab April 2027 schrittweise einführen. Danach bleibt es grundsätzlich bei der jährlichen
+        Unterweisung, Abweichungen sind aber je nach Gefährdungsbeurteilung möglich. Die jährliche Frist der BetrSichV gilt unabhängig davon.
       </p>
       <h3>Jugendarbeitsschutzgesetz (JArbSchG)</h3>
       <p>
         Jugendliche werden vor der ersten Arbeit an Maschinen über die besonderen Gefahren unterwiesen. Nach{' '}
-        <a href={LINKS.jarbschg29}>§ 29 JArbSchG</a> ist das mindestens halbjährlich zu wiederholen. In Ausbildungswerkstätten wird das leicht
+        <a href={LINKS.jarbschg29}>§&nbsp;29 JArbSchG</a> ist das mindestens halbjährlich zu wiederholen. In Ausbildungswerkstätten wird das leicht
         übersehen.
       </p>
       <h3>Und im Verein?</h3>
@@ -102,17 +109,17 @@ export function GuideContentDe() {
       <GuideTable
         head={['Angabe', 'Warum']}
         rows={[
-          ['Datum', 'Vorgeschrieben (§ 12 BetrSichV). Daraus ergibt sich die nächste Frist.'],
-          ['Name der unterwiesenen Person', 'Vorgeschrieben (§ 12 BetrSichV). Bei Gruppen jede Person einzeln.'],
+          ['Datum', 'Vorgeschrieben (§\u00a012 BetrSichV). Daraus ergibt sich die nächste Frist.'],
+          ['Name der unter\u00adwiesenen Person', 'Vorgeschrieben (§\u00a012 BetrSichV). Bei Gruppen jede Person einzeln.'],
           ['Inhalt', 'Die TRBS 1116 nennt ihn ausdrücklich. „Sicherheit an der Maschine“ reicht als Stichwort nicht weit.'],
           ['Maschine', 'Hersteller, Typ und Standort, denn zwei Kreissägen können sich sehr verschieden verhalten.'],
-          ['Unterweisende Person', 'Rückfragen landen bei der richtigen Person, auch Jahre später.'],
+          ['Unter\u00adweisende Person', 'Rückfragen landen bei der richtigen Person, auch Jahre später.'],
           ['Nächster Termin', 'Was kein Datum hat, wird vergessen.'],
-          ['Einschränkungen', 'Zum Beispiel „nur Längsschnitte“ oder „nur mit Aufsicht“.'],
+          ['Einschrän\u00adkungen', 'Zum Beispiel „nur Längsschnitte“ oder „nur mit Aufsicht“.'],
         ]}
       />
       <p>
-        Eine Unterschrift der Unterwiesenen verlangt der Wortlaut des § 12 BetrSichV nicht. Sie ist trotzdem üblich, weil sie belegt, dass die Person
+        Eine Unterschrift der Unterwiesenen verlangt der Wortlaut des §&nbsp;12 BetrSichV nicht. Sie ist trotzdem üblich, weil sie belegt, dass die Person
         dabei war.
       </p>
 

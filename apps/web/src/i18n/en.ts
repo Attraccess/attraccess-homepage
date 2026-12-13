@@ -31,7 +31,7 @@ export const en = {
     badge: { name: 'J. Weber', role: 'Operator · CNC' },
     granted: 'Access granted · CNC milling machine',
     grantedDetail: 'Safety briefing valid until 03/2027 · PLC output enabled',
-    lead: 'Attraccess is a machine access control system for workshops, manufacturing, labs and makerspaces. It checks training and safety briefings at the RFID reader, enables the machine through a PLC or relay, and records every session.',
+    lead: 'Attraccess is a machine access control system for workshops, manufacturing, labs and makerspaces. It checks training at the RFID reader, enables the machine through a PLC or relay, and records every session.',
     primary: 'Book a free intro call',
     secondary: 'Try the reader',
     note: ['30-day evaluation', 'On-premises, your data', 'Single sign-on via OIDC & SAML'],
@@ -250,7 +250,7 @@ export const en = {
       },
       {
         q: 'How does Attraccess switch our machines?',
-        a: 'Through the controllers you already have. The WAGO plugin, a paid add-on, drives PLC outputs directly; flows send MQTT, AMQP or HTTP messages to anything else. For smaller setups, Shelly relays work too. OPC UA support is planned.',
+        a: 'Through the controllers you already have. The WAGO plugin, a paid add-on that we set up with you in a pilot, drives PLC outputs directly; flows send MQTT, AMQP or HTTP messages to anything else. For smaller setups, Shelly relays work too. OPC UA support is planned.',
       },
       {
         q: 'Which RFID cards work? Can employees use the badges they already have?',
@@ -274,7 +274,7 @@ export const en = {
       },
       {
         q: 'Is it really free for non-profits?',
-        a: 'The core is: introductions, RFID readers, flows, maintenance, billing and single sign-on cost non-profit organisations nothing, with no limit on users or machines. The WAGO (PLC) and Reservations (booking) plugins are paid add-ons for everyone. Commercial use needs a license after a 30-day evaluation.',
+        a: 'The core is. Introductions, RFID readers, flows, maintenance, billing and single sign-on cost non-profit organisations nothing, with no limit on users or machines. The WAGO (PLC) and Reservations (booking) plugins are paid add-ons for everyone. Commercial use needs a license after a 30-day evaluation.',
       },
       {
         q: 'Is Attraccess open source?',
@@ -352,7 +352,7 @@ export const en = {
         },
         hero: {
           eyebrow: 'Airports, utilities & critical infrastructure',
-          title: 'GSE operator training records and equipment access control.',
+          title: 'Operator training records for airport ground support equipment.',
           slogan: 'No valid permit. No engine start.',
           lead: 'The goal: a reader in the cab checks apron permit, type training and departure check before a ground vehicle’s engine can start. This engine start release is planned. Qualifications, checklists and usage records are in Attraccess today. For airports, ground handlers and utilities, on your own servers.',
           primary: 'Book a free intro call',
@@ -552,7 +552,7 @@ export const en = {
             { status: 'available', title: 'Briefings and introductions with expiry', body: 'Expiry by date or after a period without use, trainers per machine or group, supervised sessions that turn into an introduction.' },
             { status: 'available', title: 'Companion app for control PCs', body: 'Locks the CNC’s control PC or a shared CAD workstation until a qualified person starts a session. Windows, macOS and Linux.' },
             { status: 'available', title: 'Maintenance by usage hours', body: 'By operating hours, number of uses or interval. A machine in maintenance stays locked for everyone except maintenance staff.' },
-            { status: 'available', title: 'Exports for audits and cost centres', body: 'Sessions per machine, person or project as CSV, plus an audit log of every rule change.' },
+            { status: 'available', title: 'Exports for audits and cost centres', body: 'Sessions per machine and person as CSV, usage per project in the app, plus an audit log of every rule change.' },
             { status: 'pilot', title: 'PLC, relays and MQTT', body: 'WAGO PLC outputs and Modbus (paid WAGO add-on), relays and MQTT/HTTP flows. We wire and commission the first machines with you.' },
             { status: 'planned', title: 'OPC UA', body: 'Talk to machine controllers directly over OPC UA.' },
             { status: 'planned', title: 'ERP / SAP export', body: 'Machine time per cost centre straight into your ERP.' },
@@ -669,7 +669,7 @@ export const en = {
             { status: 'available', title: 'Single sign-on with the campus account', body: 'SAML and OIDC with your university identity provider. Groups map to roles automatically.' },
             { status: 'available', title: 'Campus badges', body: 'MIFARE DESFire EV2/EV3 campus badges with an application from your badge issuer.' },
             { status: 'available', title: 'Projects and billing', body: 'Book sessions to projects, charge external users by use and by minute.' },
-            { status: 'available', title: 'Usage records and CSV export', body: 'Who used which equipment, when, for how long and for which project. Reports export as CSV with the columns you choose, for example a cost centre.' },
+            { status: 'available', title: 'Usage records and CSV export', body: 'Who used which equipment, when and for how long. Sessions export as CSV with the columns you choose, for example a cost centre. Usage per project is shown in the app.' },
             { status: 'available', title: 'Booking (paid add-on)', body: 'The Reservations plugin lets people book equipment for a time slot. It is a paid add-on and not part of the free core.' },
             { status: 'available', title: 'Kiosk and printable QR codes', body: 'Start a session on a shared tablet or by scanning the QR code at the machine.' },
             { status: 'pilot', title: 'Machines, fans and extraction', body: 'Relays, PLC outputs and MQTT flows – we set up the first machines with your workshop team.' },
@@ -684,7 +684,7 @@ export const en = {
             },
             {
               q: 'Does it work for corporate R&D and prototype labs?',
-              a: 'Yes. R&D departments use the same functions with a company account and badge: equipment access by training, supervised first sessions, and usage records per project that export as CSV. Commercial use needs a license after a 30-day evaluation.',
+              a: 'Yes. R&D departments use the same functions with a company account and badge: equipment access by training, supervised first sessions, usage statistics per project, and session records that export as CSV. Commercial use needs a license after a 30-day evaluation.',
             },
             {
               q: 'Can students use their campus card?',
@@ -788,7 +788,8 @@ export const en = {
             { status: 'available', title: 'Smart relays and automation', body: 'A Shelly plugin, MQTT and HTTP in a visual flow editor, for example to run the extraction for a few minutes after the laser stops.' },
             { status: 'available', title: 'Costs per session or minute', body: 'Members have a credit balance that usage is charged to. They can top it up through SumUp if you connect an account.' },
             { status: 'available', title: 'Doors, kiosk and QR codes', body: 'Readers can open doors too. Without a reader, members start a session on their phone, at a shared tablet or with the QR code at the machine.' },
-            { status: 'available', title: 'Booking and WAGO PLC (paid add-ons)', body: 'The Reservations plugin for booking and the WAGO plugin for PLC control need a paid license, also for non-profits. WAGO control is set up in a pilot.' },
+            { status: 'available', title: 'Booking (paid add-on)', body: 'The Reservations plugin lets members book a machine for a time slot. It needs a paid license, also for non-profits.' },
+            { status: 'pilot', title: 'WAGO PLC (paid add-on)', body: 'The WAGO plugin for PLC control needs a paid license, also for non-profits. We set it up with you in a pilot.' },
           ],
         },
         proof: {
@@ -897,7 +898,7 @@ export const en = {
           title: 'Shared workshop machine access control in four steps.',
           lead: 'You don’t need an IT department, and you don’t have to convert every machine at once.',
           steps: [
-            { key: 'qualify', label: 'Once per person', title: 'Train on the machine, record it', body: 'You or your foreman give the induction and enter it in the app. If you like, it has to be refreshed after a set number of days, or after a long time without use.' },
+            { key: 'qualify', label: 'Once per person', title: 'Train on the machine, record it', body: 'You or someone on your team gives the induction and enters it in the app. If you like, it has to be refreshed after a set number of days, or after a long time without use.' },
             { key: 'tap', label: 'At the saw', title: 'Hold up the RFID card', body: 'The reader next to the machine checks the induction. A short form can ask for a check before the start, such as the riving knife or the fence.' },
             { key: 'enable', label: 'In the supply line', title: 'Released, with extraction', body: 'A relay releases the machine, a flow starts the dust extraction and lets it run on for a while. A qualified electrician does the wiring; emergency stop and guards stay as they are.' },
             { key: 'record', label: 'At the end of the month', title: 'Minutes instead of guesswork', body: 'Every session has a person, a duration and, if you want, a project. Charge tenants per use or per minute, and export the times as CSV for your invoices.' },
