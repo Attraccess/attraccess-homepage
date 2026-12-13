@@ -20,7 +20,7 @@
         @layer no-script {
           [style*='opacity:0;'] { opacity: 1 !important; transform: none !important; }
           main > section, #root > footer { content-visibility: visible !important; }
-          header { position: absolute !important; } /* its background while scrolling needs JavaScript too */
+          header.fixed { position: absolute !important; } /* its background while scrolling needs JavaScript too */
           .accordion__panel[hidden] { display: block !important; height: auto !important; opacity: 1 !important; }
         }
       </style>
