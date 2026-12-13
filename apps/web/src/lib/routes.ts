@@ -58,11 +58,11 @@ export function pathFor(id: PageId, locale: Locale): string {
 }
 
 /**
- * Links that change language carry `?lang=` so the pre-paint script in index.html can remember the
- * choice even before React has hydrated; it strips the parameter again.
+ * The same page in the other language, as its clean canonical URL: Google indexed the `?lang=` links used
+ * before instead of the canonical pages. The script in index.html remembers the choice when the link is
+ * clicked, so it works before React has hydrated.
  */
 export function languageSwitchHref(id: PageId, target: Locale): string {
   const route = ROUTES.find((r) => r.id === id) as PageRoute;
-  const path = route.paths.en === route.paths.de ? pathFor('home', target) : route.paths[target];
-  return `${path}?lang=${target}`;
+  return route.paths.en === route.paths.de ? pathFor('home', target) : route.paths[target];
 }

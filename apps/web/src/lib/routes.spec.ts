@@ -17,7 +17,7 @@ describe('routes', () => {
       for (const [locale, other] of [['en', 'de'], ['de', 'en']] as const) {
         const resolved = resolveRoute(`${pathFor(id, locale)}/`);
         expect([resolved.route.id, resolved.locale]).toEqual([id, locale]);
-        expect(languageSwitchHref(id, other)).toBe(`${pathFor(id, other)}?lang=${other}`);
+        expect(languageSwitchHref(id, other)).toBe(pathFor(id, other));
       }
     }
     expect(resolveRoute('/use-cases/foo').route.id).toBe('notFound');

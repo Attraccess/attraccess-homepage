@@ -6,8 +6,8 @@ export type Locale = 'en' | 'de';
 export type Theme = 'light' | 'dark';
 
 // Storage keys are documented in the privacy policy (Datenschutz, section 3) – keep them in sync.
+// The other key, `language`, is only used by the script in index.html.
 export const THEME_KEY = 'theme';
-export const LANGUAGE_KEY = 'language';
 
 interface SiteContextValue {
   page: PageId;
@@ -69,15 +69,6 @@ function subscribeTheme(listener: () => void) {
     themeListeners.delete(listener);
     media.removeEventListener('change', followSystem);
   };
-}
-
-/** Remembers an explicit language choice (the redirect in index.html honours it on the next visit). */
-export function rememberLanguage(locale: Locale) {
-  try {
-    localStorage.setItem(LANGUAGE_KEY, locale);
-  } catch {
-    // Private mode: the ?lang= parameter still carries the choice for this navigation.
-  }
 }
 
 /** `copy` is the on-screen copy from i18n/load.ts; page titles and descriptions are prerendered from the untouched dictionaries. */

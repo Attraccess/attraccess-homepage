@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Machine Access Control for Industry &amp; Labs | Attraccess</title>
-    <meta name="description" content="Attraccess checks safety briefings and machine trainings at the NFC badge reader, enables machines via your PLC and logs every session. On-premises, with SSO." />
+    <title>RFID Machine Access Control Software | Attraccess</title>
+    <meta name="description" content="Machine access control system for workshops, industry and labs: an RFID reader checks training, enables the machine and logs every use. Self-hosted, with SSO." />
     <meta name="theme-color" content="#256d7b" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0e1719" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
@@ -34,23 +34,49 @@
         root.classList.add(theme);
         root.dataset.theme = theme;
 
-        // Language: ?lang= from the language switch wins, then an earlier choice, then the browser's
-        // preferred languages. Crawlers are never redirected so both language versions stay indexable.
+        // Language: an explicit choice wins, then the browser's preferred languages. The switch links to
+        // clean URLs, so the choice is stored here when it is clicked, even before React has hydrated.
+        const remember = (language) => {
+          try {
+            localStorage.setItem('language', language);
+          } catch {
+            // Storage blocked: the same-site check below still keeps the chosen page open.
+          }
+        };
+        for (const type of ['click', 'auxclick']) {
+          document.addEventListener(
+            type,
+            (event) => {
+              const link = event.target instanceof Element && event.target.closest('a[data-language-switch]');
+              if (link) remember(link.dataset.languageSwitch);
+            },
+            true,
+          );
+        }
+
+        // Old links and Google's index still have ?lang=: honour it, then show the clean URL.
         const url = new URL(window.location.href);
         const fromLink = url.searchParams.get('lang');
-        if (fromLink === 'en' || fromLink === 'de') {
-          try {
-            localStorage.setItem('language', fromLink);
-          } catch {
-            // Private mode: this navigation still lands on the chosen language.
-          }
+        const chosen = fromLink === 'en' || fromLink === 'de' ? fromLink : null;
+        if (chosen) {
+          remember(chosen);
           url.searchParams.delete('lang');
           window.history.replaceState(null, '', url.pathname + url.search + url.hash);
-          return;
         }
+        // Crawlers are never redirected, so both language versions stay indexable.
         if (/bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent) || navigator.webdriver) return;
 
-        let language = stored.language === 'en' || stored.language === 'de' ? stored.language : null;
+        // Links inside the site already point at the right language, the switch included. Not redirecting
+        // them also makes loops impossible and keeps the choice when storage is blocked.
+        let sameSite = false;
+        try {
+          sameSite = new URL(document.referrer).origin === url.origin;
+        } catch {
+          // No referrer.
+        }
+        if (sameSite && !chosen) return;
+
+        let language = chosen || (stored.language === 'en' || stored.language === 'de' ? stored.language : null);
         if (!language) {
           const preferred = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
           const match = preferred.map((tag) => String(tag).toLowerCase().slice(0, 2)).find((tag) => tag === 'de' || tag === 'en');
