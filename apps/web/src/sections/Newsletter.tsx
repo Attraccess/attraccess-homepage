@@ -7,7 +7,7 @@ import { useSite } from '../lib/site';
 
 // Posts straight to our self-hosted Listmonk (double opt-in). The form fields are described in the
 // privacy policy, section 6: email, optional name, the language list and an invisible spam-protection field.
-const LISTMONK_URL = 'https://listmonk.attraccess.org/subscription/form';
+const LISTMONK_URL = 'https://listmonk.attraccess.com/subscription/form';
 
 export function Newsletter() {
   const { copy, locale } = useSite();

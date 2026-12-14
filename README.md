@@ -1,6 +1,6 @@
 # Attraccess homepage
 
-Everything behind [attraccess.org](https://attraccess.org), as one pnpm workspace:
+Everything behind [attraccess.com](https://attraccess.com), as one pnpm workspace:
 
 | Path | What |
 | --- | --- |

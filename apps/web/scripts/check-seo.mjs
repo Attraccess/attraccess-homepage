@@ -20,7 +20,7 @@ import { missingTerms, pageText, readHead } from './lib/seo.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
-const SITE = (process.env.SITE_URL ?? 'https://attraccess.org').replace(/\/+$/, '');
+const SITE = (process.env.SITE_URL ?? 'https://attraccess.com').replace(/\/+$/, '');
 const COPY = { en, de };
 const queries = JSON.parse(readFileSync(path.join(root, 'seo', 'queries.json'), 'utf8'));
 
