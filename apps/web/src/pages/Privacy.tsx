@@ -23,9 +23,9 @@ export function PrivacyContent() {
                 <p>
                   E-Mail:{" "}
                   <a
-                    href="mailto:contact@attraccess.org"
+                    href="mailto:contact@attraccess.com"
                   >
-                    contact@attraccess.org
+                    contact@attraccess.com
                   </a>
                 </p>
                 <p>
@@ -42,7 +42,7 @@ export function PrivacyContent() {
               </h2>
               <p>
                 Diese Datenschutzerklärung gilt für die Website{" "}
-                <span>attraccess.org</span> und die dort eingebundenen
+                <span>attraccess.com</span> und die dort eingebundenen
                 Funktionen. Sie gilt nicht für die selbst gehostete Attraccess-Software, die auf
                 Servern der jeweiligen Betreiber läuft&nbsp;– dort ist der jeweilige Betreiber
                 Verantwortlicher.
@@ -214,9 +214,9 @@ export function PrivacyContent() {
                 Web-Angebots. Sie können der Verarbeitung nach Art. 21 DSGVO jederzeit
                 widersprechen&nbsp;– formlos per E-Mail an{" "}
                 <a
-                  href="mailto:contact@attraccess.org"
+                  href="mailto:contact@attraccess.com"
                 >
-                  contact@attraccess.org
+                  contact@attraccess.com
                 </a>
                 . Unabhängig davon können Sie die Erfassung verhindern, indem Sie in Ihrem
                 Browser die Einstellung „Do Not Track“ oder „Global Privacy Control“ aktivieren oder das Laden des Skripts über
@@ -271,7 +271,7 @@ export function PrivacyContent() {
                 Eingaben (Name, E-Mail-Adresse, Organisation und Ihre Nachricht)
                 verbleiben ausschließlich in Ihrem Browser. Beim Absenden wird
                 lediglich das E-Mail-Programm Ihres Geräts mit einer vorausgefüllten Nachricht an{" "}
-                <span>contact@attraccess.org</span> geöffnet. Ob und mit
+                <span>contact@attraccess.com</span> geöffnet. Ob und mit
                 welchem Inhalt Sie die E-Mail tatsächlich versenden, entscheiden Sie selbst.
               </p>
               <p>
@@ -297,7 +297,7 @@ export function PrivacyContent() {
               <p>
                 Für den Newsletter setzen wir die Open-Source-Software Listmonk auf einer{" "}
                 <span>eigenen Instanz</span> unter{" "}
-                <code>listmonk.attraccess.org</code> ein. Ein Versand über Dritt-Dienstleister
+                <code>listmonk.attraccess.com</code> ein. Ein Versand über Dritt-Dienstleister
                 findet nicht statt.
               </p>
               <p>
@@ -379,9 +379,9 @@ export function PrivacyContent() {
               <p>
                 Zur Ausübung genügt eine formlose Nachricht an{" "}
                 <a
-                  href="mailto:contact@attraccess.org"
+                  href="mailto:contact@attraccess.com"
                 >
-                  contact@attraccess.org
+                  contact@attraccess.com
                 </a>
                 .
               </p>

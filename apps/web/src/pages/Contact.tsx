@@ -6,7 +6,7 @@ import { trackEvent } from '../lib/analytics';
 import { pathFor } from '../lib/routes';
 import { useSite } from '../lib/site';
 
-const CONTACT_EMAIL = 'contact@attraccess.org';
+const CONTACT_EMAIL = 'contact@attraccess.com';
 
 export function ContactPage() {
   const { copy, locale } = useSite();

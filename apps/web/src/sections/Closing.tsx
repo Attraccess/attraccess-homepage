@@ -178,7 +178,7 @@ export function FinalCta() {
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
               </a>
               <a
-                href={`https://docs.attraccess.org/${locale}/`}
+                href={`https://docs.attraccess.com/${locale}/`}
                 className={`${buttonVariants({ variant: 'outline', size: 'lg' })} border-white/30 text-white hover:bg-white/10`}
               >
                 {copy.cta.secondary}
@@ -214,7 +214,7 @@ export function Footer() {
     {
       title: f.resources,
       links: [
-        { label: f.docs, href: `https://docs.attraccess.org/${locale}/` },
+        { label: f.docs, href: `https://docs.attraccess.com/${locale}/` },
         { label: copy.guide.label, href: pathFor('guide', locale) },
         { label: f.github, href: 'https://github.com/Attraccess/Attraccess' },
         { label: f.license, href: 'https://github.com/Attraccess/Attraccess/blob/main/LICENSE.md' },

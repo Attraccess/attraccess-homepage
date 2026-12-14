@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
-const SITE = (process.env.SITE_URL ?? 'https://attraccess.org').replace(/\/+$/, '');
+const SITE = (process.env.SITE_URL ?? 'https://attraccess.com').replace(/\/+$/, '');
 
 const { render, COPY, ROUTES, PAGE_MODULES, COPY_MODULES } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
 // The stylesheet (~25 KB compressed) is inlined into every page: a separate render-blocking request
@@ -35,11 +35,11 @@ function titleFor(id, copy) {
     case 'credits':
       return { title: copy.credits.metaTitle, description: copy.credits.metaDescription };
     case 'privacy':
-      return { title: 'Datenschutzerklärung – Attraccess', description: 'Informationen zur Verarbeitung personenbezogener Daten auf attraccess.org.' };
+      return { title: 'Datenschutzerklärung – Attraccess', description: 'Informationen zur Verarbeitung personenbezogener Daten auf attraccess.com.' };
     case 'terms':
       return { title: 'AGB – Attraccess', description: 'Allgemeine Geschäftsbedingungen für Attraccess.' };
     case 'imprint':
-      return { title: 'Impressum – Attraccess', description: 'Impressum von attraccess.org.' };
+      return { title: 'Impressum – Attraccess', description: 'Impressum von attraccess.com.' };
     case 'notFound':
       return { title: `404 – ${copy.notFound.title}`, description: copy.notFound.lead };
     default:
@@ -66,7 +66,7 @@ function structuredData(route, locale, url, title, description) {
       name: 'Attraccess',
       url: `${SITE}/`,
       logo: { '@type': 'ImageObject', url: `${SITE}/logo-512.png`, width: 512, height: 512 },
-      email: 'contact@attraccess.org',
+      email: 'contact@attraccess.com',
       sameAs: ['https://github.com/Attraccess'],
     },
     {
@@ -103,7 +103,7 @@ function structuredData(route, locale, url, title, description) {
       url: `${SITE}/`,
       description: copy.meta.description,
       image: `${SITE}/og-${locale}.png`,
-      softwareHelp: { '@type': 'CreativeWork', url: `https://docs.attraccess.org/${locale}/` },
+      softwareHelp: { '@type': 'CreativeWork', url: `https://docs.attraccess.com/${locale}/` },
       license: 'https://github.com/Attraccess/Attraccess/blob/main/LICENSE.md',
       publisher: { '@id': ORG_ID },
       // Free only for non-profits; commercial use is licensed on request. A bare "price: 0" read as free for everyone.

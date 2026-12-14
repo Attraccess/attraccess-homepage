@@ -27,7 +27,7 @@ export function Nav() {
     { href: anchor('pricing'), label: copy.nav.pricing },
   ];
   // The desktop bar leaves contact to the call-to-action button; the menu lists it.
-  const menuLinks = [...links, { href: pathFor('contact', locale), label: copy.nav.contact }, { href: `https://docs.attraccess.org/${locale}/`, label: copy.nav.docs }];
+  const menuLinks = [...links, { href: pathFor('contact', locale), label: copy.nav.contact }, { href: `https://docs.attraccess.com/${locale}/`, label: copy.nav.docs }];
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3">
@@ -61,7 +61,7 @@ export function Nav() {
             </a>
           ))}
           <a
-            href={`https://docs.attraccess.org/${locale}/`}
+            href={`https://docs.attraccess.com/${locale}/`}
             className="whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium text-muted transition-colors hover:bg-default hover:text-foreground"
           >
             {copy.nav.docs}

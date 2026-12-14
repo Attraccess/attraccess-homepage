@@ -1,7 +1,7 @@
 # Attraccess homepage
 
 The marketing site for [Attraccess](https://github.com/Attraccess/Attraccess) at
-[attraccess.org](https://attraccess.org): machine access control for companies, research labs,
+[attraccess.com](https://attraccess.com): machine access control for companies, research labs,
 universities, makerspaces and small workshops.
 
 Vite + React + [HeroUI](https://heroui.com) + Tailwind, with [Motion](https://motion.dev) and
@@ -102,7 +102,7 @@ Positions are measured by hand. Don't scrape result pages, and stop when Google 
 
    ```csv
    date,engine,query,country,language,tool,position,url
-   2027-01-15,google,example query,DE,de,manual,12,https://attraccess.org/de/
+   2027-01-15,google,example query,DE,de,manual,12,https://attraccess.com/de/
    2027-01-15,google,another example,DE,de,manual,>20,
    ```
 3. Optionally export the queries from the Search Console (Performance → Export → CSV, `Queries.csv`) and Bing

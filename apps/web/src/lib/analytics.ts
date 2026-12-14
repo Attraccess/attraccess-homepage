@@ -56,7 +56,7 @@ const RECORDER = import.meta.env.VITE_UMAMI_RECORDER ?? 'recorder.js';
 const BASE = `https://${(HOST ?? '').replace(/^https?:\/\//, '').replace(/\/+$/, '')}/`;
 
 // Public domains of the site. PR previews (pr-<N>.homepage…) and local builds are never tracked.
-const PRODUCTION_HOSTS = ['attraccess.org', 'attraccess.de', 'attraccess.eu', 'attraccess.com'];
+const PRODUCTION_HOSTS = ['attraccess.com', 'attraccess.org', 'attraccess.de', 'attraccess.eu'];
 
 /** True where tracking may run at all: a production build on a public domain, with Umami configured. */
 export function analyticsEnabled(): boolean {
@@ -212,7 +212,7 @@ function classifyClick(element: HTMLElement): [TrackedEvent, UmamiProps] | null 
   if (url.protocol === 'tel:') return ['email-click', { area, kind: 'phone' }];
   if (url.host !== location.host) {
     const target = `${url.host}${url.pathname}`.replace(/\/$/, '').slice(0, 120);
-    if (url.host === 'docs.attraccess.org') return ['cta-docs', { label, area }];
+    if (url.host === 'docs.attraccess.com') return ['cta-docs', { label, area }];
     if (url.host === 'github.com' && url.pathname.toLowerCase().startsWith('/attraccess')) return ['cta-github', { label, area, target }];
     return ['outbound-click', { label, area, target }];
   }

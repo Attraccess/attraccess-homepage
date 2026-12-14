@@ -1,6 +1,6 @@
 # Attraccess homepage hero film — "Closed Loop"
 
-A 52-second seamless loop for the attraccess.org hero. One unbroken camera move across the flow
+A 52-second seamless loop for the attraccess.com hero. One unbroken camera move across the flow
 editor's canvas follows a single card tap at an Attractap reader as it becomes a checked introduction,
 a live session, a flow that switches power and unlocks the workstation, a bill, scheduled maintenance
 and finally a resource that is ready again. The view then widens to show the whole loop around the
