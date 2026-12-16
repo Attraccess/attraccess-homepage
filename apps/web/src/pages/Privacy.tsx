@@ -8,7 +8,7 @@ export function PrivacyContent() {
               Datenschutz&shy;erklärung
             </h1>
             <p>
-              Stand: 13. Dezember 2026
+              Stand: 16. Dezember 2026
             </p>
 
                         <div>
@@ -45,7 +45,8 @@ export function PrivacyContent() {
                 <span>attraccess.com</span> und die dort eingebundenen
                 Funktionen. Sie gilt nicht für die selbst gehostete Attraccess-Software, die auf
                 Servern der jeweiligen Betreiber läuft&nbsp;– dort ist der jeweilige Betreiber
-                Verantwortlicher.
+                Verantwortlicher. Ausgenommen davon sind die Daten, die eine Attraccess-Installation
+                an unseren Lizenzserver sendet (Ziffer 6a): Dafür sind wir verantwortlich.
               </p>
               <p>
                 Personenbezogene Daten werden nur verarbeitet, soweit dies für eine
@@ -320,6 +321,87 @@ export function PrivacyContent() {
 
             <section>
               <h2>
+                6a. Lizenzserver und Nutzungsbericht der Attraccess-Software
+              </h2>
+              <p>
+                Die Attraccess-Software verbindet sich standardmäßig mit unserem Lizenzserver
+                unter <code>license.attraccess.com</code>. Der Server liefert, verlängert und
+                entzieht Lizenzen und nimmt einmal täglich einen Nutzungsbericht entgegen. Die
+                Verbindung beginnt nach der Aktualisierung auf eine Version mit dieser Funktion
+                von selbst. Die Daten stammen von der Installation, nicht von deren einzelnen
+                Nutzern.
+              </p>
+              <p>Wir erhalten dabei:</p>
+              <ul>
+                <li>
+                  bei der Registrierung und bei jedem Abgleich (etwa stündlich): die Adresse (URL)
+                  der Installation, die Attraccess-Version und technische Verbindungsdaten
+                  einschließlich der IP-Adresse der Anfrage
+                </li>
+                <li>
+                  einmal täglich im Nutzungsbericht: Installationsdaten (Version, Installationsart
+                  Docker, Balena oder sonstige, Node.js-Version, Laufzeit, Standardsprache), Zahlen
+                  (Nutzer, Ressourcen, Leser, Gruppen, Nutzungssitzungen, Nutzungsminuten,
+                  Kartenanmeldungen, aktive Nutzer), die installierten Plugins mit Version sowie
+                  Lizenzstatus, lizenzierte Module und Limits
+                </li>
+              </ul>
+              <p>
+                Namen, E-Mail-Adressen, Nutzer-IDs, Kartennummern oder Freitexte aus der
+                Installation erhalten wir nicht. Jede Installation erhält jedoch eine feste
+                Instanz-ID; Berichte werden zusammen mit der URL und dieser ID gespeichert.{" "}
+                <span>Die Daten sind daher nicht anonym.</span> Die URL und die IP-Adresse können
+                eine Organisation und bei privaten Betreibern auch eine Person erkennbar machen.
+                Die IP-Adresse jeder Anfrage ist für den Server sichtbar und wird zur Begrenzung
+                der Anfragehäufigkeit genutzt; sie wird nicht zusammen mit den Berichten
+                gespeichert. Für Kunden mit Lizenz speichern wir zusätzlich die Vertrags- und
+                Lizenzdaten.
+              </p>
+              <p>
+                Zweck ist die Lieferung und Prüfung von Lizenzen sowie das Verständnis, wie
+                Attraccess eingesetzt wird, welche Versionen verbreitet sind und wo wir die
+                Software verbessern sollten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit
+                ein Vertrag besteht, im Übrigen Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes
+                Interesse besteht in der Bereitstellung und Weiterentwicklung der Software und in
+                der Einhaltung der Lizenzbedingungen. Sie können der Verarbeitung nach Art. 21
+                DSGVO jederzeit widersprechen.
+              </p>
+              <p>
+                Der Lizenzserver läuft auf Servern eines Hosting-Dienstleisters, der in unserem
+                Auftrag als Auftragsverarbeiter nach Art. 28 DSGVO tätig ist. Eine tägliche
+                Sicherung der Datenbank liegt bei einem externen Speicherdienstleister
+                (Auftragsverarbeiter) und wird dort nach spätestens 30 Tagen gelöscht. Nutzungsberichte
+                löschen wir automatisch nach 24 Monaten. Die Registrierungsdaten einer
+                Installation (URL, Version, Instanz-ID) bleiben gespeichert, solange sie
+                registriert ist; Lizenz- und Vertragsdaten bewahren wir so lange auf, wie
+                Vertrag und gesetzliche Aufbewahrungsfristen es erfordern.
+              </p>
+              <p>
+                Mit der Umgebungsvariable <code>TELEMETRY_ENABLED=false</code> unterbleibt der
+                Nutzungsbericht, die Lizenzen werden weiter abgeglichen. Mit{" "}
+                <code>LICENSE_SERVER_ENABLED=false</code> findet überhaupt kein Kontakt zum
+                Lizenzserver statt; Lizenzen müssen dann von Hand eingetragen werden. Die
+                Einzelheiten stehen in der{" "}
+                <a
+                  href="https://docs.attraccess.com/de/installation/license-server"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Dokumentation
+                </a>
+                . Zur Löschung der Daten einer Installation oder zum Widerspruch genügt eine
+                formlose Nachricht an{" "}
+                <a
+                  href="mailto:contact@attraccess.com"
+                >
+                  contact@attraccess.com
+                </a>{" "}
+                mit der Instanz-ID aus den Einstellungen unter „Allgemein“ → „Lizenzserver“.
+              </p>
+            </section>
+
+            <section>
+              <h2>
                 7. Eingebundene Inhalte Dritter
               </h2>
 
@@ -348,7 +430,7 @@ export function PrivacyContent() {
               </h2>
               <p>
                 Eine Weitergabe Ihrer Daten an Dritte erfolgt nur, soweit dies zur Erbringung der
-                oben beschriebenen Funktionen erforderlich ist (Hosting-Dienstleister, online-impressum.de), wir gesetzlich dazu verpflichtet sind oder Sie
+                oben beschriebenen Funktionen erforderlich ist (Hosting-Dienstleister, Speicherdienstleister für Sicherungen des Lizenzservers, online-impressum.de), wir gesetzlich dazu verpflichtet sind oder Sie
                 eingewilligt haben. Analyse- und Newsletter-Daten werden ausschließlich auf
                 eigenen Systemen verarbeitet. Eine Übermittlung in Drittländer außerhalb der
                 EU/des EWR findet nicht statt.
