@@ -39,5 +39,17 @@
   {"id": 38, "query": "gse operator training records software", "locales": ["en"], "page": "kritis", "tier": "A", "intent": "product", "terms": ["gse", "operator", "training records", "software"]},
   {"id": 39, "query": "unterweisung maschinen dokumentieren", "locales": ["de"], "page": "guide", "tier": "A", "intent": "information", "terms": ["unterweisung", "maschinen", "dokumentieren"]},
   {"id": 40, "query": "maschineneinweisung nachweis", "locales": ["de"], "page": "guide", "tier": "A", "intent": "information", "terms": ["maschineneinweisung", "nachweis"]},
-  {"id": 41, "query": "machine training records operators", "locales": ["en"], "page": "guide", "tier": "A", "intent": "information", "terms": ["machine training records", "operator"]}
+  {"id": 41, "query": "machine training records operators", "locales": ["en"], "page": "guide", "tier": "A", "intent": "information", "terms": ["machine training records", "operator"]},
+  {"id": 42, "query": "zutrittskontrolle für maschinen", "locales": ["de"], "page": "home", "tier": "A", "intent": "product", "terms": ["zutrittskontrolle", "maschinen"]},
+  {"id": 43, "query": "elektronisches zutrittssystem für maschinen", "locales": ["de"], "page": "home", "tier": "A", "intent": "product", "terms": ["elektronische", "zutrittssystem", "maschinen"]},
+  {"id": 44, "query": "bedienberechtigung maschinen", "locales": ["de"], "page": "industry", "tier": "A", "intent": "problem", "terms": ["bedienberechtigung", "maschinen"]},
+  {"id": 45, "query": "zutrittskontrolle werkstatt", "locales": ["de"], "page": "workshop", "tier": "A", "intent": "product", "terms": ["zutrittskontrolle", "werkstatt"]},
+  {"id": 46, "query": "zutrittssystem makerspace", "locales": ["de"], "page": "makerspace", "tier": "A", "intent": "product", "terms": ["zutrittssystem", "makerspace"]},
+  {"id": 47, "query": "zutrittskontrolle labor", "locales": ["de"], "page": "research", "tier": "B", "intent": "product", "terms": ["zutrittskontrolle", "labor"]},
+  {"id": 48, "query": "gerätebuchung labor software", "locales": ["de"], "page": "research", "tier": "B", "intent": "product", "terms": ["gerätebuchung", "labor", "software"]},
+  {"id": 49, "query": "electronic access control for machines", "locales": ["en"], "page": "home", "tier": "A", "intent": "product", "terms": ["electronic access control", "machine"]},
+  {"id": 50, "query": "badge access for machines", "locales": ["en"], "page": "home", "tier": "A", "intent": "product", "terms": ["badge access", "machine"]},
+  {"id": 51, "query": "makerspace management software", "locales": ["en"], "page": "makerspace", "tier": "A", "intent": "product", "terms": ["makerspace", "management software"]},
+  {"id": 52, "query": "fablab management software", "locales": ["en"], "page": "makerspace", "tier": "A", "intent": "product", "terms": ["fablab", "management software"]},
+  {"id": 53, "query": "lab equipment booking software", "locales": ["en"], "page": "research", "tier": "B", "intent": "product", "terms": ["lab", "equipment booking", "software"]}
 ]
