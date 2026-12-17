@@ -284,6 +284,10 @@ export const en = {
         q: 'What do the screenshots show?',
         a: 'The real Attraccess app running locally, filled with a fictional workshop. Nothing is mocked up in Photoshop – only the people are made up.',
       },
+      {
+        q: 'Is Attraccess an electronic access control system?',
+        a: 'Yes, one for machines. Electronic access control systems decide who gets through a door or into a cabinet. Attraccess brings electronic access control to the machines, where the building stops: the laser cutter, the CNC mill and the table saw, with a valid safety briefing and machine introduction as the condition. Readers can open doors too, but door schedules, time tracking and visitor management stay with your existing system. Staff use the same DESFire badge for both, with a separate application from your badge issuer. That gives you badge access for machines without handing out new cards.',
+      },
     ],
   },
   cta: {
@@ -577,6 +581,10 @@ export const en = {
               q: 'What does the works council need to know?',
               a: 'Attraccess records sessions: person, machine, start, end and form answers. No performance scores and no location tracking. Roles decide who sees histories, and we provide a description of all stored data.',
             },
+            {
+              q: 'How do we document who is authorized to operate a machine?',
+              a: 'In Attraccess an operator authorization is a training per machine or group, with expiry and refreshers if you want them. Who granted or revoked it, and when, is in the audit log, and every session shows who used the machine. The written assignment stays with you. Attraccess provides the proof that it is enforced at the machine.',
+            },
           ],
         },
         cta: {
@@ -694,6 +702,10 @@ export const en = {
               q: 'Who runs it – our IT or the workshop?',
               a: 'Usually the central IT hosts the Docker containers and connects SSO; the workshop team manages machines, trainers and introductions themselves.',
             },
+            {
+              q: 'How does Attraccess fit with the access control for our labs?',
+              a: 'Your campus access control decides who may enter a lab. Attraccess decides who may use which instrument or machine inside, with the same campus card and a separate application from your card issuer. For lab equipment booking, the Reservations plugin adds booking to the software. It needs a paid license, non-profits included.',
+            },
           ],
         },
         cta: {
@@ -714,7 +726,7 @@ export const en = {
         },
         hero: {
           eyebrow: 'Makerspaces, FabLabs & non-profit workshops',
-          title: 'Makerspace access control system for machines and tools.',
+          title: 'Makerspace and FabLab access control system for machines and tools.',
           slogan: 'No induction. No laser.',
           lead: 'In a community workshop, someone has to know who may use the laser cutter, and it shouldn’t be one volunteer’s memory. Attraccess tracks tool training per member, checks it when a card is tapped and switches the machine on only for people who have had the induction.',
           primary: 'Ask us a question',
@@ -820,6 +832,10 @@ export const en = {
             {
               q: 'What do we need to run it?',
               a: 'A small server or PC with Docker; 1 GB of memory is enough to start. The quick start takes you through the installation, and the app is available in English and German.',
+            },
+            {
+              q: 'Is Attraccess makerspace management software?',
+              a: 'For the machines, yes: trainings, supervised sessions, machine access, maintenance and billing per session or minute. Most makerspaces keep their existing tools for memberships and dues, and Attraccess works alongside them. The same goes for FabLab management software: Attraccess covers the machine side, and its readers can open the front door too.',
             },
           ],
         },
@@ -940,6 +956,10 @@ export const en = {
             {
               q: 'Who looks after the server?',
               a: 'Attraccess runs on your own hardware with Docker; a small PC in the workshop is enough. If you have nobody for IT, talk to us about help with the setup.',
+            },
+            {
+              q: 'We already have access control for the workshop door. Do we still need Attraccess?',
+              a: 'The reader at the door knows who is in the room, but not who may use the spindle moulder. Attraccess checks that at every machine. The two work together: readers can open the workshop door too, and if your badges are MIFARE DESFire EV2/EV3, the same card enables the machines with a separate application from your badge issuer.',
             },
           ],
         },

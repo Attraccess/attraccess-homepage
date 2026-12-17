@@ -286,6 +286,10 @@ export const de: Copy = {
         q: 'Was zeigen die Screenshots?',
         a: 'Die echte Attraccess-App, lokal gestartet und mit einer erfundenen Werkstatt gefüllt. Nichts ist in Photoshop gebaut – nur die Menschen sind ausgedacht.',
       },
+      {
+        q: 'Ist Attraccess ein elektronisches Zutrittssystem?',
+        a: 'Ja, eines für Maschinen. Elektronische Zutrittssysteme entscheiden an Türen und Schränken, wer hinein darf. Attraccess bringt die Zutrittskontrolle an die Maschinen, also dorthin, wo das Gebäude aufhört: an Lasercutter, CNC-Fräse und Kreissäge, mit gültiger Unterweisung und Einweisung als Bedingung. Leser können auch Türen öffnen, aber Schließplan, Zeiterfassung und Besucherverwaltung bleiben bei deinem bestehenden Zutrittssystem. Mitarbeitende nutzen für beides denselben DESFire-Ausweis, mit einer eigenen Applikation deines Ausweisausstellers.',
+      },
     ],
   },
   cta: {
@@ -581,6 +585,10 @@ export const de: Copy = {
               q: 'Was muss der Betriebsrat wissen?',
               a: 'Attraccess dokumentiert Sitzungen: Person, Maschine, Beginn, Ende und Formularantworten. Keine Leistungskennzahlen, keine laufende Ortung. Rollen regeln, wer Verläufe sieht, und wir liefern eine Beschreibung aller gespeicherten Daten.',
             },
+            {
+              q: 'Wie dokumentieren wir die Bedienberechtigung für Maschinen?',
+              a: 'In Attraccess ist die Bedienberechtigung eine Einweisung pro Maschine oder Gruppe, auf Wunsch mit Ablauf und Auffrischung. Wer sie erteilt oder entzieht, steht mit Zeitpunkt im Audit-Log, und jede Sitzung zeigt, wer die Maschine genutzt hat. Die schriftliche Beauftragung bleibt bei dir. Attraccess liefert den Nachweis, dass sie an der Maschine auch durchgesetzt wird.',
+            },
           ],
         },
         cta: {
@@ -697,6 +705,10 @@ export const de: Copy = {
             {
               q: 'Wer betreibt es – unsere IT oder die Werkstatt?',
               a: 'Meist hostet die zentrale IT die Docker-Container und bindet SSO an; das Werkstattteam verwaltet Maschinen, Einweiser:innen und Einweisungen selbst.',
+            },
+            {
+              q: 'Wie passt Attraccess zur Zutrittskontrolle für Labor und Werkstatt?',
+              a: 'Die Zutrittskontrolle der Hochschule regelt, wer ein Labor betreten darf. Attraccess regelt, wer darin welches Gerät nutzen darf, mit demselben Campusausweis und einer eigenen Applikation eures Ausweisausstellers. Für die Gerätebuchung im Labor ergänzt das Plugin Reservierungen die Software. Es braucht eine bezahlte Lizenz, auch bei Gemeinnützigen.',
             },
           ],
         },
@@ -825,6 +837,10 @@ export const de: Copy = {
               q: 'Was brauchen wir für den Betrieb?',
               a: 'Einen kleinen Server oder PC mit Docker; für den Anfang reicht 1 GB Arbeitsspeicher. Der Schnellstart führt durch die Installation, und die App gibt es auf Deutsch und Englisch.',
             },
+            {
+              q: 'Unser Makerspace hat schon ein Zutrittssystem für die Tür. Passt Attraccess dazu?',
+              a: 'Ja. Das Zutrittssystem lässt Mitglieder ins Haus, Attraccess entscheidet an jeder Maschine, wer eingewiesen ist. Wenn ihr wollt, öffnet ein Attraccess-Leser auch die Tür. Dann reicht eine Karte für beides.',
+            },
           ],
         },
         cta: {
@@ -944,6 +960,10 @@ export const de: Copy = {
             {
               q: 'Wer kümmert sich um den Server?',
               a: 'Attraccess läuft mit Docker auf deiner eigenen Hardware; ein kleiner PC in der Werkstatt reicht. Wenn du niemanden für die IT hast, sprich uns auf Hilfe bei der Einrichtung an.',
+            },
+            {
+              q: 'Wir haben schon ein Zutrittssystem für die Werkstatt. Brauchen wir Attraccess trotzdem?',
+              a: 'Die Zutrittskontrolle an der Werkstatttür sagt, wer im Raum ist, aber nicht, wer an die Tischfräse darf. Das prüft Attraccess an jeder Maschine. Beides passt zusammen: Leser können auch die Werkstatttür öffnen, und sind eure Ausweise MIFARE DESFire EV2/EV3, gibt dieselbe Karte mit einer eigenen Applikation deines Ausweisausstellers auch die Maschinen frei.',
             },
           ],
         },
